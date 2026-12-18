@@ -1,0 +1,322 @@
+<!--
+title: Numbers — Zero to Cosmos
+desc: The maths behind the universe from scratch: powers of ten, pi, waves, graphs, doubling, infinity and vectors, with live animations.
+ch: math
+nav: math
+script: js/math.js
+-->
+<section class="ch-hero field" aria-labelledby="ch-title">
+  <div class="ch-hero__art" id="heroGl" role="img" aria-label="A 3D surface of dots rippling like a pond, and a point riding round a ring"></div>
+  <div></div>
+  <div class="ch-hero__text">
+    <h1 class="mask" id="ch-title"><span class="line"><span>Numbers</span></span></h1>
+    <p class="ch-hero__sub">The universe is written in maths. Here is the alphabet, starting from things you already know.</p>
+    <div class="ch-hero__meta">
+      <a class="btn btn--ink" href="#powers">Start the first lesson <span class="arrow" aria-hidden="true">↓</span></a>
+      <span class="ch-hero__count" data-progress-ch="math" data-total="7"><span data-n>0</span> of 7 lessons done</span>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <h2 id="toc-h">In this chapter</h2>
+  <ol>
+    <li><a href="#powers"><span><span class="t">Powers of ten</span><span class="d">From a proton to the whole universe in one slider.</span></span><span class="done" data-done-for="math-powers"></span></a></li>
+    <li><a href="#pi"><span><span class="t">Pi</span><span class="d">The number hiding in every circle.</span></span><span class="done" data-done-for="math-pi"></span></a></li>
+    <li><a href="#waves"><span><span class="t">Circles become waves</span><span class="d">Where every wiggle in physics comes from.</span></span><span class="done" data-done-for="math-waves"></span></a></li>
+    <li><a href="#graphs"><span><span class="t">Graphs</span><span class="d">Pictures of how things change.</span></span><span class="done" data-done-for="math-graphs"></span></a></li>
+    <li><a href="#doubling"><span><span class="t">Doubling</span><span class="d">Why some numbers explode.</span></span><span class="done" data-done-for="math-doubling"></span></a></li>
+    <li><a href="#infinity"><span><span class="t">Infinity</span><span class="d">Endless steps that still arrive.</span></span><span class="done" data-done-for="math-infinity"></span></a></li>
+    <li><a href="#vectors"><span><span class="t">Arrows</span><span class="d">Size plus direction: the key to forces.</span></span><span class="done" data-done-for="math-vectors"></span></a></li>
+  </ol>
+</nav>
+
+<!-- ============ 1. POWERS OF TEN ============ -->
+<section class="lesson" id="powers" aria-labelledby="powers-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="powers-h">Powers of ten</h2>
+      <p class="big-idea">Count the zeros instead of writing them. <mark>10⁶ means a 1 with six zeros</mark>: a million.</p>
+      <p>The universe runs from things far too small to see to things far too big to imagine. Writing 1,000,000,000,000,000,000,000,000 is miserable, so scientists use a short cut called a <span class="term">power of ten</span>. The little raised number, the <span class="term">exponent</span>, just counts the zeros.</p>
+      <p>Going small works the same way with a minus sign: 10⁻³ is one thousandth (0.001), a millimetre if we are talking about metres. Every step on the slider makes the view ten times bigger or smaller.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: how many “ten times bigger” steps from your height to the width of the Earth?</p>
+        <div class="predict__opts">
+          <button>About 3</button><button data-ok>About 7</button><button>About 20</button>
+        </div>
+        <div class="predict__a"><div><p>About seven. You are roughly 1.7 metres (about 10⁰), and Earth is about 12,700 km wide, which is 1.27 × 10⁷ metres. Seven steps of ten. Drag the slider and watch them go past.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="powersCv" style="--ar: 1 / 1" aria-label="Nested circles showing objects at each size; the current size is labelled"></canvas>
+        <div class="controls">
+          <div class="ctl"><label for="pow">Zoom (metres)</label><input type="range" id="pow" min="-15" max="27" step="0.01" value="0"><output for="pow"></output></div>
+          <div class="controls__row"><button class="btn btn--sm btn--ghost" id="powPlay">Fly from small to big</button></div>
+        </div>
+        <p class="stage__caption" id="powCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>A power just means “multiply this many times”.</p>
+        <p class="eq">10<sup>3</sup> = 10 × 10 × 10 = 1,000</p>
+        <p>Multiplying powers of ten is lovely: you just add the exponents.</p>
+        <p class="eq">10<sup>3</sup> × 10<sup>4</sup> = 10<sup>7</sup></p>
+        <p>That is why scientists write the speed of light as 3 × 10⁸ m/s (300,000,000). It is called <span class="term">scientific notation</span>: a normal number, times ten to a power.</p>
+      </div></details>
+      <aside class="tell"><h3>A story to tell</h3><p>In 1977 the designers Charles and Ray Eames made a nine-minute film, Powers of Ten, that starts with a picnic in Chicago and zooms out by ten every ten seconds until the whole visible universe fits on screen, then dives back into a single atom in the man’s hand. A whole generation of scientists say it hooked them.</p></aside>
+      <div class="check" data-lesson="math-powers">
+        <p class="check__q">Quick check: what is 10⁵?</p>
+        <div class="check__opts"><button>50</button><button data-ok>100,000</button><button>10,000</button></div>
+        <div class="check__a"><div><p>Right: a 1 with five zeros, one hundred thousand. Lesson ticked off.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. PI ============ -->
+<section class="lesson flip" id="pi" aria-labelledby="pi-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="pi-h">Pi, the circle number</h2>
+      <p class="big-idea">Roll any circle once and it travels <mark>a bit more than three of its own widths</mark>. Always the same amount.</p>
+      <p>Take a coin, a bike wheel or the planet Jupiter. Measure across it (the <span class="term">diameter</span>), then measure around it. Divide the second by the first and you always get the same number: 3.14159… We call it <span class="term" data-term="pi">pi</span>, written π.</p>
+      <p>Its digits never end and never repeat. Computers have found trillions of them, but NASA uses only about fifteen to steer spacecraft across the solar system: that is already more precise than anything needs.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: a giant circle as wide as a football pitch. Is the “round it ÷ across it” number bigger than for a coin?</p>
+        <div class="predict__opts"><button>Yes, bigger circles give a bigger number</button><button data-ok>No, it is exactly the same</button><button>It is smaller</button></div>
+        <div class="predict__a"><div><p>Exactly the same. All circles are the same shape, just scaled up or down, so the ratio never changes. Change the size on the slider and watch it stay at 3.14.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="piCv" style="--ar: 16 / 10" aria-label="A circle rolling along a line, unrolling its edge"></canvas>
+        <div class="controls">
+          <div class="seg" id="piMode"><button data-v="roll" aria-pressed="true">Roll a circle</button><button data-v="arch" aria-pressed="false">Archimedes’ trick</button></div>
+          <div class="ctl" id="piSizeRow"><label for="piSize">Circle size</label><input type="range" id="piSize" min="0.4" max="1" step="0.01" value="0.7"><output for="piSize"></output></div>
+          <div class="ctl" id="piSidesRow" hidden><label for="piSides">Sides of the shapes</label><input type="range" id="piSides" min="3" max="96" step="1" value="6"><output for="piSides"></output></div>
+          <div class="controls__row"><button class="btn btn--sm btn--ghost" id="piRoll">Roll it again</button></div>
+        </div>
+        <p class="stage__caption" id="piCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>Distance round a circle (its circumference) is pi times the width:</p>
+        <p class="eq">C = π × d</p>
+        <p>The area inside is pi times the <span class="term">radius</span> squared (radius is half the width):</p>
+        <p class="eq">A = π × r × r</p>
+        <p>Try it: a pizza 30 cm across has r = 15, so its area is about 3.14 × 15 × 15 ≈ 707 cm². A 40 cm pizza is 1,257 cm²: nearly twice as much food for a pizza that only looks a bit bigger.</p>
+      </div></details>
+      <div class="check" data-lesson="math-pi">
+        <p class="check__q">Quick check: a wheel is 1 metre across. About how far does it roll in one turn?</p>
+        <div class="check__opts"><button>1 metre</button><button>2 metres</button><button data-ok>3.14 metres</button></div>
+        <div class="check__a"><div><p>Yes: π × 1 m ≈ 3.14 m. This is exactly how a bicycle computer measures distance.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. CIRCLES TO WAVES ============ -->
+<section class="lesson" id="waves" aria-labelledby="waves-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="waves-h">Circles become waves</h2>
+      <p class="big-idea">Watch only the <mark>height</mark> of a point going round a wheel, and you get a wave.</p>
+      <p>Imagine a dot painted on a spinning wheel. Its height goes up, over, down, under, up again. Plot that height against time and the curve is the most important shape in physics: the sine wave, from the word <span class="term">sine</span>.</p>
+      <p>Sound, light, the swing of a pendulum, the tides, alternating current in your walls: all of them are this same shape. Spin faster and the waves bunch up (higher <span class="term">frequency</span>). Use a bigger wheel and the waves get taller (bigger <span class="term">amplitude</span>).</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: if the wheel spins twice as fast, what happens to the wave?</p>
+        <div class="predict__opts"><button>It gets twice as tall</button><button data-ok>Twice as many crests fit in the same space</button><button>Nothing changes</button></div>
+        <div class="predict__a"><div><p>The crests bunch up: twice the frequency. The height only depends on the size of the wheel. Try both sliders.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="waveCv" style="--ar: 16 / 10" aria-label="A point rotating on a circle traces a sine wave"></canvas>
+        <div class="controls">
+          <div class="ctl"><label for="wSpeed">Spin speed</label><input type="range" id="wSpeed" min="0.2" max="3" step="0.05" value="1"><output for="wSpeed"></output></div>
+          <div class="ctl"><label for="wSize">Wheel size</label><input type="range" id="wSize" min="0.3" max="1" step="0.01" value="0.8"><output for="wSize"></output></div>
+        </div>
+        <p class="stage__caption">The <strong>white</strong> dot rides the wheel. The <strong>yellow</strong> dot copies only its height, and leaves the wave behind it.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>For a wheel of radius 1, after it has turned by an angle θ (theta), the height of the dot is:</p>
+        <p class="eq">height = sin(θ)</p>
+        <p>At 0° the height is 0, at 90° it is 1 (the top), at 180° it is 0 again, at 270° it is −1 (the bottom). Your phone’s calculator has a sin button: try sin(30) and you get 0.5, so the dot is halfway up.</p>
+        <p>The sideways position is called cos(θ), the cosine. Together they turn any angle into a position: that is how games draw anything that moves in a circle.</p>
+      </div></details>
+      <aside class="tell"><h3>A story to tell</h3><p>In 1822 Joseph Fourier showed that any repeating shape, even a sharp square wave or the sound of a violin, can be built by adding sine waves together. Every MP3, JPEG photo and phone call today relies on his idea to squeeze data down.</p></aside>
+      <div class="check" data-lesson="math-waves">
+        <p class="check__q">Quick check: what decides how tall the wave is?</p>
+        <div class="check__opts"><button>How fast the wheel spins</button><button data-ok>How big the wheel is</button><button>The colour of the dot</button></div>
+        <div class="check__a"><div><p>Right: the radius of the wheel becomes the amplitude of the wave.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story-field field-math" aria-labelledby="sf1">
+  <h2 id="sf1">The man who measured the Earth with a stick</h2>
+  <p class="year" aria-hidden="true">240 BC</p>
+  <div class="story-field__body">
+    <p>In Syene, at noon on midsummer’s day, the Sun shone straight down a well. On the same day in Alexandria, 5,000 stadia north, a stick cast a shadow at 7.2 degrees: one-fiftieth of a circle.</p>
+    <p>Eratosthenes reasoned that the ground between the towns must curve by that same fiftieth. So the whole Earth is fifty times 5,000: 250,000 stadia, close to the real 40,000 km. No travel, no satellites. Just a shadow and geometry.</p>
+    <p><a class="btn btn--ink" href="stories.html#eratosthenes">Read all the stories <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- ============ 4. GRAPHS ============ -->
+<section class="lesson flip" id="graphs" aria-labelledby="graphs-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="graphs-h">Graphs</h2>
+      <p class="big-idea">A <span class="term">graph</span> is a picture of a rule: <mark>what you put in</mark> goes across, <mark>what you get out</mark> goes up.</p>
+      <p>Think of a rule as a machine, a <span class="term">function</span>: put in a number x, it gives back a number y. “Double it and add one” turns 3 into 7. Do that for every x and plot the dots, and the rule becomes a shape.</p>
+      <p>Straight lines come from rules like y = a·x + b. The number a is the <span class="term">slope</span>, how steep it is. Physics is full of graphs: distance against time, where the slope is your speed.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: in y = a·x + b, what does the line look like when a = 0?</p>
+        <div class="predict__opts"><button>Straight up and down</button><button data-ok>Flat</button><button>A curve</button></div>
+        <div class="predict__a"><div><p>Flat. With no slope, y is always just b, whatever x is. On a distance–time graph, a flat line means you are standing still.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="graphCv" class="grab" style="--ar: 1 / 1" aria-label="A graph you can adjust; drag the dot along the line"></canvas>
+        <div class="controls">
+          <div class="seg" id="gMode"><button data-v="line" aria-pressed="true">Straight line</button><button data-v="sq" aria-pressed="false">Squared</button><button data-v="sin" aria-pressed="false">Wave</button></div>
+          <div class="ctl"><label for="ga">a (steepness)</label><input type="range" id="ga" min="-3" max="3" step="0.1" value="1"><output for="ga"></output></div>
+          <div class="ctl"><label for="gb">b (lift)</label><input type="range" id="gb" min="-5" max="5" step="0.1" value="1"><output for="gb"></output></div>
+        </div>
+        <p class="stage__caption" id="gCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>Every point on a graph is a pair (x, y). “Go x across, then y up.”</p>
+        <p class="eq">y = 2x + 1 → (0, 1), (1, 3), (2, 5), (3, 7)</p>
+        <p>Each step of 1 across goes 2 up: the slope is 2. The +1 is where the line crosses the up-axis. Squared rules like y = x² make a U-shape called a parabola: the shape of every thrown ball’s path, as you will see in the Motion chapter.</p>
+      </div></details>
+      <div class="check" data-lesson="math-graphs">
+        <p class="check__q">Quick check: for the rule y = 3x, what is y when x = 4?</p>
+        <div class="check__opts"><button>7</button><button data-ok>12</button><button>34</button></div>
+        <div class="check__a"><div><p>Yes: 3 × 4 = 12. So the point (4, 12) is on that line.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. DOUBLING ============ -->
+<section class="lesson" id="doubling" aria-labelledby="doubling-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="doubling-h">Doubling</h2>
+      <p class="big-idea">Doubling feels slow, then suddenly it is <mark>bigger than the world</mark>.</p>
+      <p>An old legend: the inventor of chess asks a king for a reward. One grain of rice on the first square, two on the next, four, eight, doubling across all 64 squares. The king laughs at the tiny request. He should not have.</p>
+      <p>This is <span class="term" data-term="exponential">exponential growth</span>. It shows up in bacteria, viruses, money with interest, nuclear chain reactions and computer chips. The reverse, halving over and over, is how radioactive atoms decay.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: the last square alone gets how much rice?</p>
+        <div class="predict__opts"><button>A big sack</button><button>A full lorry</button><button data-ok>More than the whole world grows in centuries</button></div>
+        <div class="predict__a"><div><p>The last square alone needs over 9 billion billion grains. All 64 squares together come to 18,446,744,073,709,551,615 grains, hundreds of years of the entire world’s rice harvest. Press the button and watch.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="chessCv" style="--ar: 1 / 1" aria-label="A chessboard filling with rice, doubling each square"></canvas>
+        <div class="controls">
+          <div class="controls__row"><button class="btn btn--sm" id="chessStep">Next square</button><button class="btn btn--sm btn--ghost" id="chessRun">Fill the board</button><button class="btn btn--sm btn--ghost" id="chessReset">Reset</button></div>
+        </div>
+        <div class="readout"><div><span>Square</span><b id="chSq">1</b></div><div><span>Grains on it</span><b id="chOn">1</b></div><div><span>Total so far</span><b id="chTot">1</b></div></div>
+        <p class="stage__caption" id="chCap">About the weight of one grain.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>Square number n holds 2 multiplied by itself (n − 1) times:</p>
+        <p class="eq">square n → 2<sup>n−1</sup> grains</p>
+        <p>A neat trick: each square holds one more grain than all the squares before it put together (1, then 2 = 1 + 1, then 4 = 1 + 2 + 1…). So the total after 64 squares is 2⁶⁴ − 1.</p>
+        <p>Folding paper is the same: a 0.1 mm sheet folded 42 times would be over 400,000 km thick, past the Moon. (In practice nobody has folded paper more than about 12 times.)</p>
+      </div></details>
+      <div class="check" data-lesson="math-doubling">
+        <p class="check__q">Quick check: something doubles every day. It fills a pond on day 30. When was the pond half full?</p>
+        <div class="check__opts"><button>Day 15</button><button data-ok>Day 29</button><button>Day 20</button></div>
+        <div class="check__a"><div><p>Day 29. One more doubling from half full is full. That is what makes exponential growth so sneaky: it looks small until the very end.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. INFINITY ============ -->
+<section class="lesson flip" id="infinity" aria-labelledby="inf-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="inf-h">Infinity</h2>
+      <p class="big-idea">You can take <mark>infinitely many steps</mark> and still arrive.</p>
+      <p>About 2,500 years ago, Zeno of Elea posed a puzzle. Achilles races a tortoise that starts ahead. By the time Achilles reaches where the tortoise was, it has crawled a bit further. When he reaches that spot, it has moved again. Forever. So how does he ever pass it?</p>
+      <p>The answer took mathematicians two thousand years to make precise: an endless list of ever-smaller pieces can add up to a finite total. Half, plus a quarter, plus an eighth, and on and on, adds up to exactly 1. <span class="term">Infinity</span> is not a very big number. It is the idea of never stopping.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: ½ + ¼ + ⅛ + 1/16 + … forever. What does it add up to?</p>
+        <div class="predict__opts"><button>Infinity</button><button data-ok>Exactly 1</button><button>About 0.9</button></div>
+        <div class="predict__a"><div><p>Exactly 1. Each piece fills half of the gap that is left, so the gap shrinks towards zero but the total never goes past 1. Watch the bar fill.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="infCv" style="--ar: 16 / 10" aria-label="A bar filling with halves, quarters and eighths, and Achilles catching a tortoise"></canvas>
+        <div class="controls"><div class="ctl"><label for="infN">Steps taken</label><input type="range" id="infN" min="1" max="30" step="1" value="1"><output for="infN"></output></div></div>
+        <div class="readout"><div><span>Total so far</span><b id="infSum">0.5</b></div><div><span>Gap left</span><b id="infGap">0.5</b></div></div>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <aside class="tell"><h3>A story to tell</h3><p>The mathematician David Hilbert imagined a hotel with infinitely many rooms, all full. A new guest arrives. No problem: everyone moves from room n to room n + 1, and room 1 is free. Then an infinite coach of guests arrives. Still fine: everyone moves to room 2n, freeing every odd-numbered room. Infinity does not behave like any number you know.</p></aside>
+      <div class="check" data-lesson="math-infinity">
+        <p class="check__q">Quick check: why does Achilles pass the tortoise?</p>
+        <div class="check__opts"><button>Zeno counted wrong</button><button data-ok>The endless steps get shorter so fast that they take a finite time in total</button><button>The tortoise gets tired</button></div>
+        <div class="check__a"><div><p>Exactly. Infinitely many steps, but their times add up to a normal number of seconds.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. VECTORS ============ -->
+<section class="lesson" id="vectors" aria-labelledby="vec-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="vec-h">Arrows</h2>
+      <p class="big-idea">Some things need a <mark>size and a direction</mark>. We draw them as arrows, called vectors.</p>
+      <p>“5 km” is not enough to find the bakery. “5 km north” is. A quantity with a direction is a <span class="term">vector</span>. Forces, speeds and pushes are all vectors, which is why the next chapters are full of arrows.</p>
+      <p>To add two arrows, put the tail of the second on the tip of the first. The total is the arrow from the very start to the very end. A boat rowing across a river while the current carries it sideways ends up going diagonally.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: you row straight across a river at 3 km/h; the current pushes downstream at 4 km/h. How fast are you really moving?</p>
+        <div class="predict__opts"><button>7 km/h</button><button data-ok>5 km/h</button><button>1 km/h</button></div>
+        <div class="predict__a"><div><p>5 km/h, at an angle. The arrows are at right angles, so the total is the long side of a 3–4–5 triangle. Drag the arrow tips to see.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="vecCv" class="grab" style="--ar: 16 / 11" aria-label="A river with a boat; drag the tips of two arrows to change rowing and current"></canvas>
+        <span class="hint-tag" id="vecHint">Drag the arrow tips</span>
+        <div class="readout"><div><span>Rowing</span><b id="vA">3.0</b></div><div><span>Current</span><b id="vB">4.0</b></div><div><span>Real speed</span><b id="vC">5.0</b></div></div>
+        <p class="stage__caption">Orange: your rowing. Blue: the river’s current. White: where you really go.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>When two arrows meet at a right angle, Pythagoras gives the length of the total:</p>
+        <p class="eq">total² = a² + b²</p>
+        <p class="eq">3² + 4² = 9 + 16 = 25, so total = 5</p>
+        <p>Any arrow can be split into an across part and an up part. Physicists do this constantly: a thrown ball has an across speed that stays the same and an up speed that gravity keeps changing.</p>
+      </div></details>
+      <div class="check" data-lesson="math-vectors">
+        <p class="check__q">Quick check: which of these is a vector?</p>
+        <div class="check__opts"><button>Your age</button><button>The temperature</button><button data-ok>A 20 N push to the left</button></div>
+        <div class="check__a"><div><p>Right: it has a size (20 newtons) and a direction (left). Age and temperature have no direction. Chapter complete if you have ticked them all!</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a class="next field-motion" href="motion.html"><span>Next chapter</span><strong>Motion <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 20"><path d="M0 8h16l-6-6 3-2 11 10-11 10-3-2 6-6H0z" fill="currentColor"/></svg></span></strong></a>

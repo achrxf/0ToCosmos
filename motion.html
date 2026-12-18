@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion — Zero to Cosmos</title>
+<meta name="claude:search" content="A free learning website that teaches physics, maths and space from zero, with 3D scenes, live simulations, gentle maths, true stories, a quiz and a glossary. Bold colour chapters on black, a draggable galaxy and a live ray-traced black hole. Like an interactive science museum or a beginner physics course.">
+<meta name="description" content="Why things move and why they stop: speed, inertia, F = ma, action and reaction, falling, throwing and energy, with live simulations.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Motion — Zero to Cosmos">
+<meta property="og:description" content="Why things move and why they stop: speed, inertia, F = ma, action and reaction, falling, throwing and energy, with live simulations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2393f1f7'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23000'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5.5' fill='none' stroke='%23000' stroke-width='2.6' transform='rotate(-28 16 16)'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/red-hat-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/", "lenis": "./lib/lenis.mjs" } }</script>
+</head>
+<body data-ch="motion">
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="nav__mark" href="index.html" aria-label="Zero to Cosmos, home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="5" fill="#000"/><ellipse cx="13" cy="13" rx="12" ry="5" fill="none" stroke="#000" stroke-width="2.6" transform="rotate(-28 13 13)"/></svg><span>Zero to cosmos</span></a>
+  <ul class="nav__links"><li><button class="nav__chapters" aria-expanded="false" aria-controls="drawer" aria-current="page">Chapters <span class="caret" aria-hidden="true"></span></button></li><li><a href="sky.html" data-ch="sky" style="--accent:#ffb0cf">Night sky</a></li><li><a href="stories.html" data-ch="stories" style="--accent:#ffffff">Stories</a></li><li><a href="glossary.html" data-ch="glossary" style="--accent:#ffffff">Glossary</a></li></ul>
+  <div class="nav__action"><a class="btn btn--sm" href="quiz.html">Take the quiz</a></div>
+  <button class="nav__menu" aria-expanded="false" aria-controls="drawer"><span></span>Menu</button>
+</header>
+<nav class="drawer" id="drawer" aria-label="All chapters and pages"><div class="dr__grid"><a href="math.html" class="dr__ch" style="--c:#f3ea7a"><span class="dr__t">Numbers</span><span class="dr__d">The language of everything</span></a><a href="motion.html" class="dr__ch" style="--c:#fbb65c" aria-current="page"><span class="dr__t">Motion</span><span class="dr__d">Why things move and stop</span></a><a href="gravity.html" class="dr__ch" style="--c:#b9c8ff"><span class="dr__t">Gravity</span><span class="dr__d">The pull of everything</span></a><a href="light.html" class="dr__ch" style="--c:#93f1f7"><span class="dr__t">Light & Time</span><span class="dr__d">The cosmic speed limit</span></a><a href="quantum.html" class="dr__ch" style="--c:#9ae187"><span class="dr__t">Quantum</span><span class="dr__d">The rules of the very small</span></a><a href="space.html" class="dr__ch" style="--c:#ffb0cf"><span class="dr__t">Space</span><span class="dr__d">Planets, stars and scale</span></a><a href="holes.html" class="dr__ch" style="--c:#ff8a6b"><span class="dr__t">Black holes</span><span class="dr__d">Where space and time break</span></a><a href="galaxies.html" class="dr__ch" style="--c:#d4f07a"><span class="dr__t">Galaxies</span><span class="dr__d">And the dark universe</span></a><a href="theories.html" class="dr__ch" style="--c:#e9d5b5"><span class="dr__t">Big theories</span><span class="dr__d">Strings and everything</span></a></div><div class="dr__more"><a href="sky.html" class="dr__x">Night sky</a><a href="stories.html" class="dr__x">Stories</a><a href="glossary.html" class="dr__x">Glossary</a><a href="quiz.html" class="dr__x">Quiz</a><a href="index.html" class="dr__x">Home</a></div></nav>
+<main id="main">
+<section class="ch-hero field" aria-labelledby="ch-title">
+  <div class="ch-hero__art" id="heroGl" role="img" aria-label="Balls thrown in different directions, each tracing a curved path in 3D"></div>
+  <div></div>
+  <div class="ch-hero__text">
+    <h1 class="mask" id="ch-title"><span class="line"><span>Motion</span></span></h1>
+    <p class="ch-hero__sub">Why things move, why they stop, and the three rules that still fly every rocket.</p>
+    <div class="ch-hero__meta">
+      <a class="btn btn--ink" href="#speed">Start the first lesson <span class="arrow" aria-hidden="true">↓</span></a>
+      <span class="ch-hero__count" data-progress-ch="motion" data-total="7"><span data-n>0</span> of 7 lessons done</span>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <h2 id="toc-h">In this chapter</h2>
+  <ol>
+    <li><a href="#speed"><span><span class="t">Speed and speeding up</span><span class="d">Drive a car and watch the graphs draw themselves.</span></span><span class="done" data-done-for="motion-speed"></span></a></li>
+    <li><a href="#inertia"><span><span class="t">Inertia</span><span class="d">Why a sliding puck stops, and why it doesn’t have to.</span></span><span class="done" data-done-for="motion-inertia"></span></a></li>
+    <li><a href="#fma"><span><span class="t">F = ma</span><span class="d">Push harder, go faster. Add mass, go slower.</span></span><span class="done" data-done-for="motion-fma"></span></a></li>
+    <li><a href="#third"><span><span class="t">Every push pushes back</span><span class="d">Skaters, rockets and the third law.</span></span><span class="done" data-done-for="motion-third"></span></a></li>
+    <li><a href="#falling"><span><span class="t">Falling</span><span class="d">A hammer and a feather, on Earth and on the Moon.</span></span><span class="done" data-done-for="motion-falling"></span></a></li>
+    <li><a href="#throw"><span><span class="t">Throwing</span><span class="d">Fire a cannon. Find the angle that goes furthest.</span></span><span class="done" data-done-for="motion-throw"></span></a></li>
+    <li><a href="#energy"><span><span class="t">Energy</span><span class="d">A skater trades height for speed and back.</span></span><span class="done" data-done-for="motion-energy"></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1. SPEED -->
+<section class="lesson" id="speed" aria-labelledby="speed-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="speed-h">Speed and speeding up</h2>
+      <p class="big-idea">Speed is <mark>how far per second</mark>. Acceleration is <mark>how much the speed changes</mark> per second.</p>
+      <p>A car at 20 metres per second covers 20 metres every second. Give it a speed and a direction and you have its <span class="term">velocity</span>. Press the pedal and the speed climbs: that change is <span class="term">acceleration</span>. Brake, and acceleration is negative.</p>
+      <p>Watch the two graphs while you drive. On the distance graph, the steeper the line, the faster you are going: the <span class="term">slope</span> is the speed, just like in the Numbers chapter. Speeding up bends the line into a curve.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: at a steady speed, what shape is the distance–time graph?</p>
+        <div class="predict__opts"><button data-ok>A straight sloping line</button><button>A curve bending upwards</button><button>A flat line</button></div>
+        <div class="predict__a"><div><p>A straight line. Same distance every second means the same slope all the way. Set the pedal to zero after getting up to speed and watch the curve straighten out.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="carCv" style="--ar: 16 / 13" aria-label="A car on a road above two live graphs: distance against time and speed against time"></canvas>
+        <div class="controls">
+          <div class="ctl"><label for="carA">Pedal (acceleration)</label><input type="range" id="carA" min="-3" max="3" step="0.1" value="2"><output for="carA"></output></div>
+          <div class="controls__row"><button class="btn btn--sm" id="carGo">Drive</button><button class="btn btn--sm btn--ghost" id="carReset">Reset</button></div>
+        </div>
+        <div class="readout"><div><span>Time</span><b id="carT">0.0 s</b></div><div><span>Speed</span><b id="carV">0 km/h</b></div><div><span>Distance</span><b id="carX">0 m</b></div></div>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p class="eq">speed = distance ÷ time</p>
+        <p>100 metres in 10 seconds is 10 m/s. To turn m/s into km/h, multiply by 3.6: so 10 m/s is 36 km/h.</p>
+        <p class="eq">acceleration = change in speed ÷ time</p>
+        <p>A car going from 0 to 27 m/s (about 100 km/h) in 9 seconds accelerates at 3 m/s²: three metres per second faster, every second.</p>
+      </div></details>
+      <div class="check" data-lesson="motion-speed">
+        <p class="check__q">Quick check: a runner covers 400 m in 50 s. What is her average speed?</p>
+        <div class="check__opts"><button>20 m/s</button><button data-ok>8 m/s</button><button>450 m/s</button></div>
+        <div class="check__a"><div><p>Yes: 400 ÷ 50 = 8 m/s, which is about 29 km/h.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. INERTIA -->
+<section class="lesson flip" id="inertia" aria-labelledby="in-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="in-h">Inertia</h2>
+      <p class="big-idea">Things keep moving <mark>unless something stops them</mark>. Stopping is the thing that needs explaining.</p>
+      <p>For 2,000 years people followed Aristotle, who said objects naturally come to rest. It seems obvious: roll a ball and it stops. Galileo noticed that the smoother the surface, the further the ball rolls. Take away all <span class="term">friction</span> and it would roll forever.</p>
+      <p>Newton made this his first law: an object stays still, or keeps moving in a straight line at the same speed, unless a <span class="term">force</span> acts on it. That laziness of matter is called <span class="term">inertia</span>. It is why you lurch forward when a bus brakes: your body was simply carrying on.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: a probe coasting in deep space with its engines off. What does it do?</p>
+        <div class="predict__opts"><button>Slowly stops</button><button data-ok>Keeps going at the same speed, forever</button><button>Falls down</button></div>
+        <div class="predict__a"><div><p>It keeps going. Nothing out there rubs against it. Voyager 1 switched off its main engines decades ago and is still flying outwards at about 17 km every second.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="puckCv" style="--ar: 16 / 9" aria-label="A puck sliding across different surfaces"></canvas>
+        <div class="controls">
+          <div class="seg" id="surf"><button data-v="0.5" aria-pressed="false">Carpet</button><button data-v="0.15" aria-pressed="true">Wood</button><button data-v="0.02" aria-pressed="false">Ice</button><button data-v="0" aria-pressed="false">Space</button></div>
+          <div class="controls__row"><button class="btn btn--sm" id="puckGo">Push it</button></div>
+        </div>
+        <p class="stage__caption" id="puckCap">Each push gives the puck the same speed. Only the surface changes.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <aside class="tell"><h3>A story to tell</h3><p>Next time you see a magician pull a tablecloth from under a full set of plates, that is inertia. The plates “want” to stay where they are, and if the cloth moves fast enough, friction does not have time to drag them along.</p></aside>
+      <div class="check" data-lesson="motion-inertia">
+        <p class="check__q">Quick check: why does a sliding book stop on a table?</p>
+        <div class="check__opts"><button>Moving things naturally slow down</button><button data-ok>Friction pushes against its motion</button><button>It runs out of energy by itself</button></div>
+        <div class="check__a"><div><p>Right: friction is a force. Without it, the book would keep sliding.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. F = ma -->
+<section class="lesson" id="fma" aria-labelledby="fma-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="fma-h">F = ma</h2>
+      <p class="big-idea">Push harder, it speeds up faster. Make it heavier, it speeds up slower. <mark>Force = mass × acceleration.</mark></p>
+      <p>This is Newton’s second law, maybe the most useful line in all of physics. A push of one <span class="term">newton</span> makes one kilogram speed up by one metre per second, every second.</p>
+      <p>Kick a football and a bowling ball with the same force: the football flies, the bowling ball barely rolls. Same force, very different <span class="term">mass</span>. Try it on the frictionless floor.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: double the mass, keep the same push. The acceleration…</p>
+        <div class="predict__opts"><button>doubles</button><button data-ok>halves</button><button>stays the same</button></div>
+        <div class="predict__a"><div><p>Halves. a = F ÷ m, so twice the mass means half the acceleration.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="fmaCv" style="--ar: 16 / 9" aria-label="A box pushed along a frictionless floor"></canvas>
+        <div class="controls">
+          <div class="ctl"><label for="fF">Push (force)</label><input type="range" id="fF" min="0" max="100" step="1" value="40"><output for="fF"></output></div>
+          <div class="ctl"><label for="fM">Mass of the box</label><input type="range" id="fM" min="1" max="50" step="1" value="10"><output for="fM"></output></div>
+          <div class="controls__row"><button class="btn btn--sm btn--ghost" id="fReset">Start again</button></div>
+        </div>
+        <div class="readout"><div><span>Acceleration</span><b id="fA">4.0 m/s²</b></div><div><span>Speed now</span><b id="fV">0 m/s</b></div></div>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p class="eq">F = m × a</p>
+        <p>Turn it round to find the acceleration:</p>
+        <p class="eq">a = F ÷ m</p>
+        <p>40 N on a 10 kg box: a = 40 ÷ 10 = 4 m/s². After 3 seconds it is moving at 12 m/s. Engineers use exactly this to size the engines of cars, lifts and rockets.</p>
+      </div></details>
+      <div class="check" data-lesson="motion-fma">
+        <p class="check__q">Quick check: a 2 kg toy car is pushed with 10 N (and no friction). Its acceleration?</p>
+        <div class="check__opts"><button>20 m/s²</button><button data-ok>5 m/s²</button><button>12 m/s²</button></div>
+        <div class="check__a"><div><p>Yes: 10 ÷ 2 = 5 m/s².</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story-field field-motion" aria-labelledby="sf-m">
+  <h2 id="sf-m">The book saved by a comet hunter</h2>
+  <p class="year" aria-hidden="true">1687</p>
+  <div class="story-field__body">
+    <p>Newton’s three laws and his theory of gravity appeared in one book, the Principia. It almost did not get printed. The Royal Society had spent its publishing money on a lavish book about the history of fish, which sold badly.</p>
+    <p>So Edmond Halley, the astronomer who would later predict his comet’s return, paid for the printing out of his own pocket, and edited it too. It became one of the most important books ever written.</p>
+    <p><a class="btn btn--ink" href="stories.html#halley">More stories <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- 4. THIRD LAW -->
+<section class="lesson flip" id="third" aria-labelledby="third-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="third-h">Every push pushes back</h2>
+      <p class="big-idea">You cannot push something without it <mark>pushing you back just as hard</mark>.</p>
+      <p>Newton’s third law: forces come in pairs. Two skaters push off each other and both slide away, in opposite directions. The lighter one goes faster, because the same push acts on less mass.</p>
+      <p>A rocket works the same way. It does not push against the air; it throws hot gas backwards very fast, and the gas pushes the rocket forwards. That is why rockets work in empty space. The total <span class="term">momentum</span> (mass × velocity) stays zero: one side’s forward momentum exactly balances the other side’s backward momentum.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: a 40 kg child and an 80 kg adult push apart on ice. Who moves faster?</p>
+        <div class="predict__opts"><button data-ok>The child, twice as fast</button><button>The adult</button><button>Both the same</button></div>
+        <div class="predict__a"><div><p>The child, at twice the adult’s speed. Same push, half the mass.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="skateCv" style="--ar: 16 / 9" aria-label="Two skaters pushing apart on ice"></canvas>
+        <div class="controls">
+          <div class="ctl"><label for="m1">Left skater</label><input type="range" id="m1" min="20" max="120" step="5" value="40"><output for="m1"></output></div>
+          <div class="ctl"><label for="m2">Right skater</label><input type="range" id="m2" min="20" max="120" step="5" value="80"><output for="m2"></output></div>
+          <div class="controls__row"><button class="btn btn--sm" id="skGo">Push off</button></div>
+        </div>
+        <div class="readout"><div><span>Left speed</span><b id="sk1">0 m/s</b></div><div><span>Right speed</span><b id="sk2">0 m/s</b></div><div><span>Total momentum</span><b id="skP">0</b></div></div>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>Before the push, nobody moves: total momentum is zero. It stays zero, so:</p>
+        <p class="eq">m₁ × v₁ = m₂ × v₂</p>
+        <p class="eq">40 × 2 = 80 × 1</p>
+        <p>The speeds are in the opposite ratio to the masses.</p>
+      </div></details>
+      <div class="check" data-lesson="motion-third">
+        <p class="check__q">Quick check: how does a rocket accelerate in empty space?</p>
+        <div class="check__opts"><button>It pushes on the air behind it</button><button data-ok>It throws gas backwards, and the gas pushes it forwards</button><button>Space pulls it along</button></div>
+        <div class="check__a"><div><p>Exactly. No air needed: just a pair of equal and opposite forces.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. FALLING -->
+<section class="lesson" id="falling" aria-labelledby="fall-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="fall-h">Falling</h2>
+      <p class="big-idea">Without air, <mark>everything falls at the same rate</mark>: a hammer and a feather hit the ground together.</p>
+      <p>On Earth, falling things speed up by about 9.8 m/s every second. Heavier things are pulled harder, but they are also harder to get moving, and the two effects cancel exactly. Feathers only float down because air gets in the way.</p>
+      <p>The rate depends on the world, not the object. On the Moon it is about a sixth of Earth’s, so things fall slowly, like in a dream.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: on the airless Moon, drop a hammer and a feather together. What happens?</p>
+        <div class="predict__opts"><button>The hammer lands first</button><button data-ok>They land together</button><button>The feather floats away</button></div>
+        <div class="predict__a"><div><p>Together. An astronaut actually did this on the Moon in 1971. Try it: switch to the Moon and drop.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="dropCv" style="--ar: 16 / 12" aria-label="A hammer and a feather dropped from the same height"></canvas>
+        <div class="controls">
+          <div class="seg" id="world"><button data-v="earth" aria-pressed="true">Earth, with air</button><button data-v="vacuum" aria-pressed="false">Earth, no air</button><button data-v="moon" aria-pressed="false">Moon</button><button data-v="jupiter" aria-pressed="false">Jupiter</button></div>
+          <div class="controls__row"><button class="btn btn--sm" id="dropGo">Drop them</button></div>
+        </div>
+        <div class="readout"><div><span>Hammer lands after</span><b id="dH">–</b></div><div><span>Feather lands after</span><b id="dF">–</b></div></div>
+        <p class="stage__caption">Dropped from 2 metres. Jupiter has no surface, so imagine a platform in its clouds.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>With no air, after t seconds the distance fallen is:</p>
+        <p class="eq">d = ½ × g × t²</p>
+        <p>On Earth g ≈ 9.8 m/s². After 1 s you have fallen 4.9 m; after 2 s, 19.6 m (four times as far, because time is squared). Flip it round to find how long a fall takes:</p>
+        <p class="eq">t = √(2d ÷ g)</p>
+      </div></details>
+      <aside class="tell"><h3>A story to tell</h3><p>Galileo is said to have dropped balls from the Leaning Tower of Pisa. Historians doubt it happened; the story comes from his assistant, years later. What Galileo certainly did was roll balls down gentle ramps to slow the fall enough to time it, using water dripping from a tank as his clock.</p></aside>
+      <div class="check" data-lesson="motion-falling">
+        <p class="check__q">Quick check: why does a feather fall slowly on Earth?</p>
+        <div class="check__opts"><button>Gravity pulls light things less strongly per kilogram</button><button data-ok>Air pushes against it</button><button>Feathers are magnetic</button></div>
+        <div class="check__a"><div><p>Right. Remove the air and it drops like a stone.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. THROWING -->
+<section class="lesson flip" id="throw" aria-labelledby="throw-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="throw-h">Throwing</h2>
+      <p class="big-idea">A thrown ball does two simple things at once: <mark>glides across steadily</mark> and <mark>falls down</mark>. Together they make a curve.</p>
+      <p>Sideways, nothing pushes the ball (ignoring air), so its across speed never changes. Up and down, gravity tugs it exactly as if you had just dropped it. Combine the two and you get the U-shaped curve called a parabola, from the Numbers chapter.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: with no air, which launch angle throws the furthest?</p>
+        <div class="predict__opts"><button>30°</button><button data-ok>45°</button><button>60°</button><button>As steep as possible</button></div>
+        <div class="predict__a"><div><p>45°, exactly halfway between flat and straight up. Notice too that 30° and 60° land at the same spot. Fire both and see.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="cannonCv" style="--ar: 16 / 10" aria-label="A cannon firing balls in curved paths"></canvas>
+        <div class="controls">
+          <div class="ctl"><label for="cAng">Angle</label><input type="range" id="cAng" min="5" max="85" step="1" value="45"><output for="cAng"></output></div>
+          <div class="ctl"><label for="cSpd">Speed</label><input type="range" id="cSpd" min="10" max="30" step="1" value="20"><output for="cSpd"></output></div>
+          <div class="seg" id="cWorld"><button data-v="9.8" aria-pressed="true">Earth</button><button data-v="1.62" aria-pressed="false">Moon</button></div>
+          <div class="controls__row"><button class="btn btn--sm" id="cFire">Fire</button><button class="btn btn--sm btn--ghost" id="cClear">Clear</button></div>
+        </div>
+        <div class="readout"><div><span>Range</span><b id="cR">–</b></div><div><span>Highest point</span><b id="cH">–</b></div><div><span>Time in the air</span><b id="cT">–</b></div></div>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>Split the launch speed v into an across part and an up part (the arrows from the Numbers chapter). With no air, the range on flat ground is:</p>
+        <p class="eq">range = v² × sin(2 × angle) ÷ g</p>
+        <p>sin(2 × 45°) = sin(90°) = 1, the biggest a sine can be. That is why 45° wins. And sin(60°) = sin(120°), which is why 30° and 60° tie.</p>
+      </div></details>
+      <div class="check" data-lesson="motion-throw">
+        <p class="check__q">Quick check: at the very top of its flight, a thrown ball is…</p>
+        <div class="check__opts"><button>completely still</button><button data-ok>still moving sideways, just not up or down</button><button>speeding up</button></div>
+        <div class="check__a"><div><p>Yes: its across speed never changed. Only the up-and-down part is zero at the top.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ENERGY -->
+<section class="lesson" id="energy" aria-labelledby="en-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="en-h">Energy</h2>
+      <p class="big-idea">Energy is never made or destroyed. It just <mark>changes form</mark>.</p>
+      <p>A skater at the top of a ramp is still but high up: that height is stored energy, <span class="term">potential energy</span>. As she drops, it turns into speed, <span class="term">kinetic energy</span>. Rolling up the other side turns speed back into height. Add friction and a little leaks away as heat each time, until she stops at the bottom.</p>
+      <p>The total never changes. This idea, conservation of <span class="term">energy</span>, holds everywhere we have ever looked: in engines, in stars, in your body turning breakfast into movement.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: with no friction at all, how high does the skater get on the other side?</p>
+        <div class="predict__opts"><button>Lower</button><button data-ok>Exactly the same height she started from</button><button>Higher</button></div>
+        <div class="predict__a"><div><p>Exactly the same height, forever. All the energy comes back as height. Switch friction off to see.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="skaterCv" class="grab" style="--ar: 16 / 11" aria-label="A skater rolling in a half-pipe with energy bars"></canvas>
+        <span class="hint-tag" id="skHint">Drag the skater up the ramp, then let go</span>
+        <div class="controls">
+          <div class="seg" id="fric"><button data-v="0" aria-pressed="true">No friction</button><button data-v="0.08" aria-pressed="false">Some friction</button></div>
+        </div>
+        <p class="stage__caption"><strong style="color:#93f1f7">Height energy</strong>, <strong style="color:#fbb65c">motion energy</strong> and <strong style="color:#ff6b6b">heat</strong> always add up to the same total.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p class="eq">height energy = m × g × h</p>
+        <p class="eq">motion energy = ½ × m × v²</p>
+        <p>Set them equal and the mass cancels out: v² = 2gh. Drop from 5 m and you hit about 10 m/s, whatever you weigh. Note the v squared: double your speed and you carry four times the energy, which is why car crashes at 100 km/h are so much worse than at 50.</p>
+      </div></details>
+      <aside class="tell"><h3>A story to tell</h3><p>The story goes that a young Galileo, bored in Pisa Cathedral, timed a swinging lamp against his own pulse and noticed that big swings and small swings took the same time. Whether or not it happened that way, he was right, and pendulum clocks became the most accurate clocks on Earth for nearly 300 years.</p></aside>
+      <div class="check" data-lesson="motion-energy">
+        <p class="check__q">Quick check: where does a braking car’s motion energy go?</p>
+        <div class="check__opts"><button>It disappears</button><button data-ok>Mostly into heat in the brakes</button><button>Back into the petrol</button></div>
+        <div class="check__a"><div><p>Right: brakes get hot. Electric cars recover some of it to recharge the battery, which is called regenerative braking.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a class="next field-gravity" href="gravity.html"><span>Next chapter</span><strong>Gravity <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 20"><path d="M0 8h16l-6-6 3-2 11 10-11 10-3-2 6-6H0z" fill="currentColor"/></svg></span></strong></a>
+</main>
+<footer class="foot">
+  <div class="foot__tiles">
+    <div class="foot__tile foot__a">
+      <h2>The chapters</h2>
+      <ul>
+        <li><a href="math.html">Numbers: the language of everything</a></li>
+        <li><a href="motion.html">Motion: why things move</a></li>
+        <li><a href="gravity.html">Gravity: the pull of everything</a></li>
+        <li><a href="light.html">Light &amp; Time: the cosmic speed limit</a></li>
+        <li><a href="quantum.html">Quantum: the very small</a></li>
+        <li><a href="space.html">Space: the very big</a></li>
+        <li><a href="holes.html">Black holes: where space breaks</a></li>
+        <li><a href="galaxies.html">Galaxies and the dark universe</a></li>
+        <li><a href="theories.html">The big theories</a></li>
+        <li><a href="sky.html">The night sky in 3D</a></li>
+      </ul>
+    </div>
+    <div class="foot__tile foot__b">
+      <h2>Keep going</h2>
+      <ul>
+        <li><a href="stories.html">Stories worth retelling</a></li>
+        <li><a href="quiz.html">The quiz</a></li>
+        <li><a href="glossary.html">Every word explained</a></li>
+        <li><a href="index.html#how">How this site works</a></li>
+      </ul>
+    </div>
+    <div class="foot__tile foot__c">
+      <h2>About</h2>
+      <p>A free, open learning site for curious people who start from zero. No sign-up, nothing to install: your progress stays on your own device.</p>
+      <p class="foot__small">Every scene is drawn live in your browser with code. Facts checked against standard physics and astronomy references; if you spot a mistake, open an issue on GitHub.</p>
+    </div>
+    <div class="foot__name" aria-hidden="true"><b>Zero to cosmos</b></div>
+  </div>
+</footer>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/fx.js"></script>
+<script type="module" src="js/motion.js"></script>
+</body>
+</html>

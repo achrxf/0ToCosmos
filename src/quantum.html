@@ -1,0 +1,261 @@
+<!--
+title: Quantum — Zero to Cosmos
+desc: The rules of the very small from scratch: atoms in 3D, light in packets, the barcodes of starlight, the double slit, uncertainty and tunnelling.
+ch: quantum
+nav: quantum
+script: js/quantum.js
+-->
+<section class="ch-hero field" aria-labelledby="ch-title">
+  <div class="ch-hero__art" id="heroGl" role="img" aria-label="A cloud of dots showing where an electron is likely to be found around an atom's nucleus"></div>
+  <div></div>
+  <div class="ch-hero__text">
+    <h1 class="mask" id="ch-title"><span class="line"><span>Quantum</span></span></h1>
+    <p class="ch-hero__sub">Down among atoms, the rules change. Things come in packets, and a particle can go through two doors at once.</p>
+    <div class="ch-hero__meta">
+      <a class="btn btn--ink" href="#atoms">Start the first lesson <span class="arrow" aria-hidden="true">↓</span></a>
+      <span class="ch-hero__count" data-progress-ch="quantum" data-total="6"><span data-n>0</span> of 6 lessons done</span>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <h2 id="toc-h">In this chapter</h2>
+  <ol>
+    <li><a href="#atoms"><span><span class="t">Atoms</span><span class="d">Electron clouds you can spin in 3D.</span></span><span class="done" data-done-for="quantum-atoms"></span></a></li>
+    <li><a href="#photons"><span><span class="t">Light in packets</span><span class="d">The experiment that won Einstein his Nobel Prize.</span></span><span class="done" data-done-for="quantum-photons"></span></a></li>
+    <li><a href="#spectra"><span><span class="t">Barcodes of light</span><span class="d">How we know what stars are made of.</span></span><span class="done" data-done-for="quantum-spectra"></span></a></li>
+    <li><a href="#slit"><span><span class="t">The double slit</span><span class="d">One particle, two doors.</span></span><span class="done" data-done-for="quantum-slit"></span></a></li>
+    <li><a href="#uncertainty"><span><span class="t">Uncertainty</span><span class="d">Squeeze one thing, the other spreads.</span></span><span class="done" data-done-for="quantum-uncertainty"></span></a></li>
+    <li><a href="#tunnel"><span><span class="t">Tunnelling</span><span class="d">Walking through walls, and why the Sun shines.</span></span><span class="done" data-done-for="quantum-tunnel"></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1. ATOMS -->
+<section class="lesson" id="atoms" aria-labelledby="at-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="at-h">Atoms</h2>
+      <p class="big-idea">Everything is made of <span class="term" data-term="atom">atoms</span>, and atoms are <mark>almost entirely empty space</mark>.</p>
+      <p>At the centre sits the <span class="term">nucleus</span>: <span class="term" data-term="proton">protons</span> and <span class="term" data-term="neutron">neutrons</span> packed into a tiny dot. If an atom were a football stadium, the nucleus would be a pea on the centre spot. Around it are the <span class="term" data-term="electron">electrons</span>.</p>
+      <p>Forget the picture of electrons circling like tiny planets. An electron is smeared out in a cloud of possibilities, thickest where you are most likely to find it. These clouds, called orbitals, come in strict shapes: spheres, dumbbells, rings. Pick one and spin it around.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: if you squeezed out all the empty space from every atom in every human on Earth, how big would the result be?</p>
+        <div class="predict__opts"><button>About the size of a city</button><button>About the size of a house</button><button data-ok>About the size of a sugar cube</button></div>
+        <div class="predict__a"><div><p>Roughly a sugar cube, though it would weigh as much as all of humanity. That is what neutron stars are: atoms with the emptiness crushed out.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <div id="atomGl" data-lenis-prevent style="aspect-ratio: 1 / 1; position: relative;" role="img" aria-label="A 3D electron cloud you can turn by dragging"></div>
+        <div class="controls"><div class="seg" id="orb"><button data-v="1s" aria-pressed="true">1s: sphere</button><button data-v="2s" aria-pressed="false">2s: sphere in a sphere</button><button data-v="2p" aria-pressed="false">2p: dumbbell</button><button data-v="3dz2" aria-pressed="false">3d: dumbbell and ring</button><button data-v="3dxy" aria-pressed="false">3d: clover</button></div></div>
+        <p class="stage__caption">Drag to turn. Each dot is one place the electron could be found if you looked. The white dot is the nucleus, shown far too big.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <aside class="tell"><h3>A story to tell</h3><p>In 1909, Ernest Rutherford’s team fired tiny particles at gold foil thinner than a page. Most went straight through. A very few bounced almost straight back. Rutherford said it was as unbelievable as firing a shell at tissue paper and having it come back and hit you. The only explanation: nearly all of an atom’s mass is crammed into a minute, dense nucleus.</p></aside>
+      <div class="check" data-lesson="quantum-atoms">
+        <p class="check__q">Quick check: where is most of an atom’s mass?</p>
+        <div class="check__opts"><button>Spread evenly through it</button><button data-ok>In the tiny nucleus at the centre</button><button>In the electrons</button></div>
+        <div class="check__a"><div><p>In the nucleus. Electrons are about 1,800 times lighter than a proton.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PHOTONS -->
+<section class="lesson flip" id="photons" aria-labelledby="ph-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="ph-h">Light in packets</h2>
+      <p class="big-idea">Light arrives in tiny packets called <span class="term" data-term="photon">photons</span>. <mark>Colour decides the size of each packet</mark>; brightness decides how many.</p>
+      <p>Shine light on certain metals and electrons fly off. In the 1900s this was a puzzle: bright red light, however strong, kicks out nothing, while even dim blue light does. If light were only a smooth wave, more brightness should always mean more kick.</p>
+      <p>Einstein’s 1905 answer: light comes in lumps. Each electron is hit by one photon at a time. A red photon simply does not carry enough energy, and sending more of them does not help, just as many small pushes from a child will not throw you over a wall if each one is too weak.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: shine very bright red light on this metal. What happens?</p>
+        <div class="predict__opts"><button>Lots of electrons fly off</button><button data-ok>Nothing at all</button><button>The metal turns red</button></div>
+        <div class="predict__a"><div><p>Nothing. Each red photon is too weak, however many arrive. Now try dim green or blue.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="phCv" style="--ar: 16 / 11" aria-label="Light hitting a metal plate and knocking out electrons"></canvas>
+        <div class="controls">
+          <div class="ctl"><label for="phL">Colour (wavelength)</label><input type="range" id="phL" min="250" max="700" step="1" value="650"><output for="phL"></output></div>
+          <div class="ctl"><label for="phB">Brightness</label><input type="range" id="phB" min="1" max="20" step="1" value="12"><output for="phB"></output></div>
+        </div>
+        <div class="readout"><div><span>Energy per photon</span><b id="phE">–</b></div><div><span>Electrons knocked out</span><b id="phN">0</b></div></div>
+        <p class="stage__caption">The metal is sodium. It needs at least 2.3 electron-volts per photon to free an electron (an electron-volt is a tiny unit of energy).</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>A photon’s energy is Planck’s constant times its frequency:</p>
+        <p class="eq">E = h × f</p>
+        <p>A handy shortcut: energy in electron-volts ≈ 1240 ÷ wavelength in nanometres. Red at 650 nm: 1240 ÷ 650 ≈ 1.9 eV, not enough for sodium. Blue at 450 nm: about 2.8 eV, enough.</p>
+      </div></details>
+      <aside class="tell"><h3>A story to tell</h3><p>Einstein is famous for relativity, but his Nobel Prize in Physics (awarded in 1922 for the year 1921) was for explaining this experiment. The prize committee thought relativity was still too controversial.</p></aside>
+      <div class="check" data-lesson="quantum-photons">
+        <p class="check__q">Quick check: making light brighter means…</p>
+        <div class="check__opts"><button>each photon gets more energy</button><button data-ok>more photons arrive each second</button><button>the photons get faster</button></div>
+        <div class="check__a"><div><p>More photons. The energy of each one depends only on the colour.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SPECTRA -->
+<section class="lesson" id="spectra" aria-labelledby="sc-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="sc-h">Barcodes of light</h2>
+      <p class="big-idea">Electrons can only sit on certain energy “steps”. Jumping down a step <mark>gives out light of one exact colour</mark>.</p>
+      <p>This is where the word <span class="term">quantum</span> comes from: energy in atoms comes in fixed amounts, like the rungs of a ladder, never in between. When an electron drops from a high rung to a lower one, it gives out one photon carrying exactly the difference.</p>
+      <p>Each <span class="term">element</span> has its own ladder, so each glows with its own set of colours: a barcode. Split starlight with a prism and you can read which elements are in a star trillions of kilometres away. Click a rung to lift the electron and watch it fall.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: a bigger drop down the ladder gives light that is…</p>
+        <div class="predict__opts"><button>redder</button><button data-ok>bluer</button><button>brighter but the same colour</button></div>
+        <div class="predict__a"><div><p>Bluer. Bigger energy, shorter wavelength. In hydrogen, the drop from rung 3 to rung 2 makes red; from rung 6 to 2 makes violet.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="scCv" style="--ar: 16 / 12" aria-label="Energy ladder of hydrogen; clicking a rung makes the electron jump and emit coloured light"></canvas>
+        <div class="controls">
+          <div class="seg" id="el"><button data-v="H" aria-pressed="true">Hydrogen</button><button data-v="He" aria-pressed="false">Helium</button><button data-v="Na" aria-pressed="false">Sodium</button></div>
+          <div class="controls__row"><button class="btn btn--sm btn--ghost" data-n="3">Lift to rung 3</button><button class="btn btn--sm btn--ghost" data-n="4">Rung 4</button><button class="btn btn--sm btn--ghost" data-n="5">Rung 5</button><button class="btn btn--sm btn--ghost" data-n="6">Rung 6</button></div>
+        </div>
+        <p class="stage__caption" id="scCap">Hydrogen’s visible lines: drops that end on rung 2.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>For hydrogen, rung n has energy:</p>
+        <p class="eq">E = −13.6 ÷ n² electron-volts</p>
+        <p>Drop from 3 to 2: −13.6/9 − (−13.6/4) = 1.89 eV. Using the shortcut from the last lesson, 1240 ÷ 1.89 ≈ 656 nm: deep red. That exact red glows in hydrogen clouds all over the galaxy.</p>
+      </div></details>
+      <div class="check" data-lesson="quantum-spectra">
+        <p class="check__q">Quick check: how do astronomers know what a star is made of?</p>
+        <div class="check__opts"><button>Space probes collect samples</button><button data-ok>Each element leaves its own pattern of lines in the starlight</button><button>They guess from the colour of the star</button></div>
+        <div class="check__a"><div><p>The barcode. That is how helium was found in the Sun before it was found on Earth.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story-field field-quantum" aria-labelledby="sf-q">
+  <h2 id="sf-q">Stop telling God what to do</h2>
+  <p class="year" aria-hidden="true">1926</p>
+  <div class="story-field__body">
+    <p>Quantum theory says that, at the smallest scale, nature deals in chances: you can predict the odds of where an electron lands, never the exact spot. Einstein, who had helped start the theory, hated this. In a 1926 letter to Max Born he wrote that he was convinced God does not play dice.</p>
+    <p>Niels Bohr, his friend and great rival, is said to have answered that Einstein should stop telling God what to do. Their argument ran for decades. Every experiment since has sided with the dice.</p>
+    <p><a class="btn btn--ink" href="stories.html">More stories <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- 4. DOUBLE SLIT -->
+<section class="lesson wide" id="slit" aria-labelledby="ds-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="ds-h">The double slit</h2>
+      <p class="big-idea">Fire particles one at a time through two slits and they still build up <mark>a wave pattern</mark>. Each one seems to go through both.</p>
+      <p>Remember the interference stripes in Light &amp; Time? Now send electrons, one by one. Each lands as a single dot, like a tiny bullet. But as the dots pile up, they form stripes, which only waves make. Each lone electron is interfering with itself, as if it passed through both slits at once: a <span class="term">superposition</span>.</p>
+      <p>Then the strangest part. Put a detector at the slits to see which one each electron uses, and the stripes vanish. You just get two plain bands. Looking changes what happens. Richard Feynman said this experiment contains the only mystery of quantum mechanics.</p>
+    </div>
+    <div class="lesson__more">
+      <div class="predict">
+        <p class="predict__q">Guess first: switch on the “which slit?” detector. What pattern builds up?</p>
+        <div class="predict__opts"><button>The same stripes</button><button data-ok>Two plain bands, no stripes</button><button>Nothing arrives</button></div>
+        <div class="predict__a"><div><p>Two bands. Knowing which slit forces each electron to pick one, and the interference disappears.</p></div></div>
+      </div>
+      <div class="check" data-lesson="quantum-slit">
+        <p class="check__q">Quick check: each electron arrives at the screen as…</p>
+        <div class="check__opts"><button>a stripe</button><button data-ok>a single dot; the stripes only appear after many</button><button>half an electron from each slit</button></div>
+        <div class="check__a"><div><p>A single dot. The wave tells you where dots are likely; the dot is where this one actually landed.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="dsCv" style="--ar: 21 / 9" aria-label="Electrons fired one at a time at two slits building up a pattern on a screen"></canvas>
+        <div class="controls">
+          <div class="seg" id="dsWatch"><button data-v="0" aria-pressed="true">Don’t watch the slits</button><button data-v="1" aria-pressed="false">Watch which slit</button></div>
+          <div class="ctl"><label for="dsR">Firing rate</label><input type="range" id="dsR" min="1" max="200" step="1" value="30"><output for="dsR"></output></div>
+          <div class="controls__row"><button class="btn btn--sm btn--ghost" id="dsClear">Clear the screen</button><span id="dsN" style="margin-left:auto;color:#a3a3a3"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. UNCERTAINTY -->
+<section class="lesson flip" id="uncertainty" aria-labelledby="un-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="un-h">Uncertainty</h2>
+      <p class="big-idea">The more precisely you pin down <mark>where</mark> a particle is, the less you can know about <mark>where it is going</mark>.</p>
+      <p>Squeeze a beam of particles through a narrower slit and you know their position better. You would expect a tighter beam on the other side. Instead it spreads wider. This is Werner Heisenberg’s <span class="term">uncertainty principle</span> (1927).</p>
+      <p>It is not about clumsy instruments. It is built into nature: a particle simply does not have a perfectly sharp position and a perfectly sharp motion at the same time. It is the same reason a short note on a guitar sounds less exactly pitched than a long one.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: make the slit narrower. The spot on the screen gets…</p>
+        <div class="predict__opts"><button>smaller</button><button data-ok>wider</button><button>the same</button></div>
+        <div class="predict__a"><div><p>Wider. Pinning down position blurs the direction.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="unCv" style="--ar: 16 / 10" aria-label="Particles through a slit spreading out more as the slit narrows"></canvas>
+        <div class="controls"><div class="ctl"><label for="unW">Slit width</label><input type="range" id="unW" min="0.04" max="0.5" step="0.01" value="0.25"><output for="unW"></output></div></div>
+        <div class="readout"><div><span>How well you know where</span><b id="unX">–</b></div><div><span>Spread on the screen</span><b id="unP">–</b></div></div>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>Write the blur in position as Δx and the blur in momentum as Δp. Heisenberg showed:</p>
+        <p class="eq">Δx × Δp ≥ ħ ÷ 2</p>
+        <p>ħ (“h-bar”) is a fantastically small number, about 10⁻³⁴ in everyday units. That is why a thrown cricket ball has a perfectly sensible position and speed, but an electron does not.</p>
+      </div></details>
+      <div class="check" data-lesson="quantum-uncertainty">
+        <p class="check__q">Quick check: why don’t we notice uncertainty with footballs?</p>
+        <div class="check__opts"><button>Footballs are not made of atoms</button><button data-ok>The effect is far too tiny at everyday sizes</button><button>It only works at night</button></div>
+        <div class="check__a"><div><p>Right: ħ is so small that the blur is unmeasurable for anything big.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. TUNNELLING -->
+<section class="lesson" id="tunnel" aria-labelledby="tn-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="tn-h">Tunnelling</h2>
+      <p class="big-idea">A quantum particle can <mark>cross a wall it does not have the energy to climb</mark>.</p>
+      <p>Roll a ball at a hill too high for it and it rolls back, every time. A quantum particle is a spread-out wave, and a little of that wave leaks into and through the barrier. So occasionally the particle simply appears on the other side. This is <span class="term" data-term="tunnelling">tunnelling</span>.</p>
+      <p>The thinner and lower the wall, the more often it happens. It is not a curiosity: the Sun shines because of it. Protons in the Sun’s core are not quite hot enough to smash together by brute force, but they tunnel through their mutual repulsion often enough to keep fusion going.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: make the wall twice as thick. Tunnelling becomes…</p>
+        <div class="predict__opts"><button>half as likely</button><button data-ok>much, much less likely than half</button><button>twice as likely</button></div>
+        <div class="predict__a"><div><p>Far less than half. The chance shrinks exponentially with thickness, the doubling idea from the Numbers chapter run in reverse.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="tnCv" style="--ar: 16 / 10" aria-label="Particles hitting a barrier; most bounce back, a few tunnel through"></canvas>
+        <div class="controls">
+          <div class="ctl"><label for="tnW">Wall thickness</label><input type="range" id="tnW" min="0.2" max="2" step="0.05" value="0.8"><output for="tnW"></output></div>
+          <div class="ctl"><label for="tnH">Wall height</label><input type="range" id="tnH" min="1.1" max="3" step="0.05" value="1.6"><output for="tnH"></output></div>
+        </div>
+        <div class="readout"><div><span>Chance of getting through</span><b id="tnP">–</b></div><div><span>Got through / fired</span><b id="tnC">0 / 0</b></div></div>
+        <p class="stage__caption">Every particle has less energy than the top of the wall. Classically, none should get through.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <aside class="tell"><h3>A story to tell</h3><p>Tunnelling is inside your pocket. Flash memory in phones and USB sticks stores each bit by making electrons tunnel through an ultra-thin insulating layer, trapping them on the other side. Every photo you have taken was saved by quantum tunnelling.</p></aside>
+      <div class="check" data-lesson="quantum-tunnel">
+        <p class="check__q">Quick check: why does tunnelling help the Sun shine?</p>
+        <div class="check__opts"><button>It cools the Sun down</button><button data-ok>It lets protons get close enough to fuse even without quite enough energy</button><button>It creates sunlight from nothing</button></div>
+        <div class="check__a"><div><p>Exactly. Without tunnelling, the Sun’s core would have to be far hotter to shine. Chapter complete if every lesson is ticked!</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a class="next field-space" href="space.html"><span>Next chapter</span><strong>Space <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 20"><path d="M0 8h16l-6-6 3-2 11 10-11 10-3-2 6-6H0z" fill="currentColor"/></svg></span></strong></a>

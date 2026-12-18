@@ -1,0 +1,44 @@
+<!--
+title: Stories worth retelling — Zero to Cosmos
+desc: Twenty-four true stories from the history of physics, maths and space, each with a 30-second version you can retell.
+ch: stories
+nav: stories
+css: css/pages.css
+script: js/stories.js
+-->
+<header class="page-head">
+  <h1 class="mask" id="st-title"><span class="line"><span>Stories worth</span></span><span class="line"><span>retelling</span></span></h1>
+  <p>The people, accidents and arguments behind the ideas. Each one has a 30-second version you could tell at dinner tonight.</p>
+</header>
+<div class="filters">
+  <div class="seg" id="stFilter">
+    <button data-v="all" aria-pressed="true">All</button>
+    <button data-v="math" data-c style="--dot: var(--c-math)" aria-pressed="false">Numbers</button>
+    <button data-v="motion" data-c style="--dot: var(--c-motion)" aria-pressed="false">Motion</button>
+    <button data-v="gravity" data-c style="--dot: var(--c-gravity)" aria-pressed="false">Gravity</button>
+    <button data-v="light" data-c style="--dot: var(--c-light)" aria-pressed="false">Light &amp; Time</button>
+    <button data-v="quantum" data-c style="--dot: var(--c-quantum)" aria-pressed="false">Quantum</button>
+    <button data-v="space" data-c style="--dot: var(--c-space)" aria-pressed="false">Space</button>
+    <button data-v="holes" data-c style="--dot: var(--c-holes)" aria-pressed="false">Black holes</button>
+    <button data-v="galaxies" data-c style="--dot: var(--c-galaxies)" aria-pressed="false">Galaxies</button>
+    <button data-v="theories" data-c style="--dot: var(--c-theories)" aria-pressed="false">Big theories</button>
+  </div>
+  <button class="btn btn--sm btn--paper" id="stRandom">Surprise me</button>
+</div>
+<section class="sgrid" id="stGrid" aria-label="All stories"></section>
+<div style="height: var(--section-gap)"></div>
+
+<dialog class="sdlg" id="stDlg" aria-labelledby="dlgTitle">
+  <button class="btn btn--sm btn--paper sdlg__close" id="dlgClose">Close</button>
+  <div class="sdlg__inner">
+    <div class="sdlg__pic" id="dlgPic"></div>
+    <div class="sdlg__body">
+      <div class="sdlg__meta" id="dlgMeta"></div>
+      <h2 id="dlgTitle"></h2>
+      <div class="retell"><b>The 30-second version</b><p id="dlgTell"></p></div>
+      <div class="sdlg__text" id="dlgText"></div>
+      <p class="twist" id="dlgTwist"></p>
+      <div class="sdlg__nav"><button class="btn btn--sm btn--ghost" id="dlgPrev">← Previous story</button><button class="btn btn--sm" id="dlgNext">Next story →</button><a class="btn btn--sm btn--ghost" id="dlgCh" href="#">Learn the science</a></div>
+    </div>
+  </div>
+</dialog>

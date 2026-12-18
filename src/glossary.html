@@ -1,0 +1,30 @@
+<!--
+title: Glossary — Zero to Cosmos
+desc: Every word on the site explained in plain English, from acceleration to wavelength.
+ch: stories
+nav: glossary
+css: css/pages.css
+script: js/glossary-page.js
+-->
+<header class="page-head">
+  <h1 class="mask" id="g-title"><span class="line"><span>Every word,</span></span><span class="line"><span>explained</span></span></h1>
+  <p>The words physicists use, in plain English. Anywhere on the site, tap an underlined word to see its meaning on the spot.</p>
+</header>
+<div class="gl-tools">
+  <label class="sr-only" for="glQ">Search the glossary</label>
+  <input type="search" id="glQ" placeholder="Search, for example “orbit” or “photon”" autocomplete="off">
+  <div class="seg" id="glCh">
+    <button data-v="all" aria-pressed="true">All</button>
+    <button data-v="math" aria-pressed="false">Numbers</button>
+    <button data-v="motion" aria-pressed="false">Motion</button>
+    <button data-v="gravity" aria-pressed="false">Gravity</button>
+    <button data-v="light" aria-pressed="false">Light &amp; Time</button>
+    <button data-v="quantum" aria-pressed="false">Quantum</button>
+    <button data-v="space" aria-pressed="false">Space</button>
+    <button data-v="holes" aria-pressed="false">Black holes</button>
+    <button data-v="galaxies" aria-pressed="false">Galaxies</button>
+    <button data-v="theories" aria-pressed="false">Big theories</button>
+  </div>
+</div>
+<section class="gl" id="glList" aria-labelledby="g-title"></section>
+<p class="gl-empty" id="glEmpty" hidden>No word matches that. Try a shorter search.</p>

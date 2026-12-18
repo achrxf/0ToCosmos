@@ -1,0 +1,270 @@
+<!--
+title: Galaxies and the dark universe — Zero to Cosmos
+desc: Galaxies, dark matter, gravitational lensing, galaxy collisions, the cosmic web, dark energy, inflation and the fate of the universe, explained from scratch with 3D scenes.
+ch: galaxies
+nav: galaxies
+script: js/galaxies.js
+-->
+<section class="ch-hero ch-hero--dark" aria-labelledby="ch-title">
+  <div class="ch-hero__art" id="heroGl" role="img" aria-label="Two galaxies in 3D, drawn from thousands of stars"></div>
+  <div></div>
+  <div class="ch-hero__text">
+    <h1 class="mask" id="ch-title"><span class="line"><span>Galaxies</span></span></h1>
+    <p class="ch-hero__sub">Islands of hundreds of billions of stars, held together by something we cannot see, in a universe pushed apart by something we do not understand.</p>
+    <div class="ch-hero__meta">
+      <a class="btn" href="#types" style="--accent: var(--c-galaxies)">Start the first lesson <span class="arrow" aria-hidden="true">↓</span></a>
+      <span class="ch-hero__count" data-progress-ch="galaxies" data-total="7"><span data-n>0</span> of 7 lessons done</span>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <h2 id="toc-h">In this chapter</h2>
+  <ol>
+    <li><a href="#types"><span><span class="t">Kinds of galaxy</span><span class="d">Spirals, ellipticals and the irregulars, in 3D.</span></span><span class="done" data-done-for="galaxies-types"></span></a></li>
+    <li><a href="#darkmatter"><span><span class="t">Dark matter</span><span class="d">Galaxies spin too fast. Something is missing.</span></span><span class="done" data-done-for="galaxies-darkmatter"></span></a></li>
+    <li><a href="#lensing"><span><span class="t">Cosmic lenses</span><span class="d">Bend light with a galaxy.</span></span><span class="done" data-done-for="galaxies-lensing"></span></a></li>
+    <li><a href="#collide"><span><span class="t">When galaxies collide</span><span class="d">Smash two together and watch.</span></span><span class="done" data-done-for="galaxies-collide"></span></a></li>
+    <li><a href="#web"><span><span class="t">The cosmic web</span><span class="d">The largest shape in the universe.</span></span><span class="done" data-done-for="galaxies-web"></span></a></li>
+    <li><a href="#darkenergy"><span><span class="t">Dark energy and the fate of everything</span><span class="d">Freeze, crunch or rip?</span></span><span class="done" data-done-for="galaxies-darkenergy"></span></a></li>
+    <li><a href="#inflation"><span><span class="t">The first instant</span><span class="d">Inflation and the oldest light.</span></span><span class="done" data-done-for="galaxies-inflation"></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1. TYPES -->
+<section class="lesson wide" id="types" aria-labelledby="ty-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="ty-h">Kinds of galaxy</h2>
+      <p class="sure" data-l="3"><span class="sure__bars"><i></i><i></i><i></i></span><span>Observed directly</span></p>
+      <p class="big-idea">A <span class="term">galaxy</span> is a city of stars, gas, dust and dark matter. The observable universe holds <mark>hundreds of billions</mark> of them.</p>
+      <p>Edwin Hubble sorted them by shape in 1926, and his scheme still works. <strong>Spirals</strong>, like our Milky Way, are flat spinning discs with arms where new stars are born. <strong>Barred spirals</strong> have a straight bar of stars through the middle; the Milky Way is one of these. <strong>Ellipticals</strong> are smooth balls of mostly old, red stars. <strong>Irregulars</strong> have no tidy shape, often because a neighbour pulled them about. Pick one and spin it.</p>
+    </div>
+    <div class="lesson__more">
+      <div class="predict">
+        <p class="predict__q">Guess first: why are the arms of a spiral galaxy blue, while its centre is yellow?</p>
+        <div class="predict__opts"><button>The centre is hotter</button><button data-ok>The arms are full of young, hot, blue stars; the centre is mostly old ones</button><button>Dust colours them</button></div>
+        <div class="predict__a"><div><p>New stars form in the arms, and the most massive young stars are hot, blue and short-lived. The centre is crowded with old, cooler, yellow-red stars.</p></div></div>
+      </div>
+      <div class="check" data-lesson="galaxies-types">
+        <p class="check__q">Quick check: what kind of galaxy is the Milky Way?</p>
+        <div class="check__opts"><button>Elliptical</button><button data-ok>Barred spiral</button><button>Irregular</button></div>
+        <div class="check__a"><div><p>A barred spiral, about 100,000 light-years across. We live in one of its arms, about 26,000 light-years from the centre.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <div id="typeGl" style="aspect-ratio: 21 / 10; position: relative;" role="img" aria-label="A 3D galaxy that changes between spiral, barred spiral, elliptical and irregular"></div>
+        <div class="controls"><div class="seg" id="gType"><button data-v="spiral" aria-pressed="true">Spiral</button><button data-v="barred" aria-pressed="false">Barred spiral</button><button data-v="elliptical" aria-pressed="false">Elliptical</button><button data-v="irregular" aria-pressed="false">Irregular</button></div></div>
+        <p class="stage__caption" id="gTypeCap"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. DARK MATTER -->
+<section class="lesson" id="darkmatter" aria-labelledby="dm-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="dm-h">Dark matter</h2>
+      <p class="sure" data-l="2"><span class="sure__bars"><i></i><i></i><i></i></span><span>Strong evidence, never caught</span></p>
+      <p class="big-idea">Galaxies spin so fast they should fly apart. <mark>Invisible mass</mark> must be holding them together.</p>
+      <p>Planets far from the Sun orbit slowly, just as Kepler found. Stars far from a galaxy’s centre should do the same. In the 1970s Vera Rubin and Kent Ford measured it carefully, and they do not: outer stars race round as fast as inner ones. The only simple fix is a huge halo of extra, unseen mass around every galaxy. We call it <span class="term">dark matter</span>.</p>
+      <p>Today it is backed by many independent clues, from lensing to the afterglow of the Big Bang. It seems to make up about 85% of all matter. Yet no experiment has ever caught a dark matter particle directly. In September 2026 the LZ experiment reported one intriguing event, but explicitly said it is not a discovery. A minority of physicists think gravity itself needs changing instead.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: with only the stars and gas we can see, how fast should the outermost stars orbit?</p>
+        <div class="predict__opts"><button>Faster than the inner ones</button><button data-ok>Slower than the inner ones</button><button>Exactly the same speed</button></div>
+        <div class="predict__a"><div><p>Slower, like the outer planets. But real galaxies show the same speed all the way out. Switch between the two and watch the outer stars.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="dmCv" style="--ar: 16 / 13" aria-label="A spinning galaxy and a graph of star speed against distance"></canvas>
+        <div class="controls"><div class="seg" id="dmMode"><button data-v="seen" aria-pressed="true">Only what we can see</button><button data-v="real" aria-pressed="false">The real galaxy</button></div></div>
+        <p class="stage__caption" id="dmCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <aside class="tell"><h3>A story to tell</h3><p>In 1933 the Swiss astronomer Fritz Zwicky measured galaxies swarming in the Coma Cluster and found they moved far too fast to be held together by their visible mass. He called the missing stuff “dunkle Materie”: dark matter. Almost nobody listened for forty years, until Vera Rubin’s galaxy measurements made it impossible to ignore.</p></aside>
+      <div class="check" data-lesson="galaxies-darkmatter">
+        <p class="check__q">Quick check: how do we know dark matter is there if we cannot see it?</p>
+        <div class="check__opts"><button>We have photographed it</button><button data-ok>From its gravity: how it moves stars and bends light</button><button>Particle detectors catch it every day</button></div>
+        <div class="check__a"><div><p>Only from its gravity, so far. What it actually is remains one of the biggest open questions in physics.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. LENSING -->
+<section class="lesson flip" id="lensing" aria-labelledby="ln-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="ln-h">Cosmic lenses</h2>
+      <p class="sure" data-l="3"><span class="sure__bars"><i></i><i></i><i></i></span><span>Observed directly</span></p>
+      <p class="big-idea">A heavy galaxy bends the light of things behind it, like <mark>a giant magnifying glass</mark>.</p>
+      <p>Mass curves space, and light follows the curve: the Gravity chapter’s 1919 eclipse, on a cosmic scale. When a galaxy or cluster sits in front of a more distant galaxy, the background one is smeared into arcs, split into several copies, or, when perfectly lined up, stretched into a complete circle called an Einstein ring. <span class="term" data-term="gravitational lensing">Gravitational lensing</span> lets astronomers weigh things they cannot see, which is one of the best pieces of evidence for dark matter.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: what happens when the lens sits exactly in front of the background galaxy?</p>
+        <div class="predict__opts"><button>The galaxy disappears</button><button data-ok>It becomes a ring</button><button>Nothing changes</button></div>
+        <div class="predict__a"><div><p>A ring: light can bend round every side equally. Drag the lens to the middle of the galaxy.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="lensCv" class="grab" style="--ar: 16 / 11" aria-label="A background galaxy distorted by a lens you can drag"></canvas>
+        <span class="hint-tag" id="lensHint">Drag the lens</span>
+        <div class="controls"><div class="ctl"><label for="lnM">Lens mass</label><input type="range" id="lnM" min="0" max="1" step="0.01" value="0.55"><output for="lnM"></output></div></div>
+        <p class="stage__caption">Each pixel’s light is traced back through the lens to the galaxy behind it, using Einstein’s bending formula.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <div class="check" data-lesson="galaxies-lensing">
+        <p class="check__q">Quick check: what causes gravitational lensing?</p>
+        <div class="check__opts"><button>Glass-like gas between galaxies</button><button data-ok>Mass curving the space that light travels through</button><button>Dust scattering light</button></div>
+        <div class="check__a"><div><p>Right: gravity bending light, exactly as general relativity predicts.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story-field field-galaxies" aria-labelledby="sf-g1">
+  <h2 id="sf-g1">The universe is speeding up</h2>
+  <p class="year" aria-hidden="true">1998</p>
+  <div class="story-field__body">
+    <p>Two rival teams set out to measure how much the expansion of the universe was slowing down, by timing exploding stars billions of light-years away. Gravity, everyone assumed, must be putting on the brakes.</p>
+    <p>Both teams found the opposite: distant supernovae were fainter than expected, because the expansion is speeding up. Something is pushing the universe apart. Saul Perlmutter, Brian Schmidt and Adam Riess shared the 2011 Nobel Prize. The something was named dark energy.</p>
+    <p><a class="btn btn--ink" href="stories.html">More stories <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- 4. COLLISIONS -->
+<section class="lesson wide" id="collide" aria-labelledby="co-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="co-h">When galaxies collide</h2>
+      <p class="sure" data-l="3"><span class="sure__bars"><i></i><i></i><i></i></span><span>Observed directly</span></p>
+      <p class="big-idea">Galaxies crash into each other all the time, yet <mark>their stars almost never touch</mark>.</p>
+      <p>Stars are so far apart that two galaxies pass through each other like two swarms of bees. Gravity does the damage instead, flinging out long tails of stars, squeezing gas clouds into bursts of new stars, and eventually merging both into one bigger galaxy. Many ellipticals are the wreckage of such mergers.</p>
+      <p>Our neighbour, the Andromeda galaxy, is heading our way at about 110 km per second. For years the forecast was a collision in about 4.5 billion years. A 2025 study using newer measurements found only about a 50% chance of a merger in the next 10 billion years. Press Collide to see what a merger looks like.</p>
+    </div>
+    <div class="lesson__more">
+      <div class="predict">
+        <p class="predict__q">Guess first: when the Milky Way and Andromeda collide, how many stars will crash into each other?</p>
+        <div class="predict__opts"><button>Millions</button><button>About half</button><button data-ok>Almost none</button></div>
+        <div class="predict__a"><div><p>Almost none. If stars were grains of sand, they would be kilometres apart. The sky would change, but the Sun would be very unlikely to hit anything.</p></div></div>
+      </div>
+      <div class="check" data-lesson="galaxies-collide">
+        <p class="check__q">Quick check: what shapes the long tails of stars in colliding galaxies?</p>
+        <div class="check__opts"><button>Stars bumping into each other</button><button data-ok>Gravity tugging on each galaxy as they swing past</button><button>Explosions</button></div>
+        <div class="check__a"><div><p>Tidal forces again: the same stretching as the ocean tides, on a scale of tens of thousands of light-years.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <div id="collideGl" data-lenis-prevent style="aspect-ratio: 21 / 10; position: relative;" role="img" aria-label="Two 3D galaxies colliding and forming tidal tails"></div>
+        <div class="controls"><div class="controls__row"><button class="btn btn--sm" id="coGo" style="--accent: var(--c-galaxies)">Collide</button><button class="btn btn--sm btn--ghost" id="coReset">Reset</button></div></div>
+        <p class="stage__caption">A simplified simulation: thousands of stars move under the gravity of two galaxy cores. Hundreds of millions of years pass every few seconds. Drag to look around.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. COSMIC WEB -->
+<section class="lesson" id="web" aria-labelledby="wb-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="wb-h">The cosmic web</h2>
+      <p class="sure" data-l="3"><span class="sure__bars"><i></i><i></i><i></i></span><span>Mapped by surveys</span></p>
+      <p class="big-idea">Zoom out far enough and galaxies form <mark>a web of filaments around vast empty voids</mark>.</p>
+      <p>Galaxies are not scattered evenly. They gather into groups and clusters, strung along threads hundreds of millions of light-years long, with bubbles of almost nothing in between. The <span class="term">cosmic web</span> grew from tiny ripples in the young universe, pulled into shape mostly by the gravity of dark matter. In each dot below, picture an entire galaxy.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: what fills most of the volume of the universe?</p>
+        <div class="predict__opts"><button>Galaxy clusters</button><button>Filaments</button><button data-ok>Nearly empty voids</button></div>
+        <div class="predict__a"><div><p>Voids. Most galaxies live on the threads and knots, but most of the space is between them.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <div id="webGl" data-lenis-prevent style="aspect-ratio: 1 / 1; position: relative;" role="img" aria-label="A 3D cosmic web of filaments and voids you can turn"></div>
+        <p class="stage__caption">A model of a cube of universe about a billion light-years across. Drag to turn, scroll or pinch to fly in.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <div class="check" data-lesson="galaxies-web">
+        <p class="check__q">Quick check: what mainly pulled the cosmic web into shape?</p>
+        <div class="check__opts"><button>Magnetism</button><button data-ok>The gravity of dark matter</button><button>Dark energy</button></div>
+        <div class="check__a"><div><p>Right. Ordinary matter fell into the dark matter’s gravity and lit it up with galaxies.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. DARK ENERGY & FATE -->
+<section class="lesson flip" id="darkenergy" aria-labelledby="de-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="de-h">Dark energy and the fate of everything</h2>
+      <p class="sure" data-l="2"><span class="sure__bars"><i></i><i></i><i></i></span><span>Measured, not understood</span></p>
+      <p class="big-idea">The fate of the universe is a tug of war: <mark>matter pulls it together, dark energy pushes it apart</mark>.</p>
+      <p>Measurements suggest the universe is roughly 5% ordinary matter, 27% <span class="term">dark matter</span> and 68% <span class="term">dark energy</span>. Nobody knows what dark energy is. The simplest idea is that empty space itself has a little energy that never changes. If so, the expansion speeds up forever and the universe ends cold and dark: the “big freeze”.</p>
+      <p>But in 2024 and 2025 the DESI survey, mapping millions of galaxies, found hints that dark energy may be weakening over time. That is not proven yet. And two ways of measuring today’s expansion rate still disagree, the <span class="term" data-term="hubble tension">Hubble tension</span>, which 2026 measurements made harder to explain away. Cosmology may be on the edge of something new. Mix your own universe and see how it ends.</p>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="deCv" style="--ar: 16 / 11" aria-label="A graph of the size of the universe over time for different mixes of matter and dark energy"></canvas>
+        <div class="controls">
+          <div class="ctl"><label for="deM">Matter</label><input type="range" id="deM" min="0" max="3" step="0.01" value="0.31"><output for="deM"></output></div>
+          <div class="ctl"><label for="deL">Dark energy</label><input type="range" id="deL" min="-1" max="2" step="0.01" value="0.69"><output for="deL"></output></div>
+          <div class="controls__row"><button class="btn btn--sm btn--ghost" data-p="0.31,0.69">Our universe</button><button class="btn btn--sm btn--ghost" data-p="2.5,0">Big crunch</button><button class="btn btn--sm btn--ghost" data-p="0.2,1.6">Runaway expansion</button></div>
+        </div>
+        <p class="stage__caption" id="deCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>The graph solves Friedmann’s equation, which says how fast the universe’s size a grows:</p>
+        <p class="eq">(growth rate)² ∝ matter ÷ a³ + dark energy</p>
+        <p>Matter thins out as the universe grows (divided by a³, because volume grows as the cube), but this simplest dark energy does not thin out at all. So however small it starts, it eventually wins. That is why the expansion began speeding up about 5 billion years ago.</p>
+      </div></details>
+      <div class="check" data-lesson="galaxies-darkenergy">
+        <p class="check__q">Quick check: what did astronomers discover in 1998?</p>
+        <div class="check__opts"><button>The expansion is slowing down</button><button data-ok>The expansion is speeding up</button><button>The universe is shrinking</button></div>
+        <div class="check__a"><div><p>Speeding up, which is what “dark energy” was named to explain.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. INFLATION AND THE CMB -->
+<section class="lesson" id="inflation" aria-labelledby="in-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="in-h">The first instant</h2>
+      <p class="sure" data-l="2"><span class="sure__bars"><i></i><i></i><i></i></span><span>Strong evidence, still debated</span></p>
+      <p class="big-idea">The oldest light in the universe is a baby picture of everything, and it hints that the universe began with <mark>a sudden enormous stretch</mark>.</p>
+      <p>About 380,000 years after the Big Bang, the universe cooled enough for light to travel freely. That light still arrives from every direction: the <span class="term">cosmic microwave background</span>. Its temperature is almost perfectly even, varying by only about 1 part in 100,000. Those faint ripples were the seeds of every galaxy.</p>
+      <p>Why is it so even, when opposite sides of the sky never had time to touch? The leading answer is <span class="term">inflation</span>: in the first tiny fraction of a second, space expanded by a factor of at least 10²⁶, stretching a tiny, smooth patch to cosmic size. It fits the evidence well, but it has not been confirmed directly, and some physicists propose alternatives.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: where did the seeds of galaxies come from, according to inflation?</p>
+        <div class="predict__opts"><button>Leftover stars from a previous universe</button><button data-ok>Tiny quantum jitters, stretched to enormous size</button><button>Dark energy</button></div>
+        <div class="predict__a"><div><p>Quantum jitters, the uncertainty of the Quantum chapter, blown up by inflation. If this is right, the largest structures in the universe began as the smallest effects in physics.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="cmbCv" style="--ar: 16 / 10" aria-label="A map of the cosmic microwave background across the whole sky"></canvas>
+        <div class="controls"><div class="ctl"><label for="cmbC">Contrast</label><input type="range" id="cmbC" min="1" max="100" step="1" value="1"><output for="cmbC"></output></div></div>
+        <p class="stage__caption" id="cmbCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <div class="check" data-lesson="galaxies-inflation">
+        <p class="check__q">Quick check: what is the cosmic microwave background?</p>
+        <div class="check__opts"><button>Radio noise from our galaxy</button><button data-ok>Light released when the universe was about 380,000 years old</button><button>The edge of the universe</button></div>
+        <div class="check__a"><div><p>Right: the oldest light we can see, stretched into microwaves by the expansion. Chapter complete if every lesson is ticked!</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a class="next field-theories" href="theories.html"><span>Next chapter</span><strong>Big theories <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 20"><path d="M0 8h16l-6-6 3-2 11 10-11 10-3-2 6-6H0z" fill="currentColor"/></svg></span></strong></a>

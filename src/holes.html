@@ -1,0 +1,290 @@
+<!--
+title: Black holes — Zero to Cosmos
+desc: Black holes from scratch: their parts in 3D, how big they get, spaghettification, frozen time, falling in, Hawking radiation and the sound of two black holes colliding.
+ch: holes
+nav: holes
+script: js/holes.js
+-->
+<section class="ch-hero ch-hero--dark" aria-labelledby="ch-title">
+  <div class="ch-hero__art" id="bhHero" role="img" aria-label="A black hole bending the light of its glowing disc, ray-traced live"></div>
+  <div></div>
+  <div class="ch-hero__text">
+    <h1 class="mask" id="ch-title"><span class="line"><span>Black holes</span></span></h1>
+    <p class="ch-hero__sub">The strangest objects in the universe: where gravity wins completely, time slows to a stop, and our best theories break.</p>
+    <div class="ch-hero__meta">
+      <a class="btn" href="#anatomy">Start the first lesson <span class="arrow" aria-hidden="true">↓</span></a>
+      <span class="ch-hero__count" data-progress-ch="holes" data-total="7"><span data-n>0</span> of 7 lessons done</span>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <h2 id="toc-h">In this chapter</h2>
+  <ol>
+    <li><a href="#anatomy"><span><span class="t">Anatomy of a black hole</span><span class="d">Every part, labelled, in 3D.</span></span><span class="done" data-done-for="holes-anatomy"></span></a></li>
+    <li><a href="#sizes"><span><span class="t">From small to monstrous</span><span class="d">Black holes as big as a city or a solar system.</span></span><span class="done" data-done-for="holes-sizes"></span></a></li>
+    <li><a href="#tides"><span><span class="t">Spaghettification</span><span class="d">Why a small black hole is more dangerous.</span></span><span class="done" data-done-for="holes-tides"></span></a></li>
+    <li><a href="#time"><span><span class="t">Where time slows down</span><span class="d">An hour here, years back home.</span></span><span class="done" data-done-for="holes-time"></span></a></li>
+    <li><a href="#falling"><span><span class="t">Falling in</span><span class="d">Two people, two completely different stories.</span></span><span class="done" data-done-for="holes-falling"></span></a></li>
+    <li><a href="#hawking"><span><span class="t">Black holes evaporate</span><span class="d">Hawking’s glow and the information puzzle.</span></span><span class="done" data-done-for="holes-hawking"></span></a></li>
+    <li><a href="#chirp"><span><span class="t">The sound of a collision</span><span class="d">Hear two black holes merge.</span></span><span class="done" data-done-for="holes-waves"></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1. ANATOMY -->
+<section class="lesson wide" id="anatomy" aria-labelledby="an-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="an-h">Anatomy of a black hole</h2>
+      <p class="sure" data-l="3"><span class="sure__bars"><i></i><i></i><i></i></span><span>Tested many times</span></p>
+      <p class="big-idea">A black hole is not a thing with a surface. It is <mark>a region of space</mark> that nothing can leave.</p>
+      <p>Its edge, the <span class="term">event horizon</span>, is a one-way door. Outside it there is a ring where light itself can orbit, the <span class="term">photon sphere</span>. Further out is the closest place anything can orbit safely; inside that, gas plunges straight in. That gas forms a white-hot <span class="term">accretion disc</span>, and some black holes fire jets of particles out from their poles at nearly the speed of light.</p>
+      <p>At the very centre, Einstein’s equations predict a <span class="term">singularity</span>: infinite density in zero size. Almost every physicist reads that as a sign the theory has broken, not as a real infinity. What is truly there is one of the biggest open questions in science, and the reason for the Big theories chapter.</p>
+    </div>
+    <div class="lesson__more">
+      <div class="predict">
+        <p class="predict__q">Guess first: is a black hole a hole?</p>
+        <div class="predict__opts"><button>Yes, a tunnel to somewhere else</button><button data-ok>No, it is an extremely concentrated mass</button><button>Yes, a hole in the ground of space</button></div>
+        <div class="predict__a"><div><p>It is mass squeezed so small that its gravity traps light. The name is a nickname, popularised in 1967. Ideas about wormholes exist on paper, but no real black hole is known to lead anywhere.</p></div></div>
+      </div>
+      <div class="check" data-lesson="holes-anatomy">
+        <p class="check__q">Quick check: what is the event horizon?</p>
+        <div class="check__opts"><button>A solid shell around the black hole</button><button data-ok>The boundary of no return: inside it, every path leads inwards</button><button>The glowing disc of gas</button></div>
+        <div class="check__a"><div><p>Right. You would feel nothing special crossing it, yet you could never come back.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <div id="anatGl" data-lenis-prevent style="aspect-ratio: 21 / 10; position: relative;" role="img" aria-label="A labelled 3D model of a black hole: horizon, photon sphere, innermost orbit, accretion disc and jets"></div>
+        <div class="anat-labels" id="anatLabels" aria-hidden="true"></div>
+        <div class="controls"><div class="seg" id="anatPart">
+          <button data-v="horizon" aria-pressed="true">Event horizon</button><button data-v="photon" aria-pressed="false">Photon sphere</button><button data-v="isco" aria-pressed="false">Last safe orbit</button><button data-v="disc" aria-pressed="false">Accretion disc</button><button data-v="jets" aria-pressed="false">Jets</button><button data-v="centre" aria-pressed="false">The centre</button>
+        </div></div>
+        <p class="stage__caption" id="anatCap"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SIZES -->
+<section class="lesson" id="sizes" aria-labelledby="sz-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="sz-h">From small to monstrous</h2>
+      <p class="sure" data-l="3"><span class="sure__bars"><i></i><i></i><i></i></span><span>Observed directly</span></p>
+      <p class="big-idea">Double the mass, <mark>double the size</mark>. Black holes range from a few times the Sun’s mass to billions.</p>
+      <p><strong>Stellar black holes</strong> are the collapsed cores of giant stars, a few to over a hundred Suns heavy, with horizons tens to hundreds of kilometres across. <strong>Supermassive</strong> ones sit in the centres of galaxies, millions to billions of Suns heavy. Ours, Sagittarius A*, is about 4 million Suns. Rarer <strong>intermediate</strong> ones are in between. Tiny <strong>primordial</strong> black holes from the Big Bang may exist, but none has been found.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: the average density inside the horizon of a black hole 100 million times the Sun’s mass is…</p>
+        <div class="predict__opts"><button>Unimaginably high</button><button data-ok>About the density of water</button><button>Exactly zero</button></div>
+        <div class="predict__a"><div><p>About water. The horizon grows in proportion to mass, but its volume grows with the cube, so huge black holes are surprisingly “thin” on average. Slide the mass up and watch the density fall.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="sizeCv" style="--ar: 16 / 11" aria-label="A black hole's horizon drawn to scale next to familiar objects"></canvas>
+        <div class="controls"><div class="ctl"><label for="szM">Mass</label><input type="range" id="szM" min="0" max="10.2" step="0.01" value="1"><output for="szM"></output></div>
+        <div class="controls__row"><button class="btn btn--sm btn--ghost" data-m="1.32">Cygnus X-1</button><button class="btn btn--sm btn--ghost" data-m="6.63">Our galaxy’s centre</button><button class="btn btn--sm btn--ghost" data-m="9.81">M87*</button></div></div>
+        <div class="readout"><div><span>Horizon width</span><b id="szR">–</b></div><div><span>Average density</span><b id="szD">–</b></div></div>
+        <p class="stage__caption" id="szCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>The radius of the horizon (the Schwarzschild radius) is:</p>
+        <p class="eq">r = 2GM ÷ c²</p>
+        <p>In plain numbers: about 3 km for every Sun’s worth of mass. A 10-Sun black hole is about 30 km in radius, 60 km across: the size of a large city.</p>
+      </div></details>
+      <aside class="tell"><h3>A story to tell</h3><p>In 1974 Stephen Hawking bet his friend Kip Thorne that Cygnus X-1, a powerful X-ray source, was not a black hole. He called it an insurance policy: if black holes turned out not to exist, at least he would win the bet. By 1990 the evidence was overwhelming, and Hawking broke into Thorne’s office to sign the bet as lost.</p></aside>
+      <div class="check" data-lesson="holes-sizes">
+        <p class="check__q">Quick check: a black hole twice as heavy has a horizon that is…</p>
+        <div class="check__opts"><button>the same size</button><button data-ok>twice as wide</button><button>four times as wide</button></div>
+        <div class="check__a"><div><p>Twice as wide: the radius is proportional to the mass.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. TIDES -->
+<section class="lesson flip" id="tides" aria-labelledby="td-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="td-h">Spaghettification</h2>
+      <p class="sure" data-l="3"><span class="sure__bars"><i></i><i></i><i></i></span><span>Seen in stars torn apart</span></p>
+      <p class="big-idea">Near a black hole, your feet are pulled <mark>much harder than your head</mark>. You get stretched like spaghetti.</p>
+      <p>It is the same tidal stretch that makes the sea bulge in the Gravity chapter, cranked up enormously. Physicists genuinely call it <span class="term">spaghettification</span>. Astronomers have watched it happen to whole stars that strayed too close, flaring up as they were shredded.</p>
+      <p>The twist: small black holes are the deadly ones. Their tides become lethal long before you reach the horizon. Around a supermassive black hole the stretch at the horizon is gentle, and you would cross it in one piece.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: which black hole would you rather fall into?</p>
+        <div class="predict__opts"><button>A small 10-Sun one</button><button data-ok>A giant 4-million-Sun one</button><button>It makes no difference</button></div>
+        <div class="predict__a"><div><p>The giant. You would still never get out, but you would cross the horizon intact. A 10-Sun black hole tears you apart more than a thousand kilometres before you reach it.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="tideCv" style="--ar: 16 / 11" aria-label="An astronaut falling towards a black hole, stretched by tides"></canvas>
+        <div class="controls">
+          <div class="seg" id="tdM"><button data-v="10" aria-pressed="true">10 Suns</button><button data-v="4e6" aria-pressed="false">4 million Suns</button><button data-v="1e9" aria-pressed="false">1 billion Suns</button></div>
+          <div class="controls__row"><button class="btn btn--sm" id="tdGo">Drop the astronaut</button></div>
+        </div>
+        <p class="stage__caption" id="tdCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <div class="check" data-lesson="holes-tides">
+        <p class="check__q">Quick check: why are small black holes worse for tides at the horizon?</p>
+        <div class="check__opts"><button>They are hotter</button><button data-ok>Their horizon is so close to the centre that the pull changes very sharply across your body</button><button>They spin faster</button></div>
+        <div class="check__a"><div><p>Exactly. The stretch depends on how fast gravity changes with distance, and close to a small mass it changes ferociously.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story-field field-holes" aria-labelledby="sf-h1">
+  <h2 id="sf-h1">The man who imagined dark stars</h2>
+  <p class="year" aria-hidden="true">1783</p>
+  <div class="story-field__body">
+    <p>More than a century before Einstein, an English country clergyman, John Michell, used Newton’s gravity to ask a simple question: what if a star were so heavy that the speed needed to escape it was faster than light?</p>
+    <p>Its light could never leave, he reasoned, so it would be invisible. But we might still spot it by its gravity tugging on a companion star. That is exactly how the first black holes were found almost 200 years later.</p>
+    <p><a class="btn btn--ink" href="stories.html">More stories <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- 4. TIME -->
+<section class="lesson" id="time" aria-labelledby="tm-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="tm-h">Where time slows down</h2>
+      <p class="sure" data-l="3"><span class="sure__bars"><i></i><i></i><i></i></span><span>Measured on Earth</span></p>
+      <p class="big-idea">Gravity slows time. Near a horizon it slows <mark>almost to a stop</mark>.</p>
+      <p>This is the same effect that GPS satellites correct for, from the Gravity chapter, made enormous. A friend hovering just outside a black hole would see your life rush by like a film on fast-forward, while to you, their clock would seem nearly frozen. Neither is wrong: time really does run at different rates in different places.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: as your friend hovers closer and closer to the horizon, their clock compared with yours…</p>
+        <div class="predict__opts"><button>runs faster</button><button data-ok>runs slower and slower, towards a standstill</button><button>stays the same</button></div>
+        <div class="predict__a"><div><p>Slower and slower. At the horizon itself, seen from far away, it would stop completely.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="timeCv" style="--ar: 16 / 10" aria-label="Two clocks: one far away, one hovering near a black hole"></canvas>
+        <div class="controls"><div class="ctl"><label for="tmR">Hover distance</label><input type="range" id="tmR" min="0" max="1" step="0.001" value="0.5"><output for="tmR"></output></div></div>
+        <div class="readout"><div><span>1 hour for your friend is</span><b id="tmX">–</b></div><div><span>for you, far away</span><b id="tmF">–</b></div></div>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>For a clock hovering at distance r from a black hole whose horizon radius is rₛ, time runs slower by the factor:</p>
+        <p class="eq">√(1 − rₛ ÷ r)</p>
+        <p>At twice the horizon radius: √(1 − 0.5) ≈ 0.71, so the hovering clock runs at about 71% of the far-away rate. As r approaches rₛ, the factor approaches zero.</p>
+      </div></details>
+      <aside class="tell"><h3>A story to tell</h3><p>In the film Interstellar, one hour on a planet near the black hole Gargantua equals seven years on Earth. Kip Thorne, the physicist who advised the film (and later shared a Nobel Prize for detecting gravitational waves), worked out that this needs a gigantic black hole spinning at almost the fastest rate nature allows.</p></aside>
+      <div class="check" data-lesson="holes-time">
+        <p class="check__q">Quick check: is the slowing of time near a black hole real or an illusion?</p>
+        <div class="check__opts"><button>An illusion caused by the light being delayed</button><button data-ok>Real: less time actually passes there</button><button>It only happens in films</button></div>
+        <div class="check__a"><div><p>Real. Atomic clocks show it even between floors of a building on Earth.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. FALLING -->
+<section class="lesson flip" id="falling" aria-labelledby="fl-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="fl-h">Falling in</h2>
+      <p class="sure" data-l="2"><span class="sure__bars"><i></i><i></i><i></i></span><span>Solid theory, can’t be visited</span></p>
+      <p class="big-idea">The same fall tells <mark>two completely different stories</mark>, depending on who is watching.</p>
+      <p>Imagine Ada falls into a giant black hole while Ben watches from a safe distance. Ben sees Ada slow down as she nears the horizon, her light stretched redder and dimmer, until she seems to freeze at the edge and fade from sight. He never sees her cross.</p>
+      <p>Ada notices nothing special at all. She sails across the horizon in a finite time, and only later do the tides grow and she meets whatever lies at the centre. Both stories are correct, because time itself runs differently for the two of them.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: does Ada notice the moment she crosses the horizon?</p>
+        <div class="predict__opts"><button>Yes, there is a bump</button><button data-ok>No, nothing special happens at that spot</button><button>She bounces off</button></div>
+        <div class="predict__a"><div><p>Nothing special, for a big black hole. That is part of what makes the horizon so eerie: it is a boundary in space and time, not a wall.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="fallCv" style="--ar: 16 / 10" aria-label="Split view: what the watcher sees and what the faller experiences"></canvas>
+        <div class="controls"><div class="controls__row"><button class="btn btn--sm" id="flGo">Drop Ada</button></div></div>
+        <p class="stage__caption">Left: Ben’s view from far away. Right: Ada’s own clock. Same fall, same moment.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <div class="check" data-lesson="holes-falling">
+        <p class="check__q">Quick check: from far away, what do you see when something falls into a black hole?</p>
+        <div class="check__opts"><button>It vanishes with a flash</button><button data-ok>It slows down, reddens and fades at the horizon, never quite crossing</button><button>It comes out the other side</button></div>
+        <div class="check__a"><div><p>Right: its light takes longer and longer to climb out, stretched redder and fainter.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. HAWKING -->
+<section class="lesson" id="hawking" aria-labelledby="hw-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="hw-h">Black holes evaporate</h2>
+      <p class="sure" data-l="2"><span class="sure__bars"><i></i><i></i><i></i></span><span>Strong theory, not yet observed</span></p>
+      <p class="big-idea">Quantum physics says black holes <mark>slowly glow, shrink and finally vanish</mark>.</p>
+      <p>In 1974 Stephen Hawking combined quantum physics with Einstein’s gravity near a horizon and found something shocking: black holes are not completely black. They give off a faint glow, now called <span class="term">Hawking radiation</span>, and lose mass as they do. Smaller black holes are hotter and evaporate faster, finishing in a final burst.</p>
+      <p>For real black holes the glow is far too faint to detect: a Sun-mass black hole is colder than the afterglow of the Big Bang, and takes vastly longer than the age of the universe to evaporate.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: which evaporates faster?</p>
+        <div class="predict__opts"><button>A big black hole</button><button data-ok>A small black hole</button><button>They all last forever</button></div>
+        <div class="predict__a"><div><p>The small one. Halve the mass and the lifetime falls to an eighth. A black hole weighing as much as a small mountain would last about as long as the universe has existed so far.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="hawkCv" style="--ar: 16 / 11" aria-label="A black hole giving off Hawking radiation"></canvas>
+        <div class="controls"><div class="ctl"><label for="hwM">Mass</label><input type="range" id="hwM" min="9" max="40" step="0.01" value="30.3"><output for="hwM"></output></div></div>
+        <div class="readout"><div><span>Temperature</span><b id="hwT">–</b></div><div><span>Time to evaporate</span><b id="hwL">–</b></div></div>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <aside class="tell"><h3>A story to tell: the information paradox</h3><p>Quantum physics insists information is never truly destroyed: in principle you could rebuild a burnt book from its smoke and ash. But if a black hole swallows a book and then evaporates into featureless glow, where did the information go? Hawking argued for decades that it was lost; others insisted it must escape. In 2004 he conceded and paid out a bet with an encyclopaedia of baseball, from which, he joked, information could be retrieved with ease. The full answer is still being worked out, and it may be a clue to the theory of everything.</p></aside>
+      <div class="check" data-lesson="holes-hawking">
+        <p class="check__q">Quick check: has Hawking radiation been observed?</p>
+        <div class="check__opts"><button>Yes, many times</button><button data-ok>Not yet: it is far too faint for real black holes</button><button>It has been proven impossible</button></div>
+        <div class="check__a"><div><p>Not yet. Physicists have made lab analogues, such as sound in flowing fluids, that behave similarly, but no glow from a real black hole has been seen.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. GRAVITATIONAL WAVES -->
+<section class="lesson flip" id="chirp" aria-labelledby="ch-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="ch-h">The sound of a collision</h2>
+      <p class="sure" data-l="3"><span class="sure__bars"><i></i><i></i><i></i></span><span>Detected hundreds of times</span></p>
+      <p class="big-idea">When two black holes spiral together, they shake space itself. We can <mark>hear</mark> it.</p>
+      <p>As they orbit, the pair sends out <span class="term" data-term="gravitational wave">gravitational waves</span>, losing energy and spiralling closer, faster and faster. The final plunge takes a fraction of a second. Since 2015 the LIGO, Virgo and KAGRA detectors have caught hundreds of these events. Turned into sound, each one is a rising “chirp”. Heavier pairs chirp lower, like a bigger drum.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: make both black holes heavier. The chirp sounds…</p>
+        <div class="predict__opts"><button>higher</button><button data-ok>lower</button><button>the same</button></div>
+        <div class="predict__a"><div><p>Lower. Bigger black holes orbit more slowly when they touch, so the waves have a lower frequency. Try it with sound on.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="chirpCv" style="--ar: 16 / 11" aria-label="Two black holes spiralling together and the wave they send out"></canvas>
+        <div class="controls">
+          <div class="ctl"><label for="cm1">First black hole</label><input type="range" id="cm1" min="5" max="80" step="1" value="36"><output for="cm1"></output></div>
+          <div class="ctl"><label for="cm2">Second black hole</label><input type="range" id="cm2" min="5" max="80" step="1" value="29"><output for="cm2"></output></div>
+          <div class="controls__row"><button class="btn btn--sm" id="chGo">Merge them, with sound</button></div>
+        </div>
+        <p class="stage__caption">The first detection, on 14 September 2015, was a 36 and a 29 Sun pair, 1.3 billion light-years away. The sound here is the real wave’s pitch, sped up slightly so it lasts long enough to hear.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <div class="check" data-lesson="holes-waves">
+        <p class="check__q">Quick check: what is a gravitational wave?</p>
+        <div class="check__opts"><button>A sound wave travelling through space</button><button data-ok>A ripple in spacetime itself, stretching and squeezing distances</button><button>A beam of light from a black hole</button></div>
+        <div class="check__a"><div><p>Right. Space has no air, so there is no real sound; we turn the wave into sound for our ears. Chapter complete if every lesson is ticked!</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a class="next field-galaxies" href="galaxies.html"><span>Next chapter</span><strong>Galaxies <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 20"><path d="M0 8h16l-6-6 3-2 11 10-11 10-3-2 6-6H0z" fill="currentColor"/></svg></span></strong></a>

@@ -1,0 +1,31 @@
+<!--
+title: The quiz — Zero to Cosmos
+desc: Test what you have learned about numbers, motion, gravity, light, quantum physics, space, black holes, galaxies and the big theories. 54 questions with explanations.
+ch: light
+nav: quiz
+css: css/pages.css
+script: js/quiz.js
+-->
+<header class="page-head">
+  <h1 class="mask" id="q-title"><span class="line"><span>The quiz</span></span></h1>
+  <p>Ten questions at a time, drawn from every chapter or just one. Every answer comes with the reason why.</p>
+</header>
+<section class="quiz" aria-labelledby="q-title">
+  <div class="quiz__card" id="qCard" aria-live="polite"></div>
+  <aside class="quiz__side">
+    <h2>Choose a topic</h2>
+    <div class="seg" id="qTopic">
+      <button data-v="all" aria-pressed="true">Everything</button>
+      <button data-v="math" aria-pressed="false">Numbers</button>
+      <button data-v="motion" aria-pressed="false">Motion</button>
+      <button data-v="gravity" aria-pressed="false">Gravity</button>
+      <button data-v="light" aria-pressed="false">Light &amp; Time</button>
+      <button data-v="quantum" aria-pressed="false">Quantum</button>
+      <button data-v="space" aria-pressed="false">Space</button>
+      <button data-v="holes" aria-pressed="false">Black holes</button>
+      <button data-v="galaxies" aria-pressed="false">Galaxies</button>
+      <button data-v="theories" aria-pressed="false">Big theories</button>
+    </div>
+    <div class="best"><span>Your best score</span><b id="qBest">–</b></div>
+  </aside>
+</section>

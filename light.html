@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light & Time — Zero to Cosmos</title>
+<meta name="claude:search" content="A free learning website that teaches physics, maths and space from zero, with 3D scenes, live simulations, gentle maths, true stories, a quiz and a glossary. Bold colour chapters on black, a draggable galaxy and a live ray-traced black hole. Like an interactive science museum or a beginner physics course.">
+<meta name="description" content="Waves, colour, the speed of light, interference, Einstein's slow clocks, E = mc² and looking back in time, with live animations.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Light & Time — Zero to Cosmos">
+<meta property="og:description" content="Waves, colour, the speed of light, interference, Einstein's slow clocks, E = mc² and looking back in time, with live animations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2393f1f7'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23000'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5.5' fill='none' stroke='%23000' stroke-width='2.6' transform='rotate(-28 16 16)'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/red-hat-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/", "lenis": "./lib/lenis.mjs" } }</script>
+</head>
+<body data-ch="light">
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="nav__mark" href="index.html" aria-label="Zero to Cosmos, home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="5" fill="#000"/><ellipse cx="13" cy="13" rx="12" ry="5" fill="none" stroke="#000" stroke-width="2.6" transform="rotate(-28 13 13)"/></svg><span>Zero to cosmos</span></a>
+  <ul class="nav__links"><li><button class="nav__chapters" aria-expanded="false" aria-controls="drawer" aria-current="page">Chapters <span class="caret" aria-hidden="true"></span></button></li><li><a href="sky.html" data-ch="sky" style="--accent:#ffb0cf">Night sky</a></li><li><a href="stories.html" data-ch="stories" style="--accent:#ffffff">Stories</a></li><li><a href="glossary.html" data-ch="glossary" style="--accent:#ffffff">Glossary</a></li></ul>
+  <div class="nav__action"><a class="btn btn--sm" href="quiz.html">Take the quiz</a></div>
+  <button class="nav__menu" aria-expanded="false" aria-controls="drawer"><span></span>Menu</button>
+</header>
+<nav class="drawer" id="drawer" aria-label="All chapters and pages"><div class="dr__grid"><a href="math.html" class="dr__ch" style="--c:#f3ea7a"><span class="dr__t">Numbers</span><span class="dr__d">The language of everything</span></a><a href="motion.html" class="dr__ch" style="--c:#fbb65c"><span class="dr__t">Motion</span><span class="dr__d">Why things move and stop</span></a><a href="gravity.html" class="dr__ch" style="--c:#b9c8ff"><span class="dr__t">Gravity</span><span class="dr__d">The pull of everything</span></a><a href="light.html" class="dr__ch" style="--c:#93f1f7" aria-current="page"><span class="dr__t">Light & Time</span><span class="dr__d">The cosmic speed limit</span></a><a href="quantum.html" class="dr__ch" style="--c:#9ae187"><span class="dr__t">Quantum</span><span class="dr__d">The rules of the very small</span></a><a href="space.html" class="dr__ch" style="--c:#ffb0cf"><span class="dr__t">Space</span><span class="dr__d">Planets, stars and scale</span></a><a href="holes.html" class="dr__ch" style="--c:#ff8a6b"><span class="dr__t">Black holes</span><span class="dr__d">Where space and time break</span></a><a href="galaxies.html" class="dr__ch" style="--c:#d4f07a"><span class="dr__t">Galaxies</span><span class="dr__d">And the dark universe</span></a><a href="theories.html" class="dr__ch" style="--c:#e9d5b5"><span class="dr__t">Big theories</span><span class="dr__d">Strings and everything</span></a></div><div class="dr__more"><a href="sky.html" class="dr__x">Night sky</a><a href="stories.html" class="dr__x">Stories</a><a href="glossary.html" class="dr__x">Glossary</a><a href="quiz.html" class="dr__x">Quiz</a><a href="index.html" class="dr__x">Home</a></div></nav>
+<main id="main">
+<section class="ch-hero field" aria-labelledby="ch-title">
+  <div class="ch-hero__art" id="heroGl" role="img" aria-label="A light wave in 3D: an electric wave and a magnetic wave at right angles, travelling together"></div>
+  <div></div>
+  <div class="ch-hero__text">
+    <h1 class="mask" id="ch-title"><span class="line"><span>Light &amp;</span></span><span class="line"><span>Time</span></span></h1>
+    <p class="ch-hero__sub">Waves, colour and the cosmic speed limit, and why a clock that moves really does tick slower.</p>
+    <div class="ch-hero__meta">
+      <a class="btn btn--ink" href="#waves">Start the first lesson <span class="arrow" aria-hidden="true">↓</span></a>
+      <span class="ch-hero__count" data-progress-ch="light" data-total="7"><span data-n>0</span> of 7 lessons done</span>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <h2 id="toc-h">In this chapter</h2>
+  <ol>
+    <li><a href="#waves"><span><span class="t">Waves</span><span class="d">Wiggles that carry energy, not stuff.</span></span><span class="done" data-done-for="light-waves"></span></a></li>
+    <li><a href="#spectrum"><span><span class="t">The spectrum</span><span class="d">Radio to gamma rays: all the same thing.</span></span><span class="done" data-done-for="light-spectrum"></span></a></li>
+    <li><a href="#speed"><span><span class="t">The speed of light</span><span class="d">Race a beam to the Moon and the stars.</span></span><span class="done" data-done-for="light-speed"></span></a></li>
+    <li><a href="#interference"><span><span class="t">Interference</span><span class="d">When waves add up and cancel out.</span></span><span class="done" data-done-for="light-interference"></span></a></li>
+    <li><a href="#clocks"><span><span class="t">Slow clocks</span><span class="d">Einstein’s light clock and the twin who aged less.</span></span><span class="done" data-done-for="light-clocks"></span></a></li>
+    <li><a href="#emc2"><span><span class="t">E = mc²</span><span class="d">The energy locked inside a raisin.</span></span><span class="done" data-done-for="light-emc2"></span></a></li>
+    <li><a href="#lookback"><span><span class="t">Looking back in time</span><span class="d">Every star you see is a message from the past.</span></span><span class="done" data-done-for="light-lookback"></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1. WAVES -->
+<section class="lesson" id="waves" aria-labelledby="wv-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="wv-h">Waves</h2>
+      <p class="big-idea">A <span class="term">wave</span> is a wiggle that travels. <mark>The energy moves along; the stuff stays put.</mark></p>
+      <p>Watch a single bead on the rope below: it only bobs up and down, yet the wave races along. A stadium wave works the same way: nobody runs around the stadium, but the wave does.</p>
+      <p>Three numbers describe any wave. The <span class="term">wavelength</span>: crest to crest. The <span class="term">amplitude</span>: how tall. The <span class="term">frequency</span>: how many crests pass each second. Sound is a wave of squeezed and stretched air, pushing along the direction it travels instead of across. Switch the mode to see it.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: if the wave keeps the same speed but the wavelength gets shorter, the frequency…</p>
+        <div class="predict__opts"><button data-ok>goes up</button><button>goes down</button><button>stays the same</button></div>
+        <div class="predict__a"><div><p>Goes up: shorter waves at the same speed means more crests arrive each second. For sound that means a higher note.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="waveCv" style="--ar: 16 / 10" aria-label="A wave travelling along a row of beads"></canvas>
+        <div class="controls">
+          <div class="seg" id="wvMode"><button data-v="t" aria-pressed="true">Rope (across)</button><button data-v="l" aria-pressed="false">Sound (along)</button></div>
+          <div class="ctl"><label for="wvL">Wavelength</label><input type="range" id="wvL" min="0.15" max="0.8" step="0.01" value="0.4"><output for="wvL"></output></div>
+          <div class="ctl"><label for="wvA">Amplitude</label><input type="range" id="wvA" min="0" max="1" step="0.01" value="0.6"><output for="wvA"></output></div>
+        </div>
+        <div class="readout"><div><span>Frequency</span><b id="wvF">2.5 per second</b></div></div>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p class="eq">speed = frequency × wavelength</p>
+        <p>Sound in air goes about 343 m/s. Middle A on a piano vibrates 440 times a second, so its wavelength is 343 ÷ 440 ≈ 0.78 m. Light does the same sum with a much bigger speed: green light’s wavelength is about half a millionth of a metre.</p>
+      </div></details>
+      <div class="check" data-lesson="light-waves">
+        <p class="check__q">Quick check: when a wave crosses a pond, what travels across the pond?</p>
+        <div class="check__opts"><button>The water</button><button data-ok>The energy</button><button>The ducks</button></div>
+        <div class="check__a"><div><p>The energy. The water mostly bobs in place; that is why a floating leaf goes up and down instead of riding to shore.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SPECTRUM -->
+<section class="lesson flip" id="spectrum" aria-labelledby="sp-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="sp-h">The spectrum</h2>
+      <p class="big-idea">Radio, microwaves, colours, X-rays: <mark>all the same thing</mark>, light, with different wavelengths.</p>
+      <p>Light is a wave of electric and magnetic fields (that is the 3D scene at the top of this page). Our eyes catch only a thin slice of it, wavelengths from about 380 to 700 billionths of a metre: violet to red. The whole range is the <span class="term">spectrum</span>.</p>
+      <p>Stretch the wavelength and you go through infrared (the warmth from a fire) to microwaves and radio. Shrink it and you get ultraviolet (sunburn), X-rays and gamma rays. Shorter waves carry more energy per packet, which is why X-rays pass through you and radio does no harm.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: which travels faster through space, radio or X-rays?</p>
+        <div class="predict__opts"><button>Radio</button><button>X-rays</button><button data-ok>Exactly the same speed</button></div>
+        <div class="predict__a"><div><p>Exactly the same: every kind of light moves at the speed of light. Only the wavelength differs.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="specCv" style="--ar: 16 / 10" aria-label="The electromagnetic spectrum with a slider through every kind of light"></canvas>
+        <div class="controls"><div class="ctl"><label for="spL">Wavelength</label><input type="range" id="spL" min="-12" max="3" step="0.01" value="-6.3"><output for="spL"></output></div></div>
+        <p class="stage__caption" id="spCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <aside class="tell"><h3>A story to tell</h3><p>In 1800 William Herschel split sunlight with a prism and put thermometers in each colour. The hottest reading came from just past the red end, where there was no visible light at all. He had discovered infrared, the first light ever found beyond what our eyes can see.</p></aside>
+      <div class="check" data-lesson="light-spectrum">
+        <p class="check__q">Quick check: what is the difference between red light and blue light?</p>
+        <div class="check__opts"><button>Blue is faster</button><button data-ok>Blue has a shorter wavelength</button><button>Red is not really light</button></div>
+        <div class="check__a"><div><p>Right: blue waves are shorter (about 450 billionths of a metre) than red (about 650).</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SPEED -->
+<section class="lesson" id="speed" aria-labelledby="ls-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="ls-h">The speed of light</h2>
+      <p class="big-idea">Light travels <mark>299,792 km every second</mark>. Fast enough to circle the Earth seven and a half times in one second.</p>
+      <p>The <span class="term">speed of light</span>, written c, is the fastest anything can go. Information, gravity, light: nothing beats it. It is so fast that on Earth light seems to arrive instantly, but space is so big that even light takes its time.</p>
+      <p>A <span class="term">light-year</span> is not a time, it is a distance: how far light goes in a year, about 9.5 trillion km. Pick a destination and send a beam.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: how long does sunlight take to reach Earth?</p>
+        <div class="predict__opts"><button>Instantly</button><button>About 8 seconds</button><button data-ok>About 8 minutes</button><button>About a day</button></div>
+        <div class="predict__a"><div><p>About 8 minutes and 20 seconds. If the Sun vanished, you would not notice for eight minutes.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="lsCv" style="--ar: 16 / 9" aria-label="A light beam travelling from Earth to a chosen destination"></canvas>
+        <div class="controls">
+          <div class="seg" id="lsDest"><button data-v="0" aria-pressed="false">Round the Earth</button><button data-v="1" aria-pressed="true">Moon</button><button data-v="2" aria-pressed="false">Sun</button><button data-v="3" aria-pressed="false">Mars</button><button data-v="4" aria-pressed="false">Neptune</button><button data-v="5" aria-pressed="false">Nearest star</button></div>
+          <div class="controls__row"><button class="btn btn--sm" id="lsGo">Send the beam</button></div>
+        </div>
+        <div class="readout"><div><span>Distance</span><b id="lsD">–</b></div><div><span>Light takes</span><b id="lsT">–</b></div></div>
+        <p class="stage__caption" id="lsCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p class="eq">time = distance ÷ speed</p>
+        <p class="eq">Moon: 384,400 ÷ 299,792 ≈ 1.28 s</p>
+        <p>That is why mission control talking to Moon astronauts heard a gap of about 2.6 seconds before every reply: the question goes up, the answer comes back.</p>
+      </div></details>
+      <div class="check" data-lesson="light-speed">
+        <p class="check__q">Quick check: a light-year is a measure of…</p>
+        <div class="check__opts"><button>time</button><button data-ok>distance</button><button>brightness</button></div>
+        <div class="check__a"><div><p>Distance: about 9.46 trillion km.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story-field field-light" aria-labelledby="sf-l">
+  <h2 id="sf-l">Clocking light with a moon of Jupiter</h2>
+  <p class="year" aria-hidden="true">1676</p>
+  <div class="story-field__body">
+    <p>Jupiter’s moon Io slips behind the planet every 42.5 hours, regular as a clock. Ole Rømer noticed the eclipses came late when Earth was far from Jupiter, and early when it was close: up to about 22 minutes of difference.</p>
+    <p>The only explanation: the light carrying the news needs time to cross the extra distance. It was the first proof that light has a speed, and the first rough measurement of it.</p>
+    <p><a class="btn btn--ink" href="stories.html#romer">More stories <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- 4. INTERFERENCE -->
+<section class="lesson flip" id="interference" aria-labelledby="if-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="if-h">Interference</h2>
+      <p class="big-idea">Two waves overlapping can <mark>add up</mark> or <mark>cancel out</mark>, making stripes.</p>
+      <p>Drop two pebbles in a pond. Where a crest meets a crest, the water jumps twice as high. Where a crest meets a trough, they cancel and the water is calm. The pattern of strong and calm lines is called <span class="term">interference</span>.</p>
+      <p>In 1801 Thomas Young shone light through two narrow slits and saw stripes of light and dark on the wall. Particles could never do that; waves do it naturally. It proved light is a wave. Remember this experiment: in the Quantum chapter it comes back and gets very strange.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: move the two sources closer together. The stripes get…</p>
+        <div class="predict__opts"><button data-ok>wider apart</button><button>closer together</button><button>they disappear</button></div>
+        <div class="predict__a"><div><p>Wider apart. Closer sources make a broader pattern. Noise-cancelling headphones use the cancelling part: they play the exact opposite wave of the noise.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="ifCv" style="--ar: 16 / 11" aria-label="Ripples from two sources overlapping into stripes"></canvas>
+        <div class="controls">
+          <div class="ctl"><label for="ifD">Gap between sources</label><input type="range" id="ifD" min="0.05" max="0.5" step="0.01" value="0.22"><output for="ifD"></output></div>
+          <div class="ctl"><label for="ifL">Wavelength</label><input type="range" id="ifL" min="0.03" max="0.12" step="0.002" value="0.06"><output for="ifL"></output></div>
+        </div>
+        <p class="stage__caption">Bright: waves adding up. Dark: waves cancelling out. The bar on the right is what a screen would show.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <div class="check" data-lesson="light-interference">
+        <p class="check__q">Quick check: what happens where a crest meets a trough?</p>
+        <div class="check__opts"><button>A double-sized crest</button><button data-ok>They cancel out</button><button>They bounce off each other</button></div>
+        <div class="check__a"><div><p>They cancel. Up plus down equals flat.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CLOCKS -->
+<section class="lesson" id="clocks" aria-labelledby="ck-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="ck-h">Slow clocks</h2>
+      <p class="big-idea">The speed of light is the same for everyone. The price: <mark>moving clocks tick slower</mark>.</p>
+      <p>Einstein imagined the simplest clock possible: a flash of light bouncing between two mirrors. Every bounce is a tick. Now put the clock on a fast train. To someone on the platform, the light has to zig-zag diagonally to keep up with the moving mirrors. A diagonal is longer than straight up. Light cannot speed up to cover it, so each tick must take longer.</p>
+      <p>This is <span class="term">time dilation</span>, part of <span class="term">relativity</span>. It is not a trick of the clock: all time on the train slows down, including heartbeats. At everyday speeds it is far too small to notice. Near light speed it is huge.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: at 87% of light speed, how fast does the moving clock tick compared with yours?</p>
+        <div class="predict__opts"><button>99% as fast</button><button data-ok>Half as fast</button><button>Twice as fast</button></div>
+        <div class="predict__a"><div><p>Half as fast. Set the slider to 0.87 and count the ticks.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="ckCv" style="--ar: 16 / 11" aria-label="Two light clocks, one still and one moving, with ticks counted"></canvas>
+        <div class="controls"><div class="ctl"><label for="ckV">Speed of the train</label><input type="range" id="ckV" min="0" max="0.99" step="0.01" value="0.6"><output for="ckV"></output></div></div>
+        <div class="readout"><div><span>Moving clock ticks at</span><b id="ckR">80%</b></div><div><span>A 1-year trip feels like</span><b id="ckY">9.6 months</b></div></div>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently (it is just Pythagoras)<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>Mirror gap = L. Still clock: one tick is L ÷ c. Moving clock at speed v: in a tick lasting t, the mirror moves sideways v·t while light goes diagonally c·t. The triangle gives:</p>
+        <p class="eq">(c·t)² = L² + (v·t)²</p>
+        <p>Solve for t and compare with the still clock. The slowing factor is:</p>
+        <p class="eq">√(1 − v²/c²)</p>
+        <p>At v = 0.6c: √(1 − 0.36) = 0.8. The moving clock runs at 80% speed.</p>
+      </div></details>
+      <aside class="tell"><h3>A story to tell</h3><p>Muons are tiny particles made when cosmic rays hit the top of the atmosphere, about 15 km up. They decay so quickly that, even at nearly light speed, most should vanish within a kilometre or so. Yet plenty reach the ground. Their internal clocks run slow, exactly as Einstein predicted. You are being hit by some right now.</p></aside>
+      <div class="check" data-lesson="light-clocks">
+        <p class="check__q">Quick check: why does the moving light clock tick slower?</p>
+        <div class="check__opts"><button>The train shakes it</button><button data-ok>Its light must travel a longer diagonal path at the same speed</button><button>Light gets tired</button></div>
+        <div class="check__a"><div><p>Exactly: a longer path at a fixed speed takes more time.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. E = mc² -->
+<section class="lesson flip" id="emc2" aria-labelledby="em-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="em-h">E = mc²</h2>
+      <p class="big-idea">Mass is <mark>energy, packed incredibly tightly</mark>.</p>
+      <p>In 1905 Einstein found that mass and <span class="term">energy</span> are two faces of the same thing. The exchange rate is c², the speed of light squared: a gigantic number. So a tiny amount of mass holds a colossal amount of energy.</p>
+      <p>Stars run on this. In the Sun’s core, hydrogen fuses into helium, and the helium weighs a tiny bit less than the hydrogen that made it. That missing mass becomes sunlight: about four million tonnes every second.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: if all the mass in one raisin (about 1 gram) became energy, what could it power?</p>
+        <div class="predict__opts"><button>A torch for an hour</button><button>A house for a day</button><button data-ok>Thousands of homes for a year</button></div>
+        <div class="predict__a"><div><p>About 25 million kilowatt-hours: enough for over two thousand typical homes for a whole year. Nothing on Earth turns all of an object’s mass into energy; nuclear power manages under one percent of it.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="emCv" style="--ar: 16 / 11" aria-label="A chart comparing the energy in a chosen mass with everyday energies"></canvas>
+        <div class="controls"><div class="ctl"><label for="emM">Mass turned into energy</label><input type="range" id="emM" min="-9" max="3" step="0.01" value="-3"><output for="emM"></output></div></div>
+        <p class="stage__caption" id="emCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p class="eq">E = m × c²</p>
+        <p class="eq">1 g: 0.001 × (300,000,000)² = 9 × 10<sup>13</sup> joules</p>
+        <p>A joule is a small amount of energy: lifting an apple one metre. A kilowatt-hour, the unit on electricity bills, is 3.6 million joules. Bars on the chart use a scale where each step is ten times bigger, from the Numbers chapter.</p>
+      </div></details>
+      <div class="check" data-lesson="light-emc2">
+        <p class="check__q">Quick check: why is the energy in a little mass so huge?</p>
+        <div class="check__opts"><button>Mass is radioactive</button><button data-ok>It is multiplied by the speed of light squared, an enormous number</button><button>Raisins are full of sugar</button></div>
+        <div class="check__a"><div><p>Right. c² is 90,000,000,000,000,000 in metres and seconds.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. LOOKING BACK -->
+<section class="lesson wide" id="lookback" aria-labelledby="lb-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="lb-h">Looking back in time</h2>
+      <p class="big-idea">Light takes time to arrive, so <mark>every time you look up, you see the past</mark>.</p>
+      <p>You see the Moon as it was just over a second ago, the Sun as it was eight minutes ago. Some stars you can see with your own eyes might have already died, and you would not know for centuries. Telescopes are time machines: the further they look, the further back they see, all the way to the afterglow of the Big Bang. Slide out into space.</p>
+    </div>
+    <div class="lesson__more">
+      <div class="check" data-lesson="light-lookback">
+        <p class="check__q">Quick check: you look at the Andromeda galaxy tonight. You are seeing it as it was…</p>
+        <div class="check__opts"><button>tonight</button><button>last year</button><button data-ok>about 2.5 million years ago</button></div>
+        <div class="check__a"><div><p>Right. That light set off before our own species existed. Chapter complete if every lesson is ticked!</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="lbCv" style="--ar: 21 / 8" aria-label="A journey outwards through space showing how old the light from each object is"></canvas>
+        <div class="controls"><div class="ctl"><label for="lbX">How far you look</label><input type="range" id="lbX" min="0" max="8" step="0.005" value="0"><output for="lbX"></output></div></div>
+        <p class="stage__caption" id="lbCap"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a class="next field-quantum" href="quantum.html"><span>Next chapter</span><strong>Quantum <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 20"><path d="M0 8h16l-6-6 3-2 11 10-11 10-3-2 6-6H0z" fill="currentColor"/></svg></span></strong></a>
+</main>
+<footer class="foot">
+  <div class="foot__tiles">
+    <div class="foot__tile foot__a">
+      <h2>The chapters</h2>
+      <ul>
+        <li><a href="math.html">Numbers: the language of everything</a></li>
+        <li><a href="motion.html">Motion: why things move</a></li>
+        <li><a href="gravity.html">Gravity: the pull of everything</a></li>
+        <li><a href="light.html">Light &amp; Time: the cosmic speed limit</a></li>
+        <li><a href="quantum.html">Quantum: the very small</a></li>
+        <li><a href="space.html">Space: the very big</a></li>
+        <li><a href="holes.html">Black holes: where space breaks</a></li>
+        <li><a href="galaxies.html">Galaxies and the dark universe</a></li>
+        <li><a href="theories.html">The big theories</a></li>
+        <li><a href="sky.html">The night sky in 3D</a></li>
+      </ul>
+    </div>
+    <div class="foot__tile foot__b">
+      <h2>Keep going</h2>
+      <ul>
+        <li><a href="stories.html">Stories worth retelling</a></li>
+        <li><a href="quiz.html">The quiz</a></li>
+        <li><a href="glossary.html">Every word explained</a></li>
+        <li><a href="index.html#how">How this site works</a></li>
+      </ul>
+    </div>
+    <div class="foot__tile foot__c">
+      <h2>About</h2>
+      <p>A free, open learning site for curious people who start from zero. No sign-up, nothing to install: your progress stays on your own device.</p>
+      <p class="foot__small">Every scene is drawn live in your browser with code. Facts checked against standard physics and astronomy references; if you spot a mistake, open an issue on GitHub.</p>
+    </div>
+    <div class="foot__name" aria-hidden="true"><b>Zero to cosmos</b></div>
+  </div>
+</footer>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/fx.js"></script>
+<script type="module" src="js/light.js"></script>
+</body>
+</html>

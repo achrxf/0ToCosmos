@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity — Zero to Cosmos</title>
+<meta name="claude:search" content="A free learning website that teaches physics, maths and space from zero, with 3D scenes, live simulations, gentle maths, true stories, a quiz and a glossary. Bold colour chapters on black, a draggable galaxy and a live ray-traced black hole. Like an interactive science museum or a beginner physics course.">
+<meta name="description" content="Gravity from scratch: Newton's cannon, the inverse-square law, an orbit sandbox, Kepler's laws, tides and curved spacetime in 3D.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Gravity — Zero to Cosmos">
+<meta property="og:description" content="Gravity from scratch: Newton's cannon, the inverse-square law, an orbit sandbox, Kepler's laws, tides and curved spacetime in 3D.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2393f1f7'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23000'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5.5' fill='none' stroke='%23000' stroke-width='2.6' transform='rotate(-28 16 16)'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/red-hat-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/", "lenis": "./lib/lenis.mjs" } }</script>
+</head>
+<body data-ch="gravity">
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="nav__mark" href="index.html" aria-label="Zero to Cosmos, home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="5" fill="#000"/><ellipse cx="13" cy="13" rx="12" ry="5" fill="none" stroke="#000" stroke-width="2.6" transform="rotate(-28 13 13)"/></svg><span>Zero to cosmos</span></a>
+  <ul class="nav__links"><li><button class="nav__chapters" aria-expanded="false" aria-controls="drawer" aria-current="page">Chapters <span class="caret" aria-hidden="true"></span></button></li><li><a href="sky.html" data-ch="sky" style="--accent:#ffb0cf">Night sky</a></li><li><a href="stories.html" data-ch="stories" style="--accent:#ffffff">Stories</a></li><li><a href="glossary.html" data-ch="glossary" style="--accent:#ffffff">Glossary</a></li></ul>
+  <div class="nav__action"><a class="btn btn--sm" href="quiz.html">Take the quiz</a></div>
+  <button class="nav__menu" aria-expanded="false" aria-controls="drawer"><span></span>Menu</button>
+</header>
+<nav class="drawer" id="drawer" aria-label="All chapters and pages"><div class="dr__grid"><a href="math.html" class="dr__ch" style="--c:#f3ea7a"><span class="dr__t">Numbers</span><span class="dr__d">The language of everything</span></a><a href="motion.html" class="dr__ch" style="--c:#fbb65c"><span class="dr__t">Motion</span><span class="dr__d">Why things move and stop</span></a><a href="gravity.html" class="dr__ch" style="--c:#b9c8ff" aria-current="page"><span class="dr__t">Gravity</span><span class="dr__d">The pull of everything</span></a><a href="light.html" class="dr__ch" style="--c:#93f1f7"><span class="dr__t">Light & Time</span><span class="dr__d">The cosmic speed limit</span></a><a href="quantum.html" class="dr__ch" style="--c:#9ae187"><span class="dr__t">Quantum</span><span class="dr__d">The rules of the very small</span></a><a href="space.html" class="dr__ch" style="--c:#ffb0cf"><span class="dr__t">Space</span><span class="dr__d">Planets, stars and scale</span></a><a href="holes.html" class="dr__ch" style="--c:#ff8a6b"><span class="dr__t">Black holes</span><span class="dr__d">Where space and time break</span></a><a href="galaxies.html" class="dr__ch" style="--c:#d4f07a"><span class="dr__t">Galaxies</span><span class="dr__d">And the dark universe</span></a><a href="theories.html" class="dr__ch" style="--c:#e9d5b5"><span class="dr__t">Big theories</span><span class="dr__d">Strings and everything</span></a></div><div class="dr__more"><a href="sky.html" class="dr__x">Night sky</a><a href="stories.html" class="dr__x">Stories</a><a href="glossary.html" class="dr__x">Glossary</a><a href="quiz.html" class="dr__x">Quiz</a><a href="index.html" class="dr__x">Home</a></div></nav>
+<main id="main">
+<section class="ch-hero field" aria-labelledby="ch-title">
+  <div class="ch-hero__art" id="heroGl" role="img" aria-label="A heavy ball denting a stretched grid, with a marble rolling around the dent"></div>
+  <div></div>
+  <div class="ch-hero__text">
+    <h1 class="mask" id="ch-title"><span class="line"><span>Gravity</span></span></h1>
+    <p class="ch-hero__sub">Everything pulls on everything. Fire a cannon into orbit, build a solar system, and bend space itself.</p>
+    <div class="ch-hero__meta">
+      <a class="btn btn--ink" href="#cannon">Start the first lesson <span class="arrow" aria-hidden="true">↓</span></a>
+      <span class="ch-hero__count" data-progress-ch="gravity" data-total="6"><span data-n>0</span> of 6 lessons done</span>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <h2 id="toc-h">In this chapter</h2>
+  <ol>
+    <li><a href="#cannon"><span><span class="t">Newton’s cannon</span><span class="d">How falling becomes orbiting.</span></span><span class="done" data-done-for="gravity-cannon"></span></a></li>
+    <li><a href="#inverse"><span><span class="t">Weaker with distance</span><span class="d">The inverse-square law.</span></span><span class="done" data-done-for="gravity-inverse"></span></a></li>
+    <li><a href="#sandbox"><span><span class="t">Orbit sandbox</span><span class="d">Throw planets around a star.</span></span><span class="done" data-done-for="gravity-sandbox"></span></a></li>
+    <li><a href="#kepler"><span><span class="t">Kepler’s laws</span><span class="d">Ellipses and equal areas.</span></span><span class="done" data-done-for="gravity-kepler"></span></a></li>
+    <li><a href="#tides"><span><span class="t">Tides</span><span class="d">Why the sea rises twice a day.</span></span><span class="done" data-done-for="gravity-tides"></span></a></li>
+    <li><a href="#spacetime"><span><span class="t">Curved space</span><span class="d">Einstein’s picture of gravity, in 3D.</span></span><span class="done" data-done-for="gravity-spacetime"></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1. CANNON -->
+<section class="lesson" id="cannon" aria-labelledby="can-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="can-h">Newton’s cannon</h2>
+      <p class="big-idea">An <span class="term">orbit</span> is falling <mark>while moving sideways so fast that you keep missing the ground</mark>.</p>
+      <p>Newton imagined a cannon on a mountain so tall it pokes out of the air. Fire a ball gently and it curves down and lands nearby. Fire harder and it lands further away. But the Earth is round, so the ground curves away beneath the ball too.</p>
+      <p>Fire fast enough and the ground curves away exactly as fast as the ball falls. It falls forever and never lands: it is in orbit. This is precisely what the International Space Station is doing right now, about 400 km up.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: astronauts on the space station float. Is that because there is no gravity up there?</p>
+        <div class="predict__opts"><button>Yes, gravity stops in space</button><button data-ok>No, gravity is still about 90% as strong; they are falling</button></div>
+        <div class="predict__a"><div><p>Gravity at the space station’s height is still about 90% of what you feel on the ground. Astronauts float because they and their station are falling together, all the time, around the Earth.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="cannonCv" style="--ar: 1 / 1" aria-label="The Earth with a cannon on a tall mountain firing balls at different speeds"></canvas>
+        <div class="controls">
+          <div class="ctl"><label for="cv0">Launch speed</label><input type="range" id="cv0" min="1" max="12" step="0.1" value="5"><output for="cv0"></output></div>
+          <div class="controls__row"><button class="btn btn--sm" id="cFire">Fire</button><button class="btn btn--sm btn--ghost" id="cOrbit">Try 7.8 km/s</button><button class="btn btn--sm btn--ghost" id="cClear">Clear</button></div>
+        </div>
+        <p class="stage__caption" id="cCap">Fired sideways from 200 km up. Time is sped up a lot.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>For a circular orbit, gravity must supply exactly the pull needed to bend the path into a circle. That gives the orbital speed:</p>
+        <p class="eq">v = √(G × M ÷ r)</p>
+        <p>G is a tiny universal number, M is the Earth’s mass, r is your distance from Earth’s centre. Close to Earth it comes to about 7.8 km/s: roughly Paris to New York in 12 minutes. The speed to escape completely is √2 times bigger, about 11 km/s: the <span class="term">escape velocity</span>.</p>
+      </div></details>
+      <div class="check" data-lesson="gravity-cannon">
+        <p class="check__q">Quick check: what keeps the Moon from falling to Earth?</p>
+        <div class="check__opts"><button>Nothing pulls on it</button><button data-ok>It is falling, but moving sideways fast enough to keep missing</button><button>The Sun holds it up</button></div>
+        <div class="check__a"><div><p>Exactly. The Moon falls towards us all the time; its sideways speed carries it around instead of down.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. INVERSE SQUARE -->
+<section class="lesson flip" id="inverse" aria-labelledby="inv-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="inv-h">Weaker with distance</h2>
+      <p class="big-idea">Twice as far, <mark>a quarter of the pull</mark>. Three times as far, a ninth.</p>
+      <p>Picture gravity spreading out from a planet like paint from a spray can. At twice the distance the same paint covers four times the area, so each patch gets a quarter. This is the <span class="term" data-term="inverse square">inverse-square law</span>, and light and sound fade the same way.</p>
+      <p>Newton’s great test was the Moon. It is about 60 Earth-radii away, so gravity there should be 60 × 60 = 3,600 times weaker than at the ground. He calculated how fast the Moon must fall to stay on its curved path, and the numbers matched.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: move a moon three times further out. Its pull becomes…</p>
+        <div class="predict__opts"><button>a third as strong</button><button data-ok>a ninth as strong</button><button>three times stronger</button></div>
+        <div class="predict__a"><div><p>A ninth: one divided by three squared. Drag the moon and watch the arrow shrink.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="invCv" class="grab" style="--ar: 16 / 10" aria-label="A planet and a draggable moon with an arrow showing the strength of gravity"></canvas>
+        <span class="hint-tag" id="invHint">Drag the moon</span>
+        <div class="readout"><div><span>Distance</span><b id="invD">2 radii</b></div><div><span>Pull compared with the surface</span><b id="invF">1/4</b></div></div>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>Newton’s law of universal gravitation:</p>
+        <p class="eq">F = G × m₁ × m₂ ÷ r²</p>
+        <p>Bigger masses pull harder; the r² underneath makes the pull fade with distance squared. G = 0.0000000000667 in standard units, which is why you do not feel the pull of the person next to you, even though it is there.</p>
+      </div></details>
+      <div class="check" data-lesson="gravity-inverse">
+        <p class="check__q">Quick check: at twice the distance from Earth’s centre, you would weigh…</p>
+        <div class="check__opts"><button>half as much</button><button data-ok>a quarter as much</button><button>the same</button></div>
+        <div class="check__a"><div><p>Right: 1 ÷ 2² = 1/4.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SANDBOX -->
+<section class="lesson wide" id="sandbox" aria-labelledby="sb-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="sb-h">Orbit sandbox</h2>
+      <p class="big-idea">Throw planets at a star. <mark>Too slow: they fall in. Too fast: they fly off. In between: an orbit.</mark></p>
+      <p>Press anywhere in the space below and drag. The arrow is the speed you give the new planet. Let go to launch. Try a gentle sideways throw for a near-circle, a stronger one for a long stretched loop, and a really hard one to escape the star altogether.</p>
+    </div>
+    <div class="lesson__more">
+      <div class="predict">
+        <p class="predict__q">Guess first: a planet on a stretched orbit. Where is it fastest?</p>
+        <div class="predict__opts"><button data-ok>When it swings closest to the star</button><button>When it is furthest away</button><button>Always the same speed</button></div>
+        <div class="predict__a"><div><p>Closest to the star, where the pull is strongest. It whips round the near end and dawdles at the far end. Kepler noticed this in the 1600s.</p></div></div>
+      </div>
+      <div class="check" data-lesson="gravity-sandbox">
+        <p class="check__q">Quick check: you throw a planet and it spirals into the star. What should you change?</p>
+        <div class="check__opts"><button>Throw it more slowly</button><button data-ok>Throw it faster, more sideways</button><button>Aim straight at the star</button></div>
+        <div class="check__a"><div><p>More sideways speed lets it keep missing the star. Sideways is the key word.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="sandCv" style="--ar: 21 / 9" aria-label="An orbit sandbox: drag to launch planets around a star"></canvas>
+        <span class="hint-tag" id="sandHint">Press, drag and let go to launch a planet</span>
+        <div class="controls"><div class="controls__row"><button class="btn btn--sm btn--ghost" id="sandClear">Clear all</button><button class="btn btn--sm btn--ghost" id="sandDemo">Show me a solar system</button><span id="sandCount" style="margin-left:auto;color:#a3a3a3"></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. KEPLER -->
+<section class="lesson" id="kepler" aria-labelledby="kep-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="kep-h">Kepler’s laws</h2>
+      <p class="big-idea">Planets move on <mark>stretched circles</mark>, and sweep out <mark>equal areas in equal times</mark>.</p>
+      <p>Johannes Kepler spent years wrestling with Tycho Brahe’s superb measurements of Mars. Circles never quite fitted. In 1609 he finally tried an <span class="term">ellipse</span>, a stretched circle, with the Sun at one of its two special points, and the numbers fell into place.</p>
+      <p>His second law: imagine a line from the Sun to the planet. In each equal slice of time, that line sweeps out the same area. Close to the Sun the slices are short and fat; far away they are long and thin. That is the speeding up and slowing down you saw in the sandbox.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: is Earth closest to the Sun in the northern summer?</p>
+        <div class="predict__opts"><button>Yes, that is why it is summer</button><button data-ok>No, Earth is closest in early January</button></div>
+        <div class="predict__a"><div><p>Earth is closest in early January. Seasons come from the tilt of Earth’s axis, not its distance; Earth’s orbit is only slightly stretched.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="kepCv" style="--ar: 16 / 11" aria-label="An elliptical orbit with equal areas shaded"></canvas>
+        <div class="controls"><div class="ctl"><label for="kE">How stretched</label><input type="range" id="kE" min="0" max="0.85" step="0.01" value="0.6"><output for="kE"></output></div></div>
+        <div class="readout"><div><span>Fastest speed ÷ slowest</span><b id="kR">4.0×</b></div></div>
+        <p class="stage__caption">Each coloured wedge takes the same time to sweep. Earth’s orbit has a stretch of only 0.017; Halley’s Comet has 0.97.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>Kepler’s third law links the time for one orbit (T, in years) to the average distance (a, in <span class="term" data-term="astronomical unit">astronomical units</span>):</p>
+        <p class="eq">T² = a³</p>
+        <p>Jupiter is 5.2 AU out: 5.2³ ≈ 140, and √140 ≈ 11.9. Jupiter’s year is indeed about 11.9 Earth years. Newton later showed all three laws follow from his inverse-square gravity.</p>
+      </div></details>
+      <div class="check" data-lesson="gravity-kepler">
+        <p class="check__q">Quick check: what shape are planetary orbits?</p>
+        <div class="check__opts"><button>Perfect circles</button><button data-ok>Ellipses with the Sun at one focus</button><button>Squares with round corners</button></div>
+        <div class="check__a"><div><p>Ellipses. Some, like Venus’s, are very nearly circles; comets’ are long and thin.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story-field field-gravity" aria-labelledby="sf-g">
+  <h2 id="sf-g">A planet found with a pencil</h2>
+  <p class="year" aria-hidden="true">1846</p>
+  <div class="story-field__body">
+    <p>Uranus kept drifting off its predicted path. Urbain Le Verrier asked a bold question: what unseen planet, and where, would tug it in exactly this way? He did the sums and posted the answer to Berlin.</p>
+    <p>Johann Galle got the letter on 23 September 1846, pointed his telescope that very night, and found Neptune within about one degree of the spot. Gravity’s maths had discovered a world before any human eye had seen it.</p>
+    <p><a class="btn btn--ink" href="stories.html#neptune">More stories <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<!-- 5. TIDES -->
+<section class="lesson flip" id="tides" aria-labelledby="tid-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="tid-h">Tides</h2>
+      <p class="big-idea">The Moon pulls the near side of Earth more than the far side, <mark>stretching the oceans into two bulges</mark>.</p>
+      <p>Gravity fades with distance, so the ocean facing the Moon is pulled a little more than the Earth’s centre, and the Earth’s centre a little more than the far ocean. The result is a stretch: one bulge towards the Moon and one on the opposite side.</p>
+      <p>Earth spins through both bulges every day, so most coasts get two high <span class="term" data-term="tide">tides</span> a day. When the Sun and Moon line up (at new and full Moon) their stretches add up into extra-big spring tides.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: why is there a high tide on the side of Earth facing away from the Moon?</p>
+        <div class="predict__opts"><button>The Sun pulls it</button><button data-ok>The Earth is pulled away from that water more than the water is</button><button>There isn’t one</button></div>
+        <div class="predict__a"><div><p>The Earth’s centre is closer to the Moon than the far ocean, so it gets pulled away more, leaving the far water bulging behind.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="tideCv" style="--ar: 16 / 12" aria-label="Earth with two ocean bulges, the Moon orbiting, and a graph of water height at one town"></canvas>
+        <div class="controls"><div class="ctl"><label for="tSp">Speed of time</label><input type="range" id="tSp" min="0.2" max="3" step="0.1" value="1"><output for="tSp"></output></div></div>
+        <p class="stage__caption">Bulges are hugely exaggerated: real ocean tides are about a metre in open water. The white dot is a seaside town.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <aside class="tell"><h3>A story to tell</h3><p>Tides are slowly braking the Earth’s spin. Days are getting longer by about two thousandths of a second each century, and the Moon gets about 3.8 cm further away every year. Fossil corals from 400 million years ago record around 400 days in a year.</p></aside>
+      <div class="check" data-lesson="gravity-tides">
+        <p class="check__q">Quick check: how many high tides do most coasts get each day?</p>
+        <div class="check__opts"><button>One</button><button data-ok>Two</button><button>Four</button></div>
+        <div class="check__a"><div><p>Two, one for each bulge (roughly every 12 hours 25 minutes, because the Moon moves on a little each day).</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. SPACETIME -->
+<section class="lesson wide" id="spacetime" aria-labelledby="st-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="st-h">Curved space</h2>
+      <p class="big-idea">Einstein’s idea: mass <mark>bends space and time</mark>, and things moving through the bend follow the curve. That is gravity.</p>
+      <p>Newton described how gravity pulls but never said what it is. In 1915 Einstein’s general relativity gave an answer: <span class="term">spacetime</span> is like a stretched sheet, and a heavy mass makes a dip in it. A smaller object rolling nearby curves around the dip, not because a rope pulls it, but because that is the straightest path through bent space.</p>
+      <p>The rubber sheet is only a picture (the real bending is in four dimensions, including time) but it captures the idea. Turn up the mass, launch a marble, and drag to look around.</p>
+    </div>
+    <div class="lesson__more">
+      <div class="predict">
+        <p class="predict__q">Guess first: can gravity bend light, which has no mass?</p>
+        <div class="predict__opts"><button>No, only things with mass feel gravity</button><button data-ok>Yes, because it bends the space light travels through</button></div>
+        <div class="predict__a"><div><p>Yes. Light follows the curves too. This was confirmed in 1919, when stars near the Sun during an eclipse appeared slightly out of place.</p></div></div>
+      </div>
+      <aside class="tell"><h3>A story to tell</h3><p>Your phone’s map relies on Einstein. GPS satellites are higher up in Earth’s gravity, so their clocks run faster; they also move fast, which slows them. The net effect is about 38 millionths of a second gained per day. Uncorrected, GPS positions would drift by kilometres every day.</p></aside>
+      <div class="check" data-lesson="gravity-spacetime">
+        <p class="check__q">Quick check: in Einstein’s picture, why does the Earth orbit the Sun?</p>
+        <div class="check__opts"><button>An invisible rope</button><button data-ok>It follows the curve the Sun makes in spacetime</button><button>Magnetism</button></div>
+        <div class="check__a"><div><p>Right. Mass tells spacetime how to curve; spacetime tells mass how to move.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <div id="sheetGl" style="aspect-ratio: 21 / 9; position: relative;" role="img" aria-label="A 3D sheet dented by a mass, with a marble rolling across it"></div>
+        <div class="controls">
+          <div class="ctl"><label for="sM">Mass in the middle</label><input type="range" id="sM" min="0.3" max="2.5" step="0.05" value="1.2"><output for="sM"></output></div>
+          <div class="ctl"><label for="sV">Marble speed</label><input type="range" id="sV" min="0.4" max="2" step="0.05" value="1"><output for="sV"></output></div>
+          <div class="controls__row"><button class="btn btn--sm" id="sGo">Launch marble</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a class="next field-light" href="light.html"><span>Next chapter</span><strong>Light &amp; Time <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 20"><path d="M0 8h16l-6-6 3-2 11 10-11 10-3-2 6-6H0z" fill="currentColor"/></svg></span></strong></a>
+</main>
+<footer class="foot">
+  <div class="foot__tiles">
+    <div class="foot__tile foot__a">
+      <h2>The chapters</h2>
+      <ul>
+        <li><a href="math.html">Numbers: the language of everything</a></li>
+        <li><a href="motion.html">Motion: why things move</a></li>
+        <li><a href="gravity.html">Gravity: the pull of everything</a></li>
+        <li><a href="light.html">Light &amp; Time: the cosmic speed limit</a></li>
+        <li><a href="quantum.html">Quantum: the very small</a></li>
+        <li><a href="space.html">Space: the very big</a></li>
+        <li><a href="holes.html">Black holes: where space breaks</a></li>
+        <li><a href="galaxies.html">Galaxies and the dark universe</a></li>
+        <li><a href="theories.html">The big theories</a></li>
+        <li><a href="sky.html">The night sky in 3D</a></li>
+      </ul>
+    </div>
+    <div class="foot__tile foot__b">
+      <h2>Keep going</h2>
+      <ul>
+        <li><a href="stories.html">Stories worth retelling</a></li>
+        <li><a href="quiz.html">The quiz</a></li>
+        <li><a href="glossary.html">Every word explained</a></li>
+        <li><a href="index.html#how">How this site works</a></li>
+      </ul>
+    </div>
+    <div class="foot__tile foot__c">
+      <h2>About</h2>
+      <p>A free, open learning site for curious people who start from zero. No sign-up, nothing to install: your progress stays on your own device.</p>
+      <p class="foot__small">Every scene is drawn live in your browser with code. Facts checked against standard physics and astronomy references; if you spot a mistake, open an issue on GitHub.</p>
+    </div>
+    <div class="foot__name" aria-hidden="true"><b>Zero to cosmos</b></div>
+  </div>
+</footer>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/fx.js"></script>
+<script type="module" src="js/gravity.js"></script>
+</body>
+</html>

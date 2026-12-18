@@ -1,0 +1,271 @@
+<!--
+title: Space — Zero to Cosmos
+desc: The very big from scratch: a 3D solar system, the true scale of space, the lives of stars, a ray-traced black hole, the expanding universe and the cosmic calendar.
+ch: space
+nav: space
+script: js/space.js
+-->
+<section class="ch-hero ch-hero--dark" aria-labelledby="ch-title">
+  <div class="ch-hero__art" id="bhHero" role="img" aria-label="A black hole bending the light of its glowing disc and the stars behind it, drawn live"></div>
+  <div></div>
+  <div class="ch-hero__text">
+    <h1 class="mask" id="ch-title"><span class="line"><span>Space</span></span></h1>
+    <p class="ch-hero__sub">The very big. This black hole is being ray-traced live in your browser: every pixel’s light is bent by its gravity. Drag it.</p>
+    <div class="ch-hero__meta">
+      <a class="btn" href="#solar">Start the first lesson <span class="arrow" aria-hidden="true">↓</span></a>
+      <span class="ch-hero__count" data-progress-ch="space" data-total="7"><span data-n>0</span> of 7 lessons done</span>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <h2 id="toc-h">In this chapter</h2>
+  <ol>
+    <li><a href="#solar"><span><span class="t">The solar system</span><span class="d">Eight worlds in 3D, running on real orbit times.</span></span><span class="done" data-done-for="space-solar"></span></a></li>
+    <li><a href="#scale"><span><span class="t">The real scale</span><span class="d">Walk it with the Sun as a football.</span></span><span class="done" data-done-for="space-scale"></span></a></li>
+    <li><a href="#stars"><span><span class="t">The life of stars</span><span class="d">Born, shine, die: and you are the leftovers.</span></span><span class="done" data-done-for="space-stars"></span></a></li>
+    <li><a href="#blackholes"><span><span class="t">Black holes</span><span class="d">How small would the Earth have to be?</span></span><span class="done" data-done-for="space-blackhole"></span></a></li>
+    <li><a href="#expanding"><span><span class="t">The expanding universe</span><span class="d">Raisins in a rising loaf.</span></span><span class="done" data-done-for="space-expanding"></span></a></li>
+    <li><a href="#year"><span><span class="t">The cosmic year</span><span class="d">All of time squeezed into one calendar.</span></span><span class="done" data-done-for="space-cosmicyear"></span></a></li>
+    <li><a href="#exoplanets"><span><span class="t">New worlds</span><span class="d">Finding planets by the shadows they cast.</span></span><span class="done" data-done-for="space-exoplanets"></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1. SOLAR SYSTEM -->
+<section class="lesson wide" id="solar" aria-labelledby="so-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="so-h">The solar system</h2>
+      <p class="big-idea">Eight <span class="term" data-term="planet">planets</span> circle one ordinary <span class="term">star</span>. <mark>The further out, the slower they go.</mark></p>
+      <p>Four small rocky worlds sit close in: Mercury, Venus, Earth and Mars. Then come two gas giants, Jupiter and Saturn, and two ice giants, Uranus and Neptune. Each planet below takes its real orbit time, so watch Mercury race while Neptune barely creeps: one Neptune year is 165 Earth years. Drag to look around, scroll the speed, click a planet.</p>
+    </div>
+    <div class="lesson__more">
+      <div class="predict">
+        <p class="predict__q">Guess first: how many Earths could fit inside the Sun?</p>
+        <div class="predict__opts"><button>About 100</button><button>About 10,000</button><button data-ok>About 1.3 million</button></div>
+        <div class="predict__a"><div><p>About 1.3 million. The Sun is 109 Earths wide, and volume goes up with the cube: 109 × 109 × 109.</p></div></div>
+      </div>
+      <div class="check" data-lesson="space-solar">
+        <p class="check__q">Quick check: which planet takes the longest to go round the Sun?</p>
+        <div class="check__opts"><button>Jupiter, because it is biggest</button><button data-ok>Neptune, because it is furthest</button><button>Mercury</button></div>
+        <div class="check__a"><div><p>Neptune: a longer path and a weaker pull, so a slower speed. Since its discovery in 1846 it has completed just one orbit.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <div id="solarGl" data-lenis-prevent style="aspect-ratio: 21 / 10; position: relative;" role="img" aria-label="A 3D solar system with the Sun and eight planets orbiting"></div>
+        <div class="controls">
+          <div class="ctl"><label for="soSp">Speed of time</label><input type="range" id="soSp" min="0" max="400" step="1" value="40"><output for="soSp"></output></div>
+          <div class="seg" id="soPick"></div>
+        </div>
+        <p class="stage__caption" id="soCap">Sizes and distances are squeezed so everything fits on screen. Orbit times are real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. SCALE -->
+<section class="lesson" id="scale" aria-labelledby="sl-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="sl-h">The real scale</h2>
+      <p class="big-idea">Shrink the Sun to a 22 cm football and <mark>Earth is a peppercorn 24 metres away</mark>.</p>
+      <p>Every picture of the solar system lies about distance, including the one above. The truth is mostly emptiness. On this scale Jupiter is a large marble 123 metres from the football, and Neptune a bead about 700 metres away. The nearest other star would be another football about 6,300 km away: a bit further than London is from New York.</p>
+      <p>Drag the slider to walk outwards from the Sun, and watch how long the gaps are.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: on this scale, how far is the Moon from the Earth peppercorn?</p>
+        <div class="predict__opts"><button data-ok>About 6 centimetres</button><button>About 2 metres</button><button>About 50 metres</button></div>
+        <div class="predict__a"><div><p>About 6 cm. Everything humans have ever walked on fits inside a gap the width of your palm.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="scaleCv" style="--ar: 16 / 10" aria-label="A walk outwards from a football-sized Sun with planets at true scale"></canvas>
+        <div class="controls"><div class="ctl"><label for="scW">Walk from the Sun</label><input type="range" id="scW" min="0" max="1" step="0.0005" value="0.05"><output for="scW"></output></div></div>
+        <p class="stage__caption" id="scCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <aside class="tell"><h3>A story to tell</h3><p>Voyager 1, launched in 1977, is the most distant human-made object. Even moving at about 17 km every second for nearly half a century, on this scale it has walked only about 4 kilometres from the football, while the next star is more than 6,000 km away.</p></aside>
+      <div class="check" data-lesson="space-scale">
+        <p class="check__q">Quick check: what is the solar system mostly made of?</p>
+        <div class="check__opts"><button>Planets</button><button>Asteroids</button><button data-ok>Empty space</button></div>
+        <div class="check__a"><div><p>Empty space, by a gigantic margin.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. STARS -->
+<section class="lesson flip" id="stars" aria-labelledby="sr-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="sr-h">The life of stars</h2>
+      <p class="big-idea">A star’s <mark>mass decides everything</mark>: how bright it shines, how long it lives and how it dies.</p>
+      <p>Stars are born when clouds of gas collapse under gravity until their cores get hot enough for <span class="term" data-term="fusion">nuclear fusion</span>. Then they shine, balancing gravity squeezing in against heat pushing out, for millions to trillions of years.</p>
+      <p>Small stars sip their fuel and live almost forever. Big stars burn furiously and die young. A star like the Sun swells into a red giant and gently leaves a <span class="term">white dwarf</span>. A big one explodes as a <span class="term">supernova</span>, leaving a <span class="term">neutron star</span> or a <span class="term">black hole</span>.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: a star ten times the Sun’s mass lives…</p>
+        <div class="predict__opts"><button>ten times longer</button><button>about as long</button><button data-ok>hundreds of times shorter</button></div>
+        <div class="predict__a"><div><p>Hundreds of times shorter: a few tens of millions of years instead of ten billion. More fuel, but it burns it ferociously.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="starCv" style="--ar: 16 / 11" aria-label="A star going through the stages of its life"></canvas>
+        <div class="controls">
+          <div class="ctl"><label for="stM">Star mass</label><input type="range" id="stM" min="-1" max="1.6" step="0.01" value="0"><output for="stM"></output></div>
+          <div class="controls__row"><button class="btn btn--sm" id="stPlay">Play its life</button></div>
+        </div>
+        <div class="readout"><div><span>Lifetime</span><b id="stL">–</b></div><div><span>Ends as</span><b id="stE">–</b></div></div>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <aside class="tell"><h3>A story to tell</h3><p>Nearly every atom in you heavier than hydrogen was made inside a star. The carbon in your cells, the oxygen you breathe and the calcium in your bones were forged by fusion, then blasted into space when old stars died. Carl Sagan put it simply: we are made of star stuff.</p></aside>
+      <div class="check" data-lesson="space-stars">
+        <p class="check__q">Quick check: what will our Sun leave behind when it dies?</p>
+        <div class="check__opts"><button>A black hole</button><button data-ok>A white dwarf</button><button>Nothing at all</button></div>
+        <div class="check__a"><div><p>A white dwarf, after a red giant phase, in about five billion years. It is not heavy enough for a supernova.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. BLACK HOLES -->
+<section class="lesson wide" id="blackholes" aria-labelledby="bh-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="bh-h">Black holes</h2>
+      <p class="big-idea">Squeeze anything small enough and its gravity becomes <mark>so strong that not even light can escape</mark>.</p>
+      <p>The escape speed from a world grows as you squash it smaller. Squash it far enough and the escape speed passes the <span class="term">speed of light</span>. Since nothing goes faster, nothing gets out. The boundary is the <span class="term">event horizon</span>.</p>
+      <p>The scene below is not a picture: your computer is tracing light rays as they bend around the hole. The disc of hot gas behind it appears above and below, its light curved round towards you, and the side spinning towards you glows brighter. Use the buttons to see how small things would have to be.</p>
+    </div>
+    <div class="lesson__more">
+      <div class="predict">
+        <p class="predict__q">Guess first: if the Sun were replaced by a black hole of the same mass, what would happen to Earth’s orbit?</p>
+        <div class="predict__opts"><button>Earth gets sucked in</button><button data-ok>Nothing: Earth keeps orbiting the same way</button><button>Earth flies away</button></div>
+        <div class="predict__a"><div><p>Nothing changes in the orbit. Same mass, same pull at our distance. Black holes are not cosmic vacuum cleaners; it would just get very dark and cold.</p></div></div>
+      </div>
+      <div class="check" data-lesson="space-blackhole">
+        <p class="check__q">Quick check: why can’t light escape a black hole?</p>
+        <div class="check__opts"><button>It is too dark inside</button><button data-ok>The escape speed is faster than light</button><button>Light is absorbed by dust</button></div>
+        <div class="check__a"><div><p>Right. Inside the horizon, every path leads inwards.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <div id="bhLesson" style="aspect-ratio: 21 / 9; position: relative; background:#000" role="img" aria-label="A ray-traced black hole with a glowing disc"></div>
+        <div class="controls">
+          <div class="ctl"><label for="bhD">Fly closer</label><input type="range" id="bhD" min="7" max="40" step="0.1" value="22"><output for="bhD"></output></div>
+          <div class="seg" id="bhDisk"><button data-v="1" aria-pressed="true">With hot gas disc</button><button data-v="0" aria-pressed="false">Just the hole</button></div>
+          <div class="seg" id="bhObj"><button data-v="you" aria-pressed="false">You</button><button data-v="earth" aria-pressed="true">Earth</button><button data-v="sun" aria-pressed="false">Sun</button><button data-v="sgr" aria-pressed="false">Our galaxy’s centre</button></div>
+        </div>
+        <p class="stage__caption" id="bhCap"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story-field field-space" aria-labelledby="sf-s">
+  <h2 id="sf-s">A photo of the impossible</h2>
+  <p class="year" aria-hidden="true">2019</p>
+  <div class="story-field__body">
+    <p>A black hole cannot be seen, but its shadow can. In April 2019 the Event Horizon Telescope, eight radio observatories across the planet linked into one Earth-sized dish, released the first image of a black hole’s shadow: a dark centre in a ring of glowing gas in the galaxy M87, 55 million light-years away.</p>
+    <p>That hole is about 6.5 billion times the Sun’s mass. In 2022 the same team imaged the one at the heart of our own galaxy, Sagittarius A*.</p>
+  </div>
+</section>
+
+<!-- 5. EXPANDING -->
+<section class="lesson" id="expanding" aria-labelledby="ex-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="ex-h">The expanding universe</h2>
+      <p class="big-idea">Space itself is stretching. <mark>Every galaxy sees every other galaxy moving away</mark>, the further the faster.</p>
+      <p>Picture raisins in rising bread dough. No raisin is the centre, yet from any one of them, all the others drift away, and a raisin twice as far drifts away twice as fast. That is exactly what Edwin Hubble saw in 1929, using a distance ruler found by Henrietta Leavitt. Light from far galaxies is stretched redder by the expansion: <span class="term">redshift</span>.</p>
+      <p>Run the clock backwards and everything was once crowded together, hot and dense: the <span class="term">Big Bang</span>, 13.8 billion years ago. Click any galaxy to stand on it.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: so where is the centre of the expansion?</p>
+        <div class="predict__opts"><button>At the Milky Way</button><button>At the spot where the Big Bang exploded</button><button data-ok>There is no centre</button></div>
+        <div class="predict__a"><div><p>There is no centre. The Big Bang happened everywhere at once; it was not an explosion into space but the stretching of space itself.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="exCv" style="--ar: 1 / 1" aria-label="Galaxies spreading apart; arrows show they all move away from the chosen one"></canvas>
+        <div class="controls"><div class="controls__row"><button class="btn btn--sm" id="exPlay">Expand</button><button class="btn btn--sm btn--ghost" id="exReset">Back to the start</button></div></div>
+        <p class="stage__caption">The circled galaxy is “home”. Arrow length shows how fast each galaxy recedes from it.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <div class="check" data-lesson="space-expanding">
+        <p class="check__q">Quick check: what does redshift tell us about a galaxy?</p>
+        <div class="check__opts"><button>It is hot</button><button data-ok>It is moving away, carried by expanding space</button><button>It is made of red stars</button></div>
+        <div class="check__a"><div><p>It is receding. The bigger the redshift, the further away and the further back in time.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. COSMIC YEAR -->
+<section class="lesson wide" id="year" aria-labelledby="cy-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="cy-h">The cosmic year</h2>
+      <p class="big-idea">Squeeze all 13.8 billion years into one calendar year. <mark>All of human history fits in the last few seconds of 31 December.</mark></p>
+      <p>Carl Sagan made this famous in 1977. On this calendar, each day is about 38 million years and each second about 440 years. The Big Bang is midnight on 1 January. Drag through the year and watch how late everything we care about arrives.</p>
+    </div>
+    <div class="lesson__more">
+      <div class="check" data-lesson="space-cosmicyear">
+        <p class="check__q">Quick check: on the cosmic calendar, when do the dinosaurs die out?</p>
+        <div class="check__opts"><button>In March</button><button>In September</button><button data-ok>On 30 December</button></div>
+        <div class="check__a"><div><p>30 December, about 66 million years ago. Humans arrive in the last few minutes of the 31st.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="cyCv" style="--ar: 21 / 8" aria-label="A cosmic calendar with events marked across one year"></canvas>
+        <div class="controls"><div class="ctl"><label for="cyX">Date on the cosmic calendar</label><input type="range" id="cyX" min="0" max="1" step="0.0001" value="0"><output for="cyX"></output></div>
+        <div class="controls__row"><button class="btn btn--sm btn--ghost" id="cyZoom">Zoom into 31 December</button></div></div>
+        <p class="stage__caption" id="cyCap"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. EXOPLANETS -->
+<section class="lesson flip" id="exoplanets" aria-labelledby="xp-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="xp-h">New worlds</h2>
+      <p class="big-idea">When a planet passes in front of its star, the star <mark>dims by a tiny amount</mark>. That dip is how we find most <span class="term" data-term="exoplanet">exoplanets</span>.</p>
+      <p>Planets around other stars are far too faint to see directly; they are lost in their star’s glare. But if a planet’s orbit is lined up just right, it crosses its star every orbit and blocks a little light. Telescopes like Kepler and TESS watched hundreds of thousands of stars for these regular dips, and have found thousands of worlds.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: seen from far away, how much does Earth dim the Sun when it crosses?</p>
+        <div class="predict__opts"><button>About half</button><button>About 1%</button><button data-ok>Less than one hundredth of 1%</button></div>
+        <div class="predict__a"><div><p>Less than one hundredth of 1%: about 0.0084%. Jupiter, much bigger, dims it by about 1%. Finding another Earth means measuring starlight incredibly precisely.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="xpCv" style="--ar: 16 / 11" aria-label="A planet crossing its star and the dip it makes in the star's brightness graph"></canvas>
+        <div class="controls"><div class="ctl"><label for="xpR">Planet size</label><input type="range" id="xpR" min="0.009" max="0.25" step="0.005" value="0.1"><output for="xpR"></output></div></div>
+        <div class="readout"><div><span>Starlight blocked</span><b id="xpD">1%</b></div></div>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <details class="mathbox"><summary>The maths, gently<span class="pm" aria-hidden="true"></span></summary><div class="mathbox__body">
+        <p>The dip is the planet’s disc area divided by the star’s disc area. The πs cancel:</p>
+        <p class="eq">dip = (planet radius ÷ star radius)²</p>
+        <p>Jupiter is about a tenth of the Sun’s width: 0.1² = 0.01, so 1%. Earth is about 1/109: (1/109)² ≈ 0.000084.</p>
+      </div></details>
+      <aside class="tell"><h3>A story to tell</h3><p>In 1995, Michel Mayor and Didier Queloz found the first planet around a Sun-like star, 51 Pegasi b. It was a shock: a planet half as heavy as Jupiter orbiting closer to its star than Mercury is to ours, with a year of just four days. Nobody thought giant planets could live there. They shared the Nobel Prize in 2019.</p></aside>
+      <div class="check" data-lesson="space-exoplanets">
+        <p class="check__q">Quick check: a planet twice as wide makes a dip that is…</p>
+        <div class="check__opts"><button>twice as deep</button><button data-ok>four times as deep</button><button>the same</button></div>
+        <div class="check__a"><div><p>Four times: the dip depends on area, which goes with the width squared. Last lesson done: you have climbed from counting to the edge of the universe.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a class="next field-holes" href="holes.html"><span>Next chapter</span><strong>Black holes <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 20"><path d="M0 8h16l-6-6 3-2 11 10-11 10-3-2 6-6H0z" fill="currentColor"/></svg></span></strong></a>

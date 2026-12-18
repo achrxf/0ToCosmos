@@ -1,0 +1,326 @@
+<!--
+title: The big theories — Zero to Cosmos
+desc: The four forces, the Standard Model, the Higgs field, why relativity and quantum physics clash, string theory, extra dimensions, loop quantum gravity and the search for a theory of everything.
+ch: theories
+nav: theories
+script: js/theories.js
+-->
+<section class="ch-hero field" aria-labelledby="ch-title">
+  <div class="ch-hero__art" id="heroGl" role="img" aria-label="A slowly turning 3D shape: a slice through a Calabi–Yau space, the kind of curled-up extra dimensions imagined by string theory"></div>
+  <div></div>
+  <div class="ch-hero__text">
+    <h1 class="mask" id="ch-title"><span class="line"><span>Big theories</span></span></h1>
+    <p class="ch-hero__sub">What is everything made of, and is there one law behind it all? The tested answers, the bold guesses, and an honest guide to which is which.</p>
+    <div class="ch-hero__meta">
+      <a class="btn btn--ink" href="#forces">Start the first lesson <span class="arrow" aria-hidden="true">↓</span></a>
+      <span class="ch-hero__count" data-progress-ch="theories" data-total="8"><span data-n>0</span> of 8 lessons done</span>
+    </div>
+  </div>
+</section>
+
+<section class="sure-intro" aria-labelledby="si-h">
+  <h2 id="si-h">How sure are we?</h2>
+  <div class="sure-intro__body">
+    <p>This chapter moves from the most tested ideas in all of science to beautiful guesses that nobody has been able to test. Every lesson carries a meter so you always know which is which. When you retell these ideas, this is the part people most often get wrong.</p>
+    <div class="sure-key">
+      <p class="sure" data-l="3"><span class="sure__bars"><i></i><i></i><i></i></span><span>Tested many times</span></p>
+      <p class="sure" data-l="2"><span class="sure__bars"><i></i><i></i><i></i></span><span>Strong evidence or theory</span></p>
+      <p class="sure" data-l="1"><span class="sure__bars"><i></i><i></i><i></i></span><span>Idea not yet tested</span></p>
+    </div>
+  </div>
+</section>
+
+<nav class="toc" aria-labelledby="toc-h">
+  <h2 id="toc-h">In this chapter</h2>
+  <ol>
+    <li><a href="#forces"><span><span class="t">The four forces</span><span class="d">Everything that pushes or pulls.</span></span><span class="done" data-done-for="theories-forces"></span></a></li>
+    <li><a href="#standard"><span><span class="t">The Standard Model</span><span class="d">The 17 particles of everything we know.</span></span><span class="done" data-done-for="theories-standard"></span></a></li>
+    <li><a href="#higgs"><span><span class="t">The Higgs field</span><span class="d">Where mass comes from.</span></span><span class="done" data-done-for="theories-higgs"></span></a></li>
+    <li><a href="#clash"><span><span class="t">The great clash</span><span class="d">Why our two best theories disagree.</span></span><span class="done" data-done-for="theories-clash"></span></a></li>
+    <li><a href="#strings"><span><span class="t">String theory</span><span class="d">Everything is vibrating strings?</span></span><span class="done" data-done-for="theories-strings"></span></a></li>
+    <li><a href="#dimensions"><span><span class="t">Extra dimensions</span><span class="d">How a dimension could hide.</span></span><span class="done" data-done-for="theories-dimensions"></span></a></li>
+    <li><a href="#loops"><span><span class="t">Atoms of space</span><span class="d">Loop quantum gravity and other rivals.</span></span><span class="done" data-done-for="theories-loops"></span></a></li>
+    <li><a href="#everything"><span><span class="t">The theory of everything</span><span class="d">One law to rule them all, and the open questions.</span></span><span class="done" data-done-for="theories-everything"></span></a></li>
+  </ol>
+</nav>
+
+<!-- 1. FORCES -->
+<section class="lesson" id="forces" aria-labelledby="fo-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="fo-h">The four forces</h2>
+      <p class="sure" data-l="3"><span class="sure__bars"><i></i><i></i><i></i></span><span>Tested many times</span></p>
+      <p class="big-idea">Every push and pull in the universe comes down to <mark>just four forces</mark>.</p>
+      <p><strong>Gravity</strong> holds planets and galaxies together. <strong>Electromagnetism</strong> holds atoms together and gives us light, chemistry, friction and electricity: almost everything you touch. The <strong>strong force</strong> glues quarks into protons and neutrons, and those into nuclei. The <strong>weak force</strong> makes some atoms decay and helps the Sun fuse hydrogen.</p>
+      <p>Their strengths are wildly different. Gravity is by far the weakest, so weak that a small fridge magnet beats the gravity of the entire Earth when it holds up a paperclip. It only wins on big scales because it always attracts and never cancels out.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: which force is strongest?</p>
+        <div class="predict__opts"><button>Gravity</button><button data-ok>The strong force</button><button>Electromagnetism</button></div>
+        <div class="predict__a"><div><p>The strong force, about 100 times stronger than electromagnetism at the scale of a nucleus. But it only reaches across the width of a proton or so.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="forceCv" style="--ar: 16 / 11" aria-label="A chart comparing the strengths of the four forces"></canvas>
+        <div class="controls"><div class="seg" id="fPick"><button data-v="0" aria-pressed="true">Strong</button><button data-v="1" aria-pressed="false">Electromagnetic</button><button data-v="2" aria-pressed="false">Weak</button><button data-v="3" aria-pressed="false">Gravity</button></div></div>
+        <p class="stage__caption" id="fCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <div class="check" data-lesson="theories-forces">
+        <p class="check__q">Quick check: why does the weakest force, gravity, rule the universe on large scales?</p>
+        <div class="check__opts"><button>It gets stronger with distance</button><button data-ok>It always attracts and adds up, while electric charges cancel out</button><button>The other forces switch off in space</button></div>
+        <div class="check__a"><div><p>Exactly. Big objects are electrically neutral overall, but their gravity simply piles up.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. STANDARD MODEL -->
+<section class="lesson wide" id="standard" aria-labelledby="sm-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="sm-h">The Standard Model</h2>
+      <p class="sure" data-l="3"><span class="sure__bars"><i></i><i></i><i></i></span><span>The most precisely tested theory ever</span></p>
+      <p class="big-idea">Seventeen particles explain <mark>everything we have ever measured</mark>, except gravity, dark matter and dark energy.</p>
+      <p>The <span class="term">standard model</span> sorts nature’s ingredients into <span class="term" data-term="quark">quarks</span> (which make protons and neutrons), <span class="term" data-term="lepton">leptons</span> (the electron and its relatives), force-carrying <span class="term" data-term="boson">bosons</span>, and the Higgs. Everything around you is made of just three of them: up quarks, down quarks and electrons. The rest appear in cosmic rays, stars and particle colliders. Tap a particle.</p>
+    </div>
+    <div class="lesson__more">
+      <div class="predict">
+        <p class="predict__q">Guess first: the heaviest known fundamental particle, the top quark, weighs about as much as…</p>
+        <div class="predict__opts"><button>an electron</button><button>a proton</button><button data-ok>a whole gold atom</button></div>
+        <div class="predict__a"><div><p>Roughly a gold atom, packed into a single point-like particle. It lives for less than a trillionth of a trillionth of a second.</p></div></div>
+      </div>
+      <div class="check" data-lesson="theories-standard">
+        <p class="check__q">Quick check: which force is missing from the Standard Model?</p>
+        <div class="check__opts"><button>Electromagnetism</button><button>The strong force</button><button data-ok>Gravity</button></div>
+        <div class="check__a"><div><p>Gravity. Fitting it in is exactly what a theory of everything would have to do.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage sm-stage">
+        <div class="sm-grid" id="smGrid" role="list" aria-label="The particles of the Standard Model"></div>
+        <div class="sm-card" id="smCard" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. HIGGS -->
+<section class="lesson" id="higgs" aria-labelledby="hg-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="hg-h">The Higgs field</h2>
+      <p class="sure" data-l="3"><span class="sure__bars"><i></i><i></i><i></i></span><span>Discovered in 2012</span></p>
+      <p class="big-idea">Space is filled with an invisible field. Particles that interact with it <mark>get mass</mark>; the more they interact, the heavier they are.</p>
+      <p>Without the <span class="term">higgs field</span>, electrons would have no mass and would fly at the speed of light; atoms could not form. Particles that ignore the field, like photons, stay massless and move at light speed. The field itself can be shaken into a ripple, a particle: the Higgs boson.</p>
+      <p>Every picture of it is only an analogy. A popular one: walking through deep snow. Skis (a weak interaction) glide; boots (a strong one) sink and drag. Try a few particles below.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: does the Higgs field give you most of your own mass?</p>
+        <div class="predict__opts"><button>Yes, nearly all of it</button><button data-ok>No, only about 1 to 2%</button></div>
+        <div class="predict__a"><div><p>Only a percent or two. Most of your mass is the energy of the strong force binding quarks inside protons and neutrons: E = mc² at work.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="higgsCv" style="--ar: 16 / 10" aria-label="Particles crossing a field; heavier ones are slowed more"></canvas>
+        <div class="controls"><div class="seg" id="hgP"><button data-v="photon" aria-pressed="true">Photon</button><button data-v="electron" aria-pressed="false">Electron</button><button data-v="muon" aria-pressed="false">Muon</button><button data-v="top" aria-pressed="false">Top quark</button></div></div>
+        <p class="stage__caption" id="hgCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <aside class="tell"><h3>A story to tell</h3><p>Peter Higgs and others proposed the field in 1964. It took 48 years and the biggest machine ever built, the 27 km Large Hadron Collider under the French–Swiss border, to find its particle. On 4 July 2012 CERN announced the discovery; in the audience, Higgs wiped away tears. He shared the Nobel Prize with François Englert the next year.</p></aside>
+      <div class="check" data-lesson="theories-higgs">
+        <p class="check__q">Quick check: why does the photon have no mass?</p>
+        <div class="check__opts"><button>It is too small</button><button data-ok>It does not interact with the Higgs field</button><button>It moves too fast to weigh anything</button></div>
+        <div class="check__a"><div><p>Right: no interaction, no mass from the Higgs, so it travels at the speed of light.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. THE CLASH -->
+<section class="lesson flip" id="clash" aria-labelledby="cl-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="cl-h">The great clash</h2>
+      <p class="sure" data-l="3"><span class="sure__bars"><i></i><i></i><i></i></span><span>Both theories tested; the clash is real</span></p>
+      <p class="big-idea">Our two best theories both work brilliantly, and <mark>they cannot both be the final word</mark>.</p>
+      <p>General relativity describes gravity as smooth, curved spacetime. Quantum physics describes everything else as jittery, uncertain and lumpy. Each passes every test in its own world: relativity for planets and galaxies, quantum physics for atoms. Try to use both at once and the maths returns nonsense, usually infinities.</p>
+      <p>Most of the time we never need both. But at the centre of a black hole, and in the first instant of the Big Bang, something enormously heavy is also incredibly small. To understand those, we need a theory of <span class="term">quantum gravity</span>. The scale where it must matter is the <span class="term">planck length</span>: about 10⁻³⁵ metres.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: how does the Planck length compare to a proton?</p>
+        <div class="predict__opts"><button>About a tenth as big</button><button>About a millionth as big</button><button data-ok>About a hundred billion billionth as big (10⁻²⁰)</button></div>
+        <div class="predict__a"><div><p>About 10²⁰ times smaller. If a proton were the size of the Earth, the Planck length would be smaller than a virus is to us, roughly. That is why it is so hard to test.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="clashCv" style="--ar: 16 / 11" aria-label="A map of size against mass showing where each theory rules and where both are needed"></canvas>
+        <p class="stage__caption" id="clashCap">Move over the map. Quantum physics rules the small, relativity rules the heavy. Where they overlap, we have no theory.</p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <div class="check" data-lesson="theories-clash">
+        <p class="check__q">Quick check: where do we need both quantum physics and general relativity at once?</p>
+        <div class="check__opts"><button>Inside an atom</button><button>In the solar system</button><button data-ok>At the centre of a black hole and the very start of the Big Bang</button></div>
+        <div class="check__a"><div><p>Right: tiny and enormously heavy at the same time.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story-field field-theories" aria-labelledby="sf-t1">
+  <h2 id="sf-t1">The night the anomalies cancelled</h2>
+  <p class="year" aria-hidden="true">1984</p>
+  <div class="story-field__body">
+    <p>For years, string theory was a fringe idea: its maths kept producing contradictions called anomalies. Two physicists, Michael Green and John Schwarz, kept working on it almost alone.</p>
+    <p>In 1984 they found that, in ten dimensions, the troublesome terms cancelled out exactly. The calculation set off the “first superstring revolution”: within a few years, hundreds of physicists had switched fields, convinced that a theory of everything might be in reach. Forty years on, the search is still going.</p>
+  </div>
+</section>
+
+<!-- 5. STRINGS -->
+<section class="lesson" id="strings" aria-labelledby="st-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="st-h">String theory</h2>
+      <p class="sure" data-l="1"><span class="sure__bars"><i></i><i></i><i></i></span><span>Idea not yet tested</span></p>
+      <p class="big-idea">What if every particle is <mark>a tiny vibrating string</mark>, and different vibrations are different particles?</p>
+      <p>A guitar string can play many notes. In <span class="term">string theory</span>, a string far smaller than any particle we can probe vibrates in different patterns, and each pattern looks to us like a different particle: an electron, a quark, a photon. The exciting part: one vibration behaves exactly like a graviton, the hypothetical particle of gravity. Gravity is built in, not bolted on.</p>
+      <p>The catches are serious. The maths only works with <span class="term">extra dimensions</span>: ten in total, or eleven in its bigger version, M-theory. It allows an enormous number of possible universes (often quoted as 10⁵⁰⁰), and it has made no prediction that experiments can yet test. Many physicists still think it is our best lead; others think the field has stalled.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: has string theory been proven?</p>
+        <div class="predict__opts"><button>Yes, at CERN</button><button data-ok>No, it has not been tested by any experiment</button><button>Yes, by black hole images</button></div>
+        <div class="predict__a"><div><p>No. It has produced powerful mathematics and new tools used across physics, but no direct experimental evidence yet.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="strCv" style="--ar: 16 / 11" aria-label="A loop of string vibrating in different patterns"></canvas>
+        <div class="controls">
+          <div class="ctl"><label for="strN">Vibration pattern</label><input type="range" id="strN" min="1" max="7" step="1" value="2"><output for="strN"></output></div>
+          <div class="seg" id="strType"><button data-v="closed" aria-pressed="true">Closed loop</button><button data-v="open" aria-pressed="false">Open string</button></div>
+        </div>
+        <p class="stage__caption" id="strCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <div class="check" data-lesson="theories-strings">
+        <p class="check__q">Quick check: why are physicists excited about string theory?</p>
+        <div class="check__opts"><button>It has been confirmed by experiment</button><button data-ok>Gravity appears in it naturally, alongside the other forces</button><button>It removes the need for maths</button></div>
+        <div class="check__a"><div><p>Right: it is one of very few frameworks where quantum physics and gravity fit together. Whether it describes our universe is unknown.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. EXTRA DIMENSIONS -->
+<section class="lesson wide" id="dimensions" aria-labelledby="di-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="di-h">Extra dimensions</h2>
+      <p class="sure" data-l="1"><span class="sure__bars"><i></i><i></i><i></i></span><span>Idea not yet tested</span></p>
+      <p class="big-idea">A dimension can hide by being <mark>curled up very small</mark>.</p>
+      <p>Look at a garden hose from far away: it seems like a line, with one dimension. Get close and you see it is a tube: an ant can walk along it, and also round it. That second direction was there all along, just curled up small. String theory proposes that our universe has six or seven extra dimensions like this, curled into shapes far too tiny to notice, with names like Calabi–Yau spaces. The shape would decide which particles and forces exist.</p>
+    </div>
+    <div class="lesson__more">
+      <div class="predict">
+        <p class="predict__q">Guess first: have experiments found any sign of extra dimensions?</p>
+        <div class="predict__opts"><button>Yes, at the Large Hadron Collider</button><button data-ok>No: gravity has been checked down to tens of micrometres, and particle collisions far smaller, with no sign</button></div>
+        <div class="predict__a"><div><p>No sign so far. If they exist, they must be tiny or hidden in other ways.</p></div></div>
+      </div>
+      <div class="check" data-lesson="theories-dimensions">
+        <p class="check__q">Quick check: in the garden hose picture, what is the hidden dimension?</p>
+        <div class="check__opts"><button>The length of the hose</button><button data-ok>The direction round the hose, curled up small</button><button>The water inside</button></div>
+        <div class="check__a"><div><p>Right: invisible from far away, obvious up close.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <div id="dimGl" data-lenis-prevent style="aspect-ratio: 21 / 9; position: relative;" role="img" aria-label="A line that turns out to be a tube when you zoom in, with an ant walking around it"></div>
+        <div class="controls">
+          <div class="ctl"><label for="dimZ">Zoom in</label><input type="range" id="dimZ" min="0" max="1" step="0.001" value="0"><output for="dimZ"></output></div>
+          <div class="seg" id="dimShape"><button data-v="hose" aria-pressed="true">Garden hose</button><button data-v="cy" aria-pressed="false">Calabi–Yau slice</button></div>
+        </div>
+        <p class="stage__caption" id="dimCap"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. LOOPS -->
+<section class="lesson flip" id="loops" aria-labelledby="lp-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="lp-h">Atoms of space</h2>
+      <p class="sure" data-l="1"><span class="sure__bars"><i></i><i></i><i></i></span><span>Idea not yet tested</span></p>
+      <p class="big-idea">Maybe space itself is not smooth, but made of <mark>tiny indivisible pieces</mark>, like a fabric woven from threads.</p>
+      <p>Loop quantum gravity, string theory’s main rival, takes Einstein’s theory and applies quantum rules directly to space. Out comes a network of links and nodes, each node a smallest possible chunk of volume, around the Planck scale. Space would be like a digital photo: smooth from afar, pixels up close. It does not try to unify all forces, just gravity with quantum physics.</p>
+      <p>There are other contenders too, such as causal sets and asymptotic safety, and ideas that spacetime itself emerges from quantum information. None has been confirmed. Zoom in to see the idea.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: in loop quantum gravity, what happens to the Big Bang?</p>
+        <div class="predict__opts"><button>It is exactly the same</button><button data-ok>Some versions replace it with a “Big Bounce” from an earlier universe</button><button>It never happened</button></div>
+        <div class="predict__a"><div><p>Some versions predict a bounce: space cannot be squeezed below its smallest pieces, so a collapsing universe would rebound. It is a fascinating idea, and untested.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="loopCv" style="--ar: 16 / 11" aria-label="Smooth space that turns into a network of nodes when zoomed in"></canvas>
+        <div class="controls"><div class="ctl"><label for="lpZ">Zoom into space</label><input type="range" id="lpZ" min="0" max="1" step="0.001" value="0.15"><output for="lpZ"></output></div></div>
+        <p class="stage__caption" id="lpCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <div class="check" data-lesson="theories-loops">
+        <p class="check__q">Quick check: what does loop quantum gravity say about space?</p>
+        <div class="check__opts"><button>It is made of vibrating strings</button><button data-ok>It comes in smallest possible pieces, linked in a network</button><button>It is perfectly smooth at every scale</button></div>
+        <div class="check__a"><div><p>Right: quantised space, with a smallest possible area and volume.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. EVERYTHING -->
+<section class="lesson" id="everything" aria-labelledby="ev-h">
+  <div class="lesson__inner">
+    <div class="lesson__text" data-reveal>
+      <h2 id="ev-h">The theory of everything</h2>
+      <p class="sure" data-l="1"><span class="sure__bars"><i></i><i></i><i></i></span><span>The goal, not yet reached</span></p>
+      <p class="big-idea">Physics keeps discovering that different forces are <mark>one force in disguise</mark>. Could they all be one?</p>
+      <p>It has happened before. In the 1860s James Clerk Maxwell showed electricity and magnetism are one force, and that light is a wave of it. In the 1960s and 70s the electromagnetic and weak forces were united into one “electroweak” force, confirmed when its W and Z particles were found in 1983. At high enough energies, like those just after the Big Bang, they really do act as one.</p>
+      <p>The next steps are guesses. Grand unified theories would merge the strong force too; they predict protons eventually decay, but experiments show a proton lasts over 10³⁴ years if it decays at all. A <span class="term">theory of everything</span> would add gravity. Slide back towards the Big Bang to watch the forces merge.</p>
+      <div class="predict">
+        <p class="predict__q">Guess first: does a theory of everything exist today?</p>
+        <div class="predict__opts"><button>Yes, string theory is it</button><button data-ok>No: there are candidates, but none is confirmed</button><button>Yes, the Standard Model</button></div>
+        <div class="predict__a"><div><p>No. It is the biggest unfinished job in physics, and it may need ideas nobody has had yet.</p></div></div>
+      </div>
+    </div>
+    <div class="lesson__stage">
+      <div class="stage">
+        <canvas id="toeCv" style="--ar: 16 / 11" aria-label="Four forces merging into one as you go back towards the Big Bang"></canvas>
+        <div class="controls"><div class="ctl"><label for="toeT">Back towards the Big Bang</label><input type="range" id="toeT" min="0" max="1" step="0.001" value="0"><output for="toeT"></output></div></div>
+        <p class="stage__caption" id="toeCap"></p>
+      </div>
+    </div>
+    <div class="lesson__more">
+      <div class="open-q">
+        <h3>The biggest open questions</h3>
+        <ul>
+          <li><b>What is dark matter?</b> About 85% of all matter, never caught directly.</li>
+          <li><b>What is dark energy?</b> About 68% of everything; it may even be changing.</li>
+          <li><b>Why is there matter at all?</b> The Big Bang should have made equal matter and antimatter, which would have destroyed each other. Something tipped the balance.</li>
+          <li><b>What is gravity, at the smallest scale?</b> Strings, loops, or something new.</li>
+          <li><b>What happened at, or before, the Big Bang?</b> Our theories break down at the very start.</li>
+          <li><b>Are there other universes?</b> Some versions of inflation and string theory suggest a multiverse. It may never be testable, and many physicists question whether it is science at all.</li>
+        </ul>
+      </div>
+      <div class="check" data-lesson="theories-everything">
+        <p class="check__q">Quick check: which two forces have already been unified and confirmed by experiment?</p>
+        <div class="check__opts"><button>Gravity and the strong force</button><button data-ok>Electromagnetism and the weak force</button><button>All four</button></div>
+        <div class="check__a"><div><p>Right: the electroweak force, confirmed in 1983. You have reached the edge of what anyone knows. Every chapter done is the whole climb, from zero to the cosmos.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a class="next field-white" href="stories.html"><span>Keep going</span><strong>Stories <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 20"><path d="M0 8h16l-6-6 3-2 11 10-11 10-3-2 6-6H0z" fill="currentColor"/></svg></span></strong></a>

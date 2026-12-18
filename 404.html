@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmos from Zero</title>
+<meta name="claude:search" content="A free learning website that teaches physics, maths and space from zero, with 3D scenes, live simulations, gentle maths, true stories, a quiz and a glossary. Bold colour chapters on black, a draggable galaxy and a live ray-traced black hole. Like an interactive science museum or a beginner physics course.">
+<meta name="description" content="Learn physics, maths and space from zero: 3D scenes, hands-on simulations, gentle maths and true stories worth retelling.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Cosmos from Zero — physics, maths and space for curious beginners">
+<meta property="og:description" content="Learn physics, maths and space from zero: 3D scenes, hands-on simulations, gentle maths and true stories worth retelling.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2393f1f7'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23000'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5.5' fill='none' stroke='%23000' stroke-width='2.6' transform='rotate(-28 16 16)'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/red-hat-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/", "lenis": "./lib/lenis.mjs" } }</script>
+</head>
+<body data-ch="light">
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="nav__mark" href="index.html" aria-label="Cosmos from Zero, home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="5" fill="#000"/><ellipse cx="13" cy="13" rx="12" ry="5" fill="none" stroke="#000" stroke-width="2.6" transform="rotate(-28 13 13)"/></svg><span>Cosmos from zero</span></a>
+  <ul class="nav__links"><li><a href="math.html" data-ch="math" style="--accent:#f3ea7a">Numbers</a></li><li><a href="motion.html" data-ch="motion" style="--accent:#fbb65c">Motion</a></li><li><a href="gravity.html" data-ch="gravity" style="--accent:#b9c8ff">Gravity</a></li><li><a href="light.html" data-ch="light" style="--accent:#93f1f7">Light & Time</a></li><li><a href="quantum.html" data-ch="quantum" style="--accent:#9ae187">Quantum</a></li><li><a href="space.html" data-ch="space" style="--accent:#ffb0cf">Space</a></li><li><a href="sky.html" data-ch="sky" style="--accent:#ffb0cf">Night sky</a></li><li><a href="stories.html" data-ch="stories" style="--accent:#ffffff">Stories</a></li><li><a href="glossary.html" data-ch="glossary" style="--accent:#ffffff">Glossary</a></li></ul>
+  <div class="nav__action"><a class="btn btn--sm" href="quiz.html">Take the quiz</a></div>
+  <button class="nav__menu" aria-expanded="false" aria-controls="drawer"><span></span>Menu</button>
+</header>
+<nav class="drawer" id="drawer" aria-label="All pages"><a href="math.html" style="--c:#f3ea7a">Numbers<span aria-hidden="true">→</span></a><a href="motion.html" style="--c:#fbb65c">Motion<span aria-hidden="true">→</span></a><a href="gravity.html" style="--c:#b9c8ff">Gravity<span aria-hidden="true">→</span></a><a href="light.html" style="--c:#93f1f7">Light & Time<span aria-hidden="true">→</span></a><a href="quantum.html" style="--c:#9ae187">Quantum<span aria-hidden="true">→</span></a><a href="space.html" style="--c:#ffb0cf">Space<span aria-hidden="true">→</span></a><a href="sky.html" style="--c:#ffb0cf">Night sky<span aria-hidden="true">→</span></a><a href="stories.html" style="--c:#ffffff">Stories<span aria-hidden="true">→</span></a><a href="glossary.html" style="--c:#ffffff">Glossary<span aria-hidden="true">→</span></a><a href="quiz.html" style="--c:#93f1f7">Quiz<span aria-hidden="true">→</span></a></nav>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__pin">
+    <div class="hero__gl" id="galaxy" role="img" aria-label="A 3D spiral galaxy of about sixty thousand stars that you can drag to turn"></div>
+    <div class="hero__stats" aria-hidden="true"><div>Stars drawn: <b id="starCount">60,000</b></div></div>
+    <p class="hero__hint">Drag to turn the galaxy. Scroll to fly in.</p>
+    <p class="hero__dive" id="dive">Our real galaxy, the Milky Way, has a few hundred billion stars. Light takes about 100,000 years to cross it.</p>
+    <div class="hero__text">
+      <h1 id="hero-title" class="mask"><span class="line"><span>The universe,</span></span><span class="line"><span>from zero</span></span></h1>
+      <div class="hero__side">
+        <p>Physics, maths and space explained from the very first step, with things to touch and true stories to retell.</p>
+        <a class="btn" href="math.html">Start with numbers <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tiles" aria-labelledby="how-title">
+  <div class="tile tile--a"><p>No maths<br>needed. Yet.</p></div>
+  <div class="tile tile--b"><b>13.8 bn</b><span>years of history, from the Big Bang to you reading this.</span></div>
+  <div class="tile tile--c"><canvas id="miniOrbit" aria-label="A small moon orbiting a planet"></canvas><span class="cap">Every orbit is a fall that keeps missing</span></div>
+  <div class="tile tile--d" id="how">
+    <h2 id="how-title">How it works</h2>
+    <div class="how">
+      <p>You only need middle-school arithmetic to start. Six chapters climb from counting to black holes, and each lesson follows the same rhythm, so you always know where you are. Tap any underlined word for a plain-English meaning. Your progress is saved on this device, nowhere else.</p>
+      <ol>
+        <li style="--c: var(--c-math)"><div><b>The big idea</b><span>One sentence you could say to a friend.</span></div></li>
+        <li style="--c: var(--c-motion)"><div><b>Guess first, then play</b><span>Make a prediction, then test it in a live simulation.</span></div></li>
+        <li style="--c: var(--c-gravity)"><div><b>The maths, gently</b><span>Folded away, one small step at a time, for when you are ready.</span></div></li>
+        <li style="--c: var(--c-light)"><div><b>A story to tell</b><span>The true human story behind the idea, short enough to retell at dinner.</span></div></li>
+        <li style="--c: var(--c-quantum)"><div><b>A quick check</b><span>One question. Get it right and the lesson is ticked off.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="worlds" aria-labelledby="worlds-title" id="worlds">
+  <h2 class="worlds__head" id="worlds-title" data-reveal><span>Weigh yourself on other worlds</span></h2>
+  <ul class="worlds__list" id="worldList">
+    <li><h2 aria-hidden="true">Pick a world</h2></li>
+  </ul>
+  <div class="worlds__disc" id="worldDisc">
+    <div class="disc"></div>
+    <div class="gl" id="worldGl" role="img" aria-label="The selected world, turning"></div>
+  </div>
+  <div class="worlds__fact" aria-live="polite">
+    <h3 id="worldName">Earth</h3>
+    <p id="worldFact"></p>
+    <div class="worlds__weigh">
+      <label for="myMass">What do you weigh on Earth (kg)?</label>
+      <div class="row"><input type="number" id="myMass" value="70" min="1" max="500" inputmode="decimal"></div>
+      <output for="myMass" id="worldWeigh"><b>70 kg</b>is what your scales would read here.</output>
+    </div>
+  </div>
+  <p class="worlds__note">Your mass (how much of you there is) never changes. Your weight is gravity pulling on that mass, and every world pulls with its own strength. On gas giants, this is the pull at the cloud tops.</p>
+</section>
+
+<section class="skypromo" aria-labelledby="sp-title">
+  <div class="skypromo__text">
+    <h2 id="sp-title" data-reveal><span>The night sky, in 3D</span></h2>
+    <p>Every one of the 5,044 stars you can see with your own eyes, in its real place and colour. Look up from your city at any hour, tap a star for its story, then leave Earth and fly between the stars at their true distances.</p>
+    <a class="btn" href="sky.html" style="--accent: var(--c-space)">Open the night sky <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  <div class="skypromo__art"><canvas id="skyTeaser" aria-label="Real stars around Orion with the constellation lines drawn in"></canvas></div>
+</section>
+
+<div class="sheets-head">
+  <h2 data-reveal><span>Six chapters, one climb</span></h2>
+  <p>Each chapter builds on the one before. Start with numbers if you are new; jump anywhere if you are curious.</p>
+</div>
+<div class="sheets" id="chapters">
+  <a class="sheet field-math" style="--i:0" href="math.html">
+    <div class="sheet__band"><span>Chapter one</span><span class="prog" data-progress-ch="math" data-total="7"><span><span data-n>0</span> of 7 done</span><span class="bar"><i data-bar></i></span></span></div>
+    <div class="sheet__body">
+      <h3>Numbers</h3>
+      <p>The language the universe is written in. Powers of ten, pi, waves, graphs, doubling and infinity, all from scratch.</p>
+      <ul class="sheet__lessons"><li>Powers of ten</li><li>Pi</li><li>Circles to waves</li><li>Graphs</li><li>Doubling</li><li>Infinity</li><li>Arrows</li></ul>
+      <span class="btn btn--ink">Open chapter <span class="arrow" aria-hidden="true">→</span></span>
+    </div>
+    <div class="sheet__art"><canvas data-art="math" aria-hidden="true"></canvas></div>
+  </a>
+  <a class="sheet field-motion" style="--i:1" href="motion.html">
+    <div class="sheet__band"><span>Chapter two</span><span class="prog" data-progress-ch="motion" data-total="7"><span><span data-n>0</span> of 7 done</span><span class="bar"><i data-bar></i></span></span></div>
+    <div class="sheet__body">
+      <h3>Motion</h3>
+      <p>Why things move, why they stop, and the three rules Isaac Newton wrote down that still fly rockets today.</p>
+      <ul class="sheet__lessons"><li>Speed</li><li>Inertia</li><li>F = ma</li><li>Push back</li><li>Falling</li><li>Throwing</li><li>Energy</li></ul>
+      <span class="btn btn--ink">Open chapter <span class="arrow" aria-hidden="true">→</span></span>
+    </div>
+    <div class="sheet__art"><canvas data-art="motion" aria-hidden="true"></canvas></div>
+  </a>
+  <a class="sheet field-gravity" style="--i:2" href="gravity.html">
+    <div class="sheet__band"><span>Chapter three</span><span class="prog" data-progress-ch="gravity" data-total="6"><span><span data-n>0</span> of 6 done</span><span class="bar"><i data-bar></i></span></span></div>
+    <div class="sheet__body">
+      <h3>Gravity</h3>
+      <p>The pull of everything on everything. Fire a cannon into orbit, build your own solar system and bend space itself.</p>
+      <ul class="sheet__lessons"><li>Newton’s cannon</li><li>Weaker with distance</li><li>Orbit sandbox</li><li>Kepler</li><li>Tides</li><li>Curved space</li></ul>
+      <span class="btn btn--ink">Open chapter <span class="arrow" aria-hidden="true">→</span></span>
+    </div>
+    <div class="sheet__art"><canvas data-art="gravity" aria-hidden="true"></canvas></div>
+  </a>
+  <a class="sheet field-light" style="--i:3" href="light.html">
+    <div class="sheet__band"><span>Chapter four</span><span class="prog" data-progress-ch="light" data-total="7"><span><span data-n>0</span> of 7 done</span><span class="bar"><i data-bar></i></span></span></div>
+    <div class="sheet__body">
+      <h3>Light &amp; Time</h3>
+      <p>Waves, colour, the cosmic speed limit, and why a clock that moves really does tick slower. Einstein, made simple.</p>
+      <ul class="sheet__lessons"><li>Waves</li><li>Spectrum</li><li>Light’s speed</li><li>Interference</li><li>Slow clocks</li><li>E = mc²</li><li>Looking back</li></ul>
+      <span class="btn btn--ink">Open chapter <span class="arrow" aria-hidden="true">→</span></span>
+    </div>
+    <div class="sheet__art"><canvas data-art="light" aria-hidden="true"></canvas></div>
+  </a>
+  <a class="sheet field-quantum" style="--i:4" href="quantum.html">
+    <div class="sheet__band"><span>Chapter five</span><span class="prog" data-progress-ch="quantum" data-total="6"><span><span data-n>0</span> of 6 done</span><span class="bar"><i data-bar></i></span></span></div>
+    <div class="sheet__body">
+      <h3>Quantum</h3>
+      <p>The strange rules of the very small: atoms in 3D, light in packets, a particle that goes through two doors at once.</p>
+      <ul class="sheet__lessons"><li>Atoms</li><li>Light packets</li><li>Star barcodes</li><li>Double slit</li><li>Uncertainty</li><li>Tunnelling</li></ul>
+      <span class="btn btn--ink">Open chapter <span class="arrow" aria-hidden="true">→</span></span>
+    </div>
+    <div class="sheet__art"><canvas data-art="quantum" aria-hidden="true"></canvas></div>
+  </a>
+  <a class="sheet field-space" style="--i:5" href="space.html">
+    <div class="sheet__band"><span>Chapter six</span><span class="prog" data-progress-ch="space" data-total="7"><span><span data-n>0</span> of 7 done</span><span class="bar"><i data-bar></i></span></span></div>
+    <div class="sheet__body">
+      <h3>Space</h3>
+      <p>The very big. A 3D solar system, the true size of everything, the lives of stars, black holes and the whole history of time.</p>
+      <ul class="sheet__lessons"><li>Solar system</li><li>Real scale</li><li>Life of stars</li><li>Black holes</li><li>Expanding universe</li><li>Cosmic year</li><li>New worlds</li></ul>
+      <span class="btn btn--ink">Open chapter <span class="arrow" aria-hidden="true">→</span></span>
+    </div>
+    <div class="sheet__art"><canvas data-art="space" aria-hidden="true"></canvas></div>
+  </a>
+</div>
+
+<section class="stories-teaser" aria-labelledby="st-title">
+  <div class="stories-teaser__head">
+    <h2 id="st-title" data-reveal><span>Stories worth retelling</span></h2>
+    <a class="btn btn--paper" href="stories.html">All 18 stories <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  <div class="stiles" id="storyTiles"></div>
+</section>
+
+<section class="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Good questions</h2>
+  <div class="faq__list">
+    <details name="faq" open><summary>I am bad at maths. Can I really do this?<span class="pm" aria-hidden="true"></span></summary><div><p>Yes. The site assumes only adding, multiplying and fractions. Every bit of maths is folded away in a “maths, gently” box and built one step at a time. The ideas come first; the numbers come when you want them.</p></div></details>
+    <details name="faq"><summary>Where should I start?<span class="pm" aria-hidden="true"></span></summary><div><p>If you are new, read the chapters in order: Numbers, Motion, Gravity, Light &amp; Time, Quantum, Space. Each one quietly uses tools from the one before. If you only came for black holes, go straight there; the glossary will catch you when a word is new.</p></div></details>
+    <details name="faq"><summary>How long does it take?<span class="pm" aria-hidden="true"></span></summary><div><p>A lesson takes about ten minutes if you play with it. A chapter is an evening. The whole climb is around a week of evenings, and the stories are good on their own any time.</p></div></details>
+    <details name="faq"><summary>Is all of this actually true?<span class="pm" aria-hidden="true"></span></summary><div><p>The physics here is standard, tested science taught at universities. Where a famous story is partly legend (like Newton’s apple), the lesson says so. Simulations simplify on purpose, and each one tells you what it leaves out, such as air or the true scale of distances.</p></div></details>
+    <details name="faq"><summary>Is my progress saved?<span class="pm" aria-hidden="true"></span></summary><div><p>Yes, in your own browser on this device. Answer a lesson’s quick check correctly and it is ticked off on the chapter pages and above. Nothing is sent anywhere; clearing your browser data resets it.</p></div></details>
+    <details name="faq"><summary>Why do the planets in the 3D models look so close together?<span class="pm" aria-hidden="true"></span></summary><div><p>Because at the true scale you would see nothing at all: the planets would be specks thousands of screens apart. The models squeeze distances so you can see everything at once. The “real scale” lesson in the Space chapter shows the honest version, and it is astonishing.</p></div></details>
+    <details name="faq"><summary>Can I share or copy this site?<span class="pm" aria-hidden="true"></span></summary><div><p>Yes. It is a plain website with no server and no tracking, designed to be hosted for free on GitHub Pages. Fork it, translate it, add your own lessons.</p></div></details>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot__tiles">
+    <div class="foot__tile foot__a">
+      <h2>The chapters</h2>
+      <ul>
+        <li><a href="math.html">Numbers: the language of everything</a></li>
+        <li><a href="motion.html">Motion: why things move</a></li>
+        <li><a href="gravity.html">Gravity: the pull of everything</a></li>
+        <li><a href="light.html">Light &amp; Time: the cosmic speed limit</a></li>
+        <li><a href="quantum.html">Quantum: the very small</a></li>
+        <li><a href="space.html">Space: the very big</a></li>
+        <li><a href="sky.html">The night sky in 3D</a></li>
+      </ul>
+    </div>
+    <div class="foot__tile foot__b">
+      <h2>Keep going</h2>
+      <ul>
+        <li><a href="stories.html">Stories worth retelling</a></li>
+        <li><a href="quiz.html">The quiz</a></li>
+        <li><a href="glossary.html">Every word explained</a></li>
+        <li><a href="index.html#how">How this site works</a></li>
+      </ul>
+    </div>
+    <div class="foot__tile foot__c">
+      <h2>About</h2>
+      <p>A free, open learning site for curious people who start from zero. No sign-up, nothing to install: your progress stays on your own device.</p>
+      <p class="foot__small">Every scene is drawn live in your browser with code. Facts checked against standard physics and astronomy references; if you spot a mistake, open an issue on GitHub.</p>
+    </div>
+    <div class="foot__name" aria-hidden="true"><b>Cosmos from zero</b></div>
+  </div>
+</footer>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/fx.js"></script>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

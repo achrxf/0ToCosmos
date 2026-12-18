@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stories worth retelling — Zero to Cosmos</title>
+<meta name="claude:search" content="A free learning website that teaches physics, maths and space from zero, with 3D scenes, live simulations, gentle maths, true stories, a quiz and a glossary. Bold colour chapters on black, a draggable galaxy and a live ray-traced black hole. Like an interactive science museum or a beginner physics course.">
+<meta name="description" content="Twenty-four true stories from the history of physics, maths and space, each with a 30-second version you can retell.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Stories worth retelling — Zero to Cosmos">
+<meta property="og:description" content="Twenty-four true stories from the history of physics, maths and space, each with a 30-second version you can retell.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2393f1f7'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23000'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5.5' fill='none' stroke='%23000' stroke-width='2.6' transform='rotate(-28 16 16)'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/red-hat-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/", "lenis": "./lib/lenis.mjs" } }</script>
+</head>
+<body data-ch="stories">
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="nav__mark" href="index.html" aria-label="Zero to Cosmos, home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="5" fill="#000"/><ellipse cx="13" cy="13" rx="12" ry="5" fill="none" stroke="#000" stroke-width="2.6" transform="rotate(-28 13 13)"/></svg><span>Zero to cosmos</span></a>
+  <ul class="nav__links"><li><button class="nav__chapters" aria-expanded="false" aria-controls="drawer">Chapters <span class="caret" aria-hidden="true"></span></button></li><li><a href="sky.html" data-ch="sky" style="--accent:#ffb0cf">Night sky</a></li><li><a href="stories.html" data-ch="stories" style="--accent:#ffffff" aria-current="page">Stories</a></li><li><a href="glossary.html" data-ch="glossary" style="--accent:#ffffff">Glossary</a></li></ul>
+  <div class="nav__action"><a class="btn btn--sm" href="quiz.html">Take the quiz</a></div>
+  <button class="nav__menu" aria-expanded="false" aria-controls="drawer"><span></span>Menu</button>
+</header>
+<nav class="drawer" id="drawer" aria-label="All chapters and pages"><div class="dr__grid"><a href="math.html" class="dr__ch" style="--c:#f3ea7a"><span class="dr__t">Numbers</span><span class="dr__d">The language of everything</span></a><a href="motion.html" class="dr__ch" style="--c:#fbb65c"><span class="dr__t">Motion</span><span class="dr__d">Why things move and stop</span></a><a href="gravity.html" class="dr__ch" style="--c:#b9c8ff"><span class="dr__t">Gravity</span><span class="dr__d">The pull of everything</span></a><a href="light.html" class="dr__ch" style="--c:#93f1f7"><span class="dr__t">Light & Time</span><span class="dr__d">The cosmic speed limit</span></a><a href="quantum.html" class="dr__ch" style="--c:#9ae187"><span class="dr__t">Quantum</span><span class="dr__d">The rules of the very small</span></a><a href="space.html" class="dr__ch" style="--c:#ffb0cf"><span class="dr__t">Space</span><span class="dr__d">Planets, stars and scale</span></a><a href="holes.html" class="dr__ch" style="--c:#ff8a6b"><span class="dr__t">Black holes</span><span class="dr__d">Where space and time break</span></a><a href="galaxies.html" class="dr__ch" style="--c:#d4f07a"><span class="dr__t">Galaxies</span><span class="dr__d">And the dark universe</span></a><a href="theories.html" class="dr__ch" style="--c:#e9d5b5"><span class="dr__t">Big theories</span><span class="dr__d">Strings and everything</span></a></div><div class="dr__more"><a href="sky.html" class="dr__x">Night sky</a><a href="stories.html" class="dr__x">Stories</a><a href="glossary.html" class="dr__x">Glossary</a><a href="quiz.html" class="dr__x">Quiz</a><a href="index.html" class="dr__x">Home</a></div></nav>
+<main id="main">
+<header class="page-head">
+  <h1 class="mask" id="st-title"><span class="line"><span>Stories worth</span></span><span class="line"><span>retelling</span></span></h1>
+  <p>The people, accidents and arguments behind the ideas. Each one has a 30-second version you could tell at dinner tonight.</p>
+</header>
+<div class="filters">
+  <div class="seg" id="stFilter">
+    <button data-v="all" aria-pressed="true">All</button>
+    <button data-v="math" data-c style="--dot: var(--c-math)" aria-pressed="false">Numbers</button>
+    <button data-v="motion" data-c style="--dot: var(--c-motion)" aria-pressed="false">Motion</button>
+    <button data-v="gravity" data-c style="--dot: var(--c-gravity)" aria-pressed="false">Gravity</button>
+    <button data-v="light" data-c style="--dot: var(--c-light)" aria-pressed="false">Light &amp; Time</button>
+    <button data-v="quantum" data-c style="--dot: var(--c-quantum)" aria-pressed="false">Quantum</button>
+    <button data-v="space" data-c style="--dot: var(--c-space)" aria-pressed="false">Space</button>
+    <button data-v="holes" data-c style="--dot: var(--c-holes)" aria-pressed="false">Black holes</button>
+    <button data-v="galaxies" data-c style="--dot: var(--c-galaxies)" aria-pressed="false">Galaxies</button>
+    <button data-v="theories" data-c style="--dot: var(--c-theories)" aria-pressed="false">Big theories</button>
+  </div>
+  <button class="btn btn--sm btn--paper" id="stRandom">Surprise me</button>
+</div>
+<section class="sgrid" id="stGrid" aria-label="All stories"></section>
+<div style="height: var(--section-gap)"></div>
+
+<dialog class="sdlg" id="stDlg" aria-labelledby="dlgTitle">
+  <button class="btn btn--sm btn--paper sdlg__close" id="dlgClose">Close</button>
+  <div class="sdlg__inner">
+    <div class="sdlg__pic" id="dlgPic"></div>
+    <div class="sdlg__body">
+      <div class="sdlg__meta" id="dlgMeta"></div>
+      <h2 id="dlgTitle"></h2>
+      <div class="retell"><b>The 30-second version</b><p id="dlgTell"></p></div>
+      <div class="sdlg__text" id="dlgText"></div>
+      <p class="twist" id="dlgTwist"></p>
+      <div class="sdlg__nav"><button class="btn btn--sm btn--ghost" id="dlgPrev">← Previous story</button><button class="btn btn--sm" id="dlgNext">Next story →</button><a class="btn btn--sm btn--ghost" id="dlgCh" href="#">Learn the science</a></div>
+    </div>
+  </div>
+</dialog>
+</main>
+<footer class="foot">
+  <div class="foot__tiles">
+    <div class="foot__tile foot__a">
+      <h2>The chapters</h2>
+      <ul>
+        <li><a href="math.html">Numbers: the language of everything</a></li>
+        <li><a href="motion.html">Motion: why things move</a></li>
+        <li><a href="gravity.html">Gravity: the pull of everything</a></li>
+        <li><a href="light.html">Light &amp; Time: the cosmic speed limit</a></li>
+        <li><a href="quantum.html">Quantum: the very small</a></li>
+        <li><a href="space.html">Space: the very big</a></li>
+        <li><a href="holes.html">Black holes: where space breaks</a></li>
+        <li><a href="galaxies.html">Galaxies and the dark universe</a></li>
+        <li><a href="theories.html">The big theories</a></li>
+        <li><a href="sky.html">The night sky in 3D</a></li>
+      </ul>
+    </div>
+    <div class="foot__tile foot__b">
+      <h2>Keep going</h2>
+      <ul>
+        <li><a href="stories.html">Stories worth retelling</a></li>
+        <li><a href="quiz.html">The quiz</a></li>
+        <li><a href="glossary.html">Every word explained</a></li>
+        <li><a href="index.html#how">How this site works</a></li>
+      </ul>
+    </div>
+    <div class="foot__tile foot__c">
+      <h2>About</h2>
+      <p>A free, open learning site for curious people who start from zero. No sign-up, nothing to install: your progress stays on your own device.</p>
+      <p class="foot__small">Every scene is drawn live in your browser with code. Facts checked against standard physics and astronomy references; if you spot a mistake, open an issue on GitHub.</p>
+    </div>
+    <div class="foot__name" aria-hidden="true"><b>Zero to cosmos</b></div>
+  </div>
+</footer>
+<script type="module" src="js/site.js"></script>
+<script type="module" src="js/fx.js"></script>
+<script type="module" src="js/stories.js"></script>
+</body>
+</html>
