@@ -171,12 +171,33 @@ export function pointer(canvas, e) {
 export function bindRange(id, fmt, cb) {
   const el = document.getElementById(id); if (!el) return null;
   const out = document.querySelector(`output[for="${id}"]`);
-  const up = () => { const v = +el.value; if (out) out.textContent = fmt ? fmt(v) : v; cb && cb(v); };
+  const up = () => { const v = +el.value; if (out) out.textContent = fmt ? fmt(v) : v; paintRange(el); cb && cb(v); };
   el.addEventListener('input', up); up();
   return el;
 }
 
-/* segmented buttons: one pressed at a time */
+/* the filled part of a slider track */
+export function paintRange(el) { const lo = +el.min || 0, hi = +el.max || 100; el.style.setProperty('--fill', ((+el.value - lo) / (hi - lo) * 100) + '%'); }
+document.addEventListener('input', e => { if (e.target.matches?.('input[type="range"]')) paintRange(e.target); });
+requestAnimationFrame(() => document.querySelectorAll('input[type="range"]').forEach(paintRange));
+
+/* segmented buttons: one pressed at a time, with a block that slides to the chosen one */
+export function segIndicator(box) {
+  if (!box || box.querySelector(':scope > .seg__ind')) return;
+  const ind = document.createElement('span'); ind.className = 'seg__ind'; ind.setAttribute('aria-hidden', 'true'); box.prepend(ind);
+  let first = true;
+  const place = () => {
+    const on = box.querySelector('button[aria-pressed="true"]'); if (!on) { ind.style.opacity = 0; return; }
+    ind.style.opacity = 1;
+    if (first) { ind.style.transition = 'none'; }
+    ind.style.width = on.offsetWidth + 'px'; ind.style.height = on.offsetHeight + 'px';
+    ind.style.transform = `translate(${on.offsetLeft}px, ${on.offsetTop}px)`;
+    if (first) { ind.getBoundingClientRect(); ind.style.transition = ''; first = false; }
+  };
+  new MutationObserver(place).observe(box, { subtree: true, attributes: true, attributeFilter: ['aria-pressed'], childList: true });
+  new ResizeObserver(place).observe(box);
+  box.classList.add('seg--ready'); place();
+}
 export function bindSeg(container, cb) {
   const box = typeof container === 'string' ? document.querySelector(container) : container;
   if (!box) return;
@@ -186,8 +207,10 @@ export function bindSeg(container, cb) {
     cb(b.dataset.v, b);
   }));
   const on = btns.find(b => b.getAttribute('aria-pressed') === 'true') || btns[0];
-  if (on) cb(on.dataset.v, on);
+  if (on) { btns.forEach(x => x.setAttribute('aria-pressed', x === on)); cb(on.dataset.v, on); }
+  segIndicator(box);
 }
+requestAnimationFrame(() => document.querySelectorAll('.seg').forEach(segIndicator));
 
 /* palette from CSS */
 export function accent() { return getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#93f1f7'; }

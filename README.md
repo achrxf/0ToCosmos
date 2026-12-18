@@ -43,6 +43,10 @@ python3 build.py
 
 ## Credits
 
+* Planet, Moon and Sun surface maps, Saturn's rings and the starry backdrop: [Solar System Scope](https://www.solarsystemscope.com/textures/), CC BY 4.0 (licence in `tools/solarsystemscope-LICENSE.txt`).
+* The galaxy and black hole disc images were rendered in Blender 5.3 from node setups in `tools/blender/`.
+* Sun, Moon and planet positions use the Astronomical Almanac's low-precision formulas and JPL's approximate planetary elements (`js/ephem.js`).
+
 * Star positions, brightness and colours come from the Hipparcos catalogue. The constellation figures follow the IAU, and the Milky Way outline comes from the same source. All of this arrives through [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-clause licence).
 * [Three.js](https://threejs.org) and [Lenis](https://lenis.darkroom.engineering) are both under the MIT licence. The Red Hat fonts are under the SIL Open Font License.
 

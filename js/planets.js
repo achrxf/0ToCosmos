@@ -92,30 +92,71 @@ const RECIPES = {
 };
 
 const cache = {};
+const loader = new THREE.TextureLoader();
+const base = new URL('../img/planets/', import.meta.url).href;
+const FILES = { sun: 'sun', mercury: 'mercury', venus: 'venus', earth: 'earth', moon: 'moon', mars: 'mars', jupiter: 'jupiter', saturn: 'saturn', uranus: 'uranus', neptune: 'neptune' };
+const NORMALS = { earth: 1.2, moon: 1.6, mars: 1.4, mercury: 1.6, venus: 0.6 };
+function tex(file, srgb = true) {
+  if (!cache[file]) {
+    const t = loader.load(base + file); t.anisotropy = 8;
+    if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+    cache[file] = t;
+  }
+  return cache[file];
+}
+/* real surface maps (Solar System Scope, CC BY 4.0); unknown names fall back to the drawn recipes */
 export function planetTexture(name) {
+  if (FILES[name]) return tex(FILES[name] + '.jpg');
   if (!cache[name]) {
     const { cv } = RECIPES[name]();
-    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-    cache[name] = tex;
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    cache[name] = t;
   }
   return cache[name];
 }
-
+/* a lit material with relief where a normal map exists */
+export function planetMaterial(name, opts = {}) {
+  if (name === 'sun') return new THREE.MeshBasicMaterial({ map: planetTexture('sun'), color: 0xfff2dd });
+  const m = new THREE.MeshStandardMaterial({ map: planetTexture(name), roughness: name === 'earth' ? 0.75 : 0.95, metalness: 0, ...opts });
+  if (NORMALS[name]) { m.normalMap = tex(name + '_normal.jpg', false); m.normalScale.set(NORMALS[name], NORMALS[name]); }
+  if (name === 'earth') { m.roughnessMap = tex('earth_spec.jpg', false); m.roughness = 1; }
+  return m;
+}
+/* Earth's clouds as a slightly larger transparent shell */
+export function cloudShell(radius) {
+  const m = new THREE.MeshStandardMaterial({ map: tex('earth_clouds.png'), transparent: true, depthWrite: false, roughness: 1 });
+  return new THREE.Mesh(new THREE.SphereGeometry(radius * 1.012, 96, 64), m);
+}
+/* a thin glowing rim of atmosphere, brightest on the sunlit edge */
+export function atmosphere(radius, color = 0x6fb0ff, strength = 1) {
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uC: { value: new THREE.Color(color) }, uS: { value: strength } },
+    vertexShader: `varying vec3 vN; varying vec3 vV; varying vec3 vW;
+      void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.0); vV = normalize(-mv.xyz);
+      vW = normalize((modelMatrix * vec4(position,1.0)).xyz - (modelMatrix * vec4(0.,0.,0.,1.)).xyz); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform vec3 uC; uniform float uS; varying vec3 vN; varying vec3 vV; varying vec3 vW;
+      void main(){ float f = pow(1.0 - max(dot(vN, vV), 0.0), 3.0); gl_FragColor = vec4(uC * f * uS * 1.6, f * uS); }`,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.FrontSide,
+  });
+  return new THREE.Mesh(new THREE.SphereGeometry(radius * 1.035, 64, 48), mat);
+}
+/* Saturn's rings from a measured brightness profile */
 export function ringMesh(inner = 1.3, outer = 2.3) {
-  const geo = new THREE.RingGeometry(inner, outer, 128, 1);
+  const geo = new THREE.RingGeometry(inner, outer, 192, 1);
   const pos = geo.attributes.position, uv = geo.attributes.uv, v = new THREE.Vector3();
   for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); uv.setXY(i, (v.length() - inner) / (outer - inner), 0.5); }
-  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 4; const c = cv.getContext('2d');
-  for (let i = 0; i < 512; i++) {
-    const t = i / 512; let a = 0.25 + 0.6 * fbm(t * 40, 0.5, 0.5, 3);
-    if (t > 0.6 && t < 0.66) a = 0.05; // the Cassini division
-    c.fillStyle = `rgba(${220 - t * 40},${200 - t * 40},${160 - t * 40},${a})`; c.fillRect(i, 0, 1, 4);
-  }
-  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
-  const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+  const mat = new THREE.MeshStandardMaterial({ map: tex('saturn_ring.png'), transparent: true, side: THREE.DoubleSide, depthWrite: false, roughness: 1 });
   const m = new THREE.Mesh(geo, mat); m.rotation.x = -Math.PI / 2;
   return m;
 }
+/* the real sky as a backdrop sphere */
+export function skyDome(radius = 900, brightness = 0.55) {
+  const t = loader.load(new URL('../img/starfield.jpg', import.meta.url).href); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.SphereGeometry(radius, 64, 32), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, color: new THREE.Color(brightness, brightness, brightness), depthWrite: false }));
+  m.renderOrder = -1; return m;
+}
+/* image texture helper for Blender renders */
+export function imageTexture(file) { const t = loader.load(new URL('../img/' + file, import.meta.url).href); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 
 /* A soft round sprite texture for glows and star points */
 export function glowTexture(inner = 'rgba(255,255,255,1)', outer = 'rgba(255,255,255,0)') {

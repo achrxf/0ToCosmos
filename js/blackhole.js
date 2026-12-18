@@ -6,12 +6,16 @@ import { reduceMotion } from './site.js';
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
 const FRAG = `
 precision highp float;
-uniform vec2 uRes; uniform float uTime; uniform vec3 uCam; uniform mat3 uRot; uniform float uDisk; uniform float uSteps;
+uniform vec2 uRes; uniform float uTime; uniform vec3 uCam; uniform mat3 uRot; uniform float uDisk; uniform float uSteps; uniform sampler2D uDiscTex; uniform sampler2D uSkyTex; uniform float uTexOn;
 float hash(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float vnoise(vec3 x){ vec3 i = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
              mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z); }
 vec3 sky(vec3 d){
+  if (uTexOn > 0.5) {
+    vec2 uv = vec2(atan(d.z, d.x) / 6.2831853 + 0.5, asin(clamp(d.y, -1.0, 1.0)) / 3.1415927 + 0.5);
+    vec3 c = texture2D(uSkyTex, uv).rgb; return c * c * 1.6;
+  }
   vec3 col = vec3(0.0);
   for (int k = 0; k < 2; k++) {
     float sc = k == 0 ? 90.0 : 240.0;
@@ -41,13 +45,22 @@ void main(){
       vec3 hit = mix(p, np, p.y / (p.y - np.y)); float hr = length(hit.xz);
       if (hr > 2.6 && hr < 10.0) {
         float t = (hr - 2.6) / 7.4; float ang = atan(hit.z, hit.x);
-        float swirl = 0.55 + 0.45 * sin(ang * 4.0 - uTime * 1.2 + hr * 2.3);
-        float rings = 0.65 + 0.35 * sin(hr * 7.0 + 0.5 * sin(ang * 2.0));
-        vec3 hot = mix(vec3(1.0, 0.96, 0.88), vec3(1.0, 0.58, 0.32), smoothstep(0.0, 0.5, t));
-        hot = mix(hot, vec3(0.95, 0.42, 0.62), smoothstep(0.45, 1.0, t));
         vec3 vel = normalize(vec3(-hit.z, 0.0, hit.x));
-        float dop = clamp(1.0 + 0.75 * dot(vel, -normalize(v)), 0.25, 2.2);
-        float I = pow(1.0 - t, 1.6) * 2.2 * rings * swirl * dop * dop;
+        float dop = clamp(1.0 + 0.6 * dot(vel, -normalize(v)), 0.3, 1.9);
+        vec3 hot; float I;
+        if (uTexOn > 0.5) {
+          float spin = uTime * 1.6 / pow(hr / 3.0, 1.5);
+          vec2 q = vec2(cos(ang - spin), sin(ang - spin)) * hr / 10.0;
+          hot = texture2D(uDiscTex, q * 0.5 + 0.5).rgb * 1.05;
+          hot *= mix(vec3(1.0), vec3(1.0, 0.85, 0.95), smoothstep(0.5, 1.0, t));
+          I = pow(dop, 1.6) * smoothstep(0.0, 0.04, t);
+        } else {
+          float swirl = 0.55 + 0.45 * sin(ang * 4.0 - uTime * 1.2 + hr * 2.3);
+          float rings = 0.65 + 0.35 * sin(hr * 7.0 + 0.5 * sin(ang * 2.0));
+          hot = mix(vec3(1.0, 0.96, 0.88), vec3(1.0, 0.58, 0.32), smoothstep(0.0, 0.5, t));
+          hot = mix(hot, vec3(0.95, 0.42, 0.62), smoothstep(0.45, 1.0, t));
+          I = pow(1.0 - t, 1.6) * 2.2 * rings * swirl * dop * dop;
+        }
         col += tr * hot * I;
         tr *= 0.25 + 0.5 * t;
       }
@@ -56,8 +69,8 @@ void main(){
     if (r > 60.0) break;
   }
   if (tr > 0.0) col += tr * sky(normalize(v));
-  col = col / (1.0 + col * 0.8);
-  gl_FragColor = vec4(pow(col, vec3(0.92)), 1.0);
+  col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+  gl_FragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(0.95)), 1.0);
 }`;
 
 export function createBlackHole(host, { distance = 20, pitch = 0.16, yaw = 0, auto = 0.05, scale = 0.6, disk = true, steps = 260, interactive = true } = {}) {
@@ -71,7 +84,22 @@ export function createBlackHole(host, { distance = 20, pitch = 0.16, yaw = 0, au
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = n => gl.getUniformLocation(pr, n);
-  const uRes = U('uRes'), uTime = U('uTime'), uCam = U('uCam'), uRot = U('uRot'), uDisk = U('uDisk'), uSteps = U('uSteps');
+  const uRes = U('uRes'), uTime = U('uTime'), uCam = U('uCam'), uRot = U('uRot'), uDisk = U('uDisk'), uSteps = U('uSteps'), uTexOn = U('uTexOn');
+  // textures: the accretion disc rendered in Blender, and the real starry sky
+  let loaded = 0;
+  const loadTex = (unit, file, name) => {
+    const t = gl.createTexture(); const img = new Image();
+    img.onload = () => {
+      gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, name === 'uSkyTex' ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.uniform1i(U(name), unit); loaded++;
+    };
+    img.src = new URL('../img/' + file, import.meta.url).href;
+  };
+  loadTex(0, 'accretion-disc.jpg', 'uDiscTex'); loadTex(1, 'starfield.jpg', 'uSkyTex');
   const st = { distance, pitch, yaw, disk, quality: scale, steps, t: 0, tYaw: yaw, tPitch: pitch, tDist: distance };
 
   function resize() {
@@ -103,7 +131,7 @@ export function createBlackHole(host, { distance = 20, pitch = 0.16, yaw = 0, au
     const up = [rgt[1] * f[2] - rgt[2] * f[1], rgt[2] * f[0] - rgt[0] * f[2], rgt[0] * f[1] - rgt[1] * f[0]];
     gl.uniform2f(uRes, cv.width, cv.height); gl.uniform1f(uTime, st.t); gl.uniform3f(uCam, ...cam);
     gl.uniformMatrix3fv(uRot, false, [-rgt[0], -rgt[1], -rgt[2], up[0], up[1], up[2], f[0], f[1], f[2]]);
-    gl.uniform1f(uDisk, st.disk ? 1 : 0); gl.uniform1f(uSteps, st.steps);
+    gl.uniform1f(uDisk, st.disk ? 1 : 0); gl.uniform1f(uSteps, st.steps); gl.uniform1f(uTexOn, loaded === 2 ? 1 : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     raf = visible ? requestAnimationFrame(frame) : 0;
   };

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { sim, pointer, bindRange, bindSeg, COL, rng, reduceMotion } from './site.js';
 import { stage3d } from './heroes.js';
-import { pointMaterial } from './planets.js';
+import { pointMaterial, imageTexture, skyDome } from './planets.js';
 import { label, text } from './draw.js';
 
 const BG = '#0d0d0d', C = COL.galaxies;
@@ -26,14 +26,19 @@ function galaxyCloud(type, N, seed = 1) {
       x = rad * Math.sin(ph) * Math.cos(th) * (type === 'barred' ? 2.6 : 1); y = rad * Math.cos(ph) * 0.5; z = rad * Math.sin(ph) * Math.sin(th) * (type === 'barred' ? 0.55 : 1);
       c.copy(core);
     } else {
-      const rad = Math.pow(r(), 0.85) * 10 + (type === 'barred' ? 2.6 : 0.6), arm = (i % 2) * Math.PI;
-      const th = arm + (type === 'barred' ? (rad - 2.6) * 0.5 : rad * 0.45) + g() * 0.22;
-      x = Math.cos(th) * rad + g() * 0.35; z = Math.sin(th) * rad + g() * 0.35; y = g() * 0.18;
-      c.copy(core).lerp(blue, Math.min(1, rad / 6)); if (r() < 0.04) c.copy(pink);
+      // stars along the arms of the Blender-rendered disc (a logarithmic spiral, radius 12 units)
+      const rn = 0.07 + Math.pow(r(), 0.85) * 0.62, rad = rn * 12, pitch = type === 'barred' ? 0.5 : 0.45, arm = (i % 2) * Math.PI;
+      const th = Math.log(type === 'barred' ? Math.sqrt(rn * rn + 0.02) : rn) / pitch + arm + g() * 0.16;
+      x = Math.cos(th) * rad + g() * 0.3; z = -Math.sin(th) * rad + g() * 0.3; y = g() * 0.15;
+      c.copy(core).lerp(blue, Math.min(1, rn * 2.2)); if (r() < 0.04) c.copy(pink);
     }
     pos.set([x, y, z], i * 3); col.set([c.r, c.g, c.b], i * 3); size[i] = 0.5 + Math.pow(r(), 4) * 2.6;
   }
   return { pos, col, size };
+}
+function galaxyDisc(file, size, opacity = 1) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: imageTexture(file), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity }));
+  m.rotation.x = -Math.PI / 2; return m;
 }
 function cloudPoints({ pos, col, size }) {
   const geo = new THREE.BufferGeometry();
@@ -44,10 +49,13 @@ function cloudPoints({ pos, col, size }) {
 /* ---------- hero: two galaxies ---------- */
 {
   const host = document.getElementById('heroGl');
-  const s = stage3d(host, { camPos: [0, 10, 30], autoRotate: 0.25, shift: 0.22, bloom: { strength: 0.8, radius: 0.6, threshold: 0.3 } });
-  const a = cloudPoints(galaxyCloud('spiral', innerWidth < 700 ? 25000 : 50000, 3)); a.position.set(-5, 0, 0); a.rotation.set(0.5, 0, 0.2);
-  const b = cloudPoints(galaxyCloud('barred', innerWidth < 700 ? 15000 : 30000, 7)); b.scale.setScalar(0.6); b.position.set(10, 4, -10); b.rotation.set(-0.9, 0.4, 0.6);
+  const s = stage3d(host, { camPos: [0, 10, 30], autoRotate: 0.25, shift: 0.22, bloom: { strength: 0.5, radius: 0.5, threshold: 0.55 } });
+  const a = cloudPoints(galaxyCloud('spiral', innerWidth < 700 ? 10000 : 18000, 3)); a.position.set(-5, 0, 0); a.rotation.set(0.5, 0, 0.2);
+  const b = cloudPoints(galaxyCloud('barred', innerWidth < 700 ? 7000 : 12000, 7)); b.scale.setScalar(0.6); b.position.set(10, 4, -10); b.rotation.set(-0.9, 0.4, 0.6);
   s.scene.add(a, b);
+  const discA = galaxyDisc('galaxy-spiral.jpg', 24); a.add(discA);
+  const discB = galaxyDisc('galaxy-barred.jpg', 24); b.add(discB);
+  s.scene.add(skyDome(500, 0.35));
   s.tick = dt => { if (!reduceMotion) { a.rotation.y += dt * 0.05; b.rotation.y += dt * 0.07; } };
 }
 
@@ -55,9 +63,14 @@ function cloudPoints({ pos, col, size }) {
 {
   const host = document.getElementById('typeGl'), cap = document.getElementById('gTypeCap');
   const s = stage3d(host, { camPos: [0, 9, 22], autoRotate: 0.5, bloom: { strength: 0.5, radius: 0.5, threshold: 0.5 } });
-  const N = innerWidth < 700 ? 20000 : 40000;
+  const N = innerWidth < 700 ? 12000 : 22000;
   const sets = {}; ['spiral', 'barred', 'elliptical', 'irregular'].forEach((k, i) => sets[k] = galaxyCloud(k, N, 11 + i));
   const pts = cloudPoints({ pos: sets.spiral.pos.slice(), col: sets.spiral.col.slice(), size: sets.spiral.size }); s.scene.add(pts);
+  pts.material.uniforms.uScale.value *= 0.7;
+  const discs = { spiral: galaxyDisc('galaxy-spiral.jpg', 24), barred: galaxyDisc('galaxy-barred.jpg', 24) };
+  Object.values(discs).forEach(d => { d.material.opacity = 0; s.scene.add(d); }); discs.spiral.material.opacity = 1;
+  s.scene.add(skyDome(500, 0.3));
+  let want = 'spiral';
   const TXT = {
     spiral: 'Spiral: a flat, spinning disc with arms where gas is turned into new stars. The arms are not solid; they are traffic jams of stars and gas, slowly moving through the disc.',
     barred: 'Barred spiral: a bar of stars runs through the centre and the arms start from its ends. About two thirds of nearby spirals have bars, including the Milky Way.',
@@ -66,6 +79,7 @@ function cloudPoints({ pos, col, size }) {
   };
   let from = null, to = sets.spiral, k = 1;
   s.tick = dt => {
+    for (const [kk, d] of Object.entries(discs)) d.material.opacity += ((kk === want ? 1 : 0) - d.material.opacity) * Math.min(1, dt * 3);
     if (k < 1) {
       k = Math.min(1, k + dt * 0.7); const e = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
       const P = pts.geometry.attributes.position.array, Cc = pts.geometry.attributes.color.array;
@@ -75,6 +89,7 @@ function cloudPoints({ pos, col, size }) {
   };
   bindSeg('#gType', v => {
     cap.innerHTML = `<strong>${TXT[v].split(': ')[0]}.</strong> ${TXT[v].split(': ').slice(1).join(': ')}`;
+    want = v;
     if (sets[v] === to) return;
     from = { pos: pts.geometry.attributes.position.array.slice(), col: pts.geometry.attributes.color.array.slice() }; to = sets[v]; k = reduceMotion ? 0.999 : 0;
   });

@@ -1,14 +1,14 @@
 import * as THREE from 'three';
 import { sim, pointer, bindRange, bindSeg, COL, rng } from './site.js';
 import { stage3d } from './heroes.js';
-import { planetTexture, ringMesh, glowTexture, starfield } from './planets.js';
+import { planetTexture, planetMaterial, ringMesh, glowTexture, starfield, cloudShell, atmosphere, skyDome } from './planets.js';
 import { createBlackHole } from './blackhole.js';
 import { label, text, arrowTo } from './draw.js';
 
 const BG = '#0d0d0d';
 
 /* ---------- hero: live black hole ---------- */
-const heroBH = createBlackHole(document.getElementById('bhHero'), { distance: 24, pitch: 0.12, yaw: 0.4, auto: 0.03, scale: 0.55 });
+const heroBH = createBlackHole(document.getElementById('bhHero'), { distance: 24, pitch: 0.12, yaw: 0.4, auto: 0.03, scale: 0.75 });
 // fly in a little as you scroll down the hero
 if (heroBH) addEventListener('scroll', () => { const y = Math.min(scrollY / innerHeight, 1); heroBH.tDist = 24 - y * 8; }, { passive: true });
 
@@ -17,11 +17,12 @@ if (heroBH) addEventListener('scroll', () => { const y = Math.min(scrollY / inne
   const host = document.getElementById('solarGl');
   const s = stage3d(host, { camPos: [0, 26, 44], autoRotate: 0.15, zoom: true, bloom: { strength: 0.8, radius: 0.55, threshold: 0.78 } });
   s.controls.minDistance = 12; s.controls.maxDistance = 120;
-  s.scene.add(starfield(3000, 400, 21));
-  s.scene.add(new THREE.AmbientLight(0xffffff, 0.08));
-  const light = new THREE.PointLight(0xffffff, 3, 0, 0); s.scene.add(light);
-  const sun = new THREE.Mesh(new THREE.SphereGeometry(3, 64, 48), new THREE.MeshBasicMaterial({ map: planetTexture('sun') })); s.scene.add(sun);
-  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(255,190,90,0.9)', 'rgba(255,140,40,0)'), blending: THREE.AdditiveBlending, depthWrite: false })); glow.scale.setScalar(13); s.scene.add(glow);
+  s.scene.add(skyDome(600, 0.5));
+  s.scene.add(new THREE.AmbientLight(0xffffff, 0.06));
+  const light = new THREE.PointLight(0xfff4e8, 4.2, 0, 0); s.scene.add(light);
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(3, 96, 64), planetMaterial('sun')); s.scene.add(sun);
+  const corona = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(255,236,200,1)', 'rgba(255,170,60,0)'), blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.55 })); corona.scale.setScalar(7.2); s.scene.add(corona);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(255,190,90,0.3)', 'rgba(255,140,40,0)'), blending: THREE.AdditiveBlending, depthWrite: false })); glow.scale.setScalar(12); s.scene.add(glow);
   sun.material.color = new THREE.Color(1.25, 1.12, 0.95);
   const P = [ // name, texture, orbit radius (squeezed), size (exaggerated), period (days), fact
     ['Mercury', 'mercury', 6, 0.38, 87.97, 'Smallest planet. A year of 88 days, the fastest in the solar system.'],
@@ -30,23 +31,17 @@ if (heroBH) addEventListener('scroll', () => { const y = Math.min(scrollY / inne
     ['Mars', 'mars', 14, 0.55, 687, 'The red planet. Rust in its soil gives the colour. Its year is 687 days.'],
     ['Jupiter', 'jupiter', 20, 2.3, 4333, 'The giant: over 300 times Earth’s mass. A year lasts almost 12 Earth years.'],
     ['Saturn', 'saturn', 27, 1.95, 10759, 'Famous for its rings of ice. A year lasts about 29 Earth years.'],
-    ['Uranus', 'neptune', 33, 1.2, 30687, 'Tipped on its side, it rolls round the Sun. A year lasts 84 Earth years.'],
+    ['Uranus', 'uranus', 33, 1.2, 30687, 'Tipped on its side, it rolls round the Sun. A year lasts 84 Earth years.'],
     ['Neptune', 'neptune', 38.5, 1.15, 60190, 'Windiest planet, and the furthest: a year lasts 165 Earth years.'],
   ];
   const meshes = [];
   P.forEach(([n, tex, r, size, per], i) => {
-    const m = new THREE.Mesh(new THREE.SphereGeometry(size, 48, 32), new THREE.MeshStandardMaterial({ map: planetTexture(tex), roughness: 1, color: n === 'Uranus' ? 0xa8f0ff : 0xffffff }));
+    const m = new THREE.Mesh(new THREE.SphereGeometry(size, 96, 64), planetMaterial(tex));
     m.userData = { i, r, per, a: i * 1.7 };
-    if (n === 'Saturn') { const ring = ringMesh(size * 1.3, size * 2.3); ring.rotation.x = -Math.PI / 2 + 0.45; m.add(ring); }
+    if (n === 'Saturn') { const ring = ringMesh(size * 1.22, size * 2.46); ring.rotation.x = -Math.PI / 2 + 0.45; m.add(ring); }
     if (n === 'Uranus') m.rotation.z = 1.7;
-    if (n === 'Earth' || n === 'Venus' || n === 'Neptune' || n === 'Uranus') { // a thin glowing atmosphere, brightest at the edge
-      const atm = new THREE.Mesh(new THREE.SphereGeometry(size * 1.12, 48, 32), new THREE.ShaderMaterial({
-        uniforms: { c: { value: new THREE.Color(n === 'Venus' ? 0xffd9a0 : 0x6fb6ff) } },
-        vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
-        fragmentShader: 'uniform vec3 c; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0 - max(dot(vN, vV), 0.0), 3.0); gl_FragColor = vec4(c * f * 1.4, f); }',
-        transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.FrontSide }));
-      m.add(atm);
-    }
+    if (n === 'Earth') m.add(cloudShell(size));
+    if (n === 'Earth' || n === 'Venus' || n === 'Neptune' || n === 'Uranus') m.add(atmosphere(size, n === 'Venus' ? 0xffd9a0 : n === 'Earth' ? 0x6fb0ff : 0x8fd8ff, n === 'Earth' ? 1.1 : 0.7));
     s.scene.add(m); meshes.push(m);
     const pts = []; for (let k = 0; k <= 128; k++) { const a = k / 128 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r)); }
     s.scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.13 })));

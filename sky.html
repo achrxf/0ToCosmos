@@ -41,8 +41,8 @@
       <button data-v="space" aria-pressed="false">Leave Earth</button>
     </div>
     <div class="sky__search">
-      <label class="sr-only" for="skySearch">Find a star or constellation</label>
-      <input type="search" id="skySearch" list="skyList" placeholder="Find a star or constellation" autocomplete="off">
+      <label class="sr-only" for="skySearch">Find a star, planet or the Moon</label>
+      <input type="search" id="skySearch" list="skyList" placeholder="Find a star, planet or the Moon" autocomplete="off">
       <datalist id="skyList"></datalist>
     </div>
   </div>
@@ -50,6 +50,7 @@
   <aside class="sky__tours" aria-label="Guided tours">
     <h2>Guided tours</h2>
     <div class="sky__tourbtns">
+      <button data-tour="moon" aria-pressed="false">The Moon tonight</button>
       <button data-tour="orion" aria-pressed="false">Orion</button>
       <button data-tour="north" aria-pressed="false">Find the North Star</button>
       <button data-tour="triangle" aria-pressed="false">Summer Triangle</button>
@@ -110,7 +111,7 @@
       <p>Earth spins once a day, so the whole sky seems to wheel around the <span class="term" data-term="celestial pole">celestial poles</span>. Press “Spin time” and watch it: stars near Polaris circle without setting, others rise in the east and set in the west, just like the Sun.</p>
     </article>
   </div>
-  <p class="skylearn__credit">Star positions, brightness and colours come from the Hipparcos catalogue, and the constellation lines from the IAU figures, both by way of the open-source d3-celestial project by Olaf Frohn (BSD licence). The Milky Way outline comes from the same project. Distances listed are for the 87 stars with notes; the rest are estimated only for the flight.</p>
+  <p class="skylearn__credit">Star positions, brightness and colours come from the Hipparcos catalogue, and the constellation lines from the IAU figures, both by way of the open-source d3-celestial project by Olaf Frohn (BSD licence). The Milky Way outline comes from the same project. Distances listed are for the 87 stars with notes; the rest are estimated only for the flight. The Sun, Moon and planets are placed with standard astronomical formulas (accurate to about a degree), and the Moon’s surface map is by Solar System Scope (CC BY 4.0).</p>
 </section>
 </main>
 <footer class="foot">
@@ -142,7 +143,7 @@
     <div class="foot__tile foot__c">
       <h2>About</h2>
       <p>A free, open learning site for curious people who start from zero. No sign-up, nothing to install: your progress stays on your own device.</p>
-      <p class="foot__small">Every scene is drawn live in your browser with code. Facts checked against standard physics and astronomy references; if you spot a mistake, open an issue on GitHub.</p>
+      <p class="foot__small">Every scene is drawn live in your browser. Planet and Moon maps by Solar System Scope (CC BY 4.0); galaxy and black hole disc images rendered in Blender. Facts checked against standard physics and astronomy references; if you spot a mistake, open an issue on GitHub.</p>
     </div>
     <div class="foot__name" aria-hidden="true"><b>Zero to cosmos</b></div>
   </div>

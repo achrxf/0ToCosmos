@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { sim, bindRange, bindSeg, COL, sup, reduceMotion } from './site.js';
 import { stage3d, dotTexture } from './heroes.js';
+import { imageTexture, skyDome } from './planets.js';
 import { createBlackHole } from './blackhole.js';
 import { label, text, arrowTo } from './draw.js';
 
 const BG = '#0d0d0d', C = COL.holes;
-const hero = createBlackHole(document.getElementById('bhHero'), { distance: 15, pitch: 0.28, yaw: 1.2, auto: 0.035, scale: 0.55 });
+const hero = createBlackHole(document.getElementById('bhHero'), { distance: 15, pitch: 0.28, yaw: 1.2, auto: 0.035, scale: 0.75 });
 if (hero) addEventListener('scroll', () => { hero.tDist = 15 - Math.min(scrollY / innerHeight, 1) * 5; }, { passive: true });
 
 const fmtNum = n => n.toLocaleString('en-US', { maximumFractionDigits: 0 });
@@ -25,42 +26,85 @@ function humanTime(s) {
 /* ---------- 1. anatomy in 3D ---------- */
 {
   const host = document.getElementById('anatGl');
-  const s = stage3d(host, { camPos: [0, 6, 22], autoRotate: 0.35, zoom: true, bloom: { strength: 0.9, radius: 0.6, threshold: 0.4 } });
+  const s = stage3d(host, { camPos: [0, 4, 22], autoRotate: 0.35, zoom: true, bloom: { strength: 0.6, radius: 0.45, threshold: 0.62 } });
   s.controls.minDistance = 8; s.controls.maxDistance = 45;
   const parts = {};
-  // horizon: pure black with a faint warm rim so its edge reads
-  const hz = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), new THREE.ShaderMaterial({
+  s.scene.add(skyDome(400, 0.35));
+  const discTex = imageTexture('accretion-disc.jpg'); discTex.wrapS = discTex.wrapT = THREE.ClampToEdgeWrapping;
+  // horizon: pure black; its edge shows against the light behind it
+  const hz = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.ShaderMaterial({
     uniforms: { uHi: { value: 1 } },
     vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
-    fragmentShader: 'uniform float uHi; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0-max(dot(vN,vV),0.0), 4.0); gl_FragColor = vec4(vec3(1.0,0.54,0.42)*f*0.6*uHi, 1.0); }',
+    fragmentShader: 'uniform float uHi; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0-max(dot(vN,vV),0.0), 6.0); gl_FragColor = vec4(vec3(1.0,0.6,0.4)*f*0.35*uHi, 1.0); }',
   }));
   s.scene.add(hz); parts.horizon = hz;
-  // photon sphere: a shell of faint dots at 1.5 radii
-  const pp = []; for (let i = 0; i < 2400; i++) { const u = Math.random() * 2 - 1, t = Math.random() * 6.283, r = Math.sqrt(1 - u * u); pp.push(r * Math.cos(t) * 1.5, u * 1.5, r * Math.sin(t) * 1.5); }
-  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3));
-  const ps = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffd28a, size: 0.05, map: dotTexture(), transparent: true, alphaTest: 0.3, opacity: 0.8 }));
-  s.scene.add(ps); parts.photon = ps;
-  // innermost stable circular orbit, 3 radii
-  const isco = new THREE.Mesh(new THREE.TorusGeometry(3, 0.03, 8, 160), new THREE.MeshBasicMaterial({ color: 0x93f1f7 }));
-  isco.rotation.x = Math.PI / 2; s.scene.add(isco); parts.isco = isco;
-  // the disc
-  const disc = new THREE.Mesh(new THREE.RingGeometry(3, 10, 160, 8), new THREE.ShaderMaterial({
-    uniforms: { uT: { value: 0 }, uHi: { value: 1 } },
-    vertexShader: 'varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-    fragmentShader: `uniform float uT, uHi; varying vec2 vP;
-      void main(){ float r = length(vP); float a = atan(vP.y, vP.x); float t = (r-3.0)/7.0;
-        float sw = 0.6 + 0.4*sin(a*5.0 - uT*2.0/(0.4+t) + r*2.5); float rings = 0.7 + 0.3*sin(r*9.0);
-        vec3 c = mix(vec3(1.0,0.95,0.85), vec3(1.0,0.45,0.2), smoothstep(0.0,0.6,t)); c = mix(c, vec3(0.6,0.15,0.2), smoothstep(0.6,1.0,t));
-        float I = pow(1.0-t,1.4)*sw*rings*1.4*uHi; gl_FragColor = vec4(c*I, I); }`,
-    side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  // photon sphere: a faint glassy shell with a bright ring of trapped light
+  const ps = new THREE.Group();
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(1.5, 96, 64), new THREE.ShaderMaterial({
+    uniforms: { uHi: { value: 1 } },
+    vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
+    fragmentShader: 'uniform float uHi; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0-abs(dot(vN,vV)), 3.0); gl_FragColor = vec4(vec3(1.0,0.82,0.55)*f*0.5*uHi, f*0.5*uHi); }',
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
   }));
+  ps.add(shell); s.scene.add(ps); parts.photon = shell;
+  // the innermost stable orbit, 3 radii
+  const isco = new THREE.Mesh(new THREE.TorusGeometry(3, 0.025, 8, 256), new THREE.MeshBasicMaterial({ color: 0x93f1f7, transparent: true }));
+  isco.rotation.x = Math.PI / 2; s.scene.add(isco); parts.isco = isco;
+  // the disc: a Blender-rendered texture, spun faster near the centre, brighter on the side coming towards you
+  const discMat = new THREE.ShaderMaterial({
+    uniforms: { uT: { value: 0 }, uHi: { value: 1 }, uTex: { value: discTex }, uCam: { value: new THREE.Vector3() } },
+    vertexShader: 'varying vec2 vP; varying vec3 vW; void main(){ vP = position.xy; vW = (modelMatrix*vec4(position,1.0)).xyz; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader: `uniform float uT, uHi; uniform sampler2D uTex; uniform vec3 uCam; varying vec2 vP; varying vec3 vW;
+      void main(){ float r = length(vP); float a = atan(vP.y, vP.x);
+        float spin = uT * 2.2 / pow(r / 3.0, 1.5);
+        vec2 q = vec2(cos(a + spin), sin(a + spin)) * r / 10.0;
+        vec3 c = texture2D(uTex, q * 0.5 + 0.5).rgb;
+        // orbit direction is +angle; light from gas moving towards the camera is boosted
+        vec3 vel = normalize(vec3(-sin(a), 0.0, -cos(a)));
+        float dop = 1.0 + 0.32 * dot(vel, normalize(uCam - vW));
+        c *= pow(dop, 2.0) * 1.05 * uHi;
+        gl_FragColor = vec4(c, max(c.r, max(c.g, c.b))); }`,
+    side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  });
+  const disc = new THREE.Mesh(new THREE.RingGeometry(2.9, 10, 256, 16), discMat);
   disc.rotation.x = -Math.PI / 2; s.scene.add(disc); parts.disc = disc;
-  // jets
-  const JN = 1600, jp = new Float32Array(JN * 3), jv = new Float32Array(JN);
-  for (let i = 0; i < JN; i++) jv[i] = Math.random();
-  const jg = new THREE.BufferGeometry(); jg.setAttribute('position', new THREE.BufferAttribute(jp, 3));
-  const jets = new THREE.Points(jg, new THREE.PointsMaterial({ color: 0x9fd8ff, size: 0.09, map: dotTexture(), transparent: true, alphaTest: 0.3, blending: THREE.AdditiveBlending, depthWrite: false }));
-  s.scene.add(jets); parts.jets = jets;
+  // the far side of the disc, bent up over the top by gravity: a ring of light that always faces you
+  const halo = new THREE.Mesh(new THREE.RingGeometry(1.52, 3.2, 192, 8), new THREE.ShaderMaterial({
+    uniforms: { uT: { value: 0 }, uHi: { value: 1 }, uTex: { value: discTex } },
+    vertexShader: 'varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader: `uniform float uT, uHi; uniform sampler2D uTex; varying vec2 vP;
+      void main(){ float r = length(vP); float a = atan(vP.y, vP.x);
+        float rr = 3.0 + (r - 1.52) / 1.68 * 6.0;
+        vec2 q = vec2(cos(a * 0.5 + uT * 0.6), sin(a * 0.5 + uT * 0.6)) * rr / 10.0;
+        vec3 c = texture2D(uTex, q * 0.5 + 0.5).rgb;
+        float top = 0.35 + 0.65 * smoothstep(-0.2, 0.9, sin(a));
+        float edge = smoothstep(1.52, 1.62, r) * (1.0 - smoothstep(2.4, 3.2, r));
+        c *= top * edge * 1.9 * uHi;
+        gl_FragColor = vec4(c, max(c.r, max(c.g, c.b))); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  }));
+  s.scene.add(halo); parts.halo = halo;
+  // a thin bright photon ring right at the shadow's edge
+  const pring = new THREE.Mesh(new THREE.RingGeometry(1.5, 1.56, 192, 1), new THREE.MeshBasicMaterial({ color: 0xfff0d8, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  s.scene.add(pring);
+  // jets: two glowing cones of streaming plasma
+  const jetMat = new THREE.ShaderMaterial({
+    uniforms: { uT: { value: 0 }, uHi: { value: 1 } },
+    vertexShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv = uv; vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
+    fragmentShader: `uniform float uT, uHi; varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+      void main(){ float along = vUv.y; float around = vUv.x;
+        float s = n(vec2(around * 12.0, along * 18.0 - uT * 3.0)) * 0.6 + n(vec2(around * 30.0, along * 50.0 - uT * 6.0)) * 0.4;
+        float core = pow(abs(dot(vN, vV)), 1.5);
+        float fade = smoothstep(0.0, 0.08, along) * (1.0 - smoothstep(0.55, 1.0, along));
+        float I = core * fade * (0.25 + s) * 0.55 * uHi;
+        gl_FragColor = vec4(vec3(0.6, 0.8, 1.0) * I, I); }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  });
+  const jets = new THREE.Group();
+  for (const sgn of [1, -1]) { const cone = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 0.12, 15, 48, 32, true), jetMat); cone.position.y = sgn * 8.6; if (sgn < 0) cone.rotation.z = Math.PI; jets.add(cone); }
+  jets.material = jetMat; s.scene.add(jets); parts.jets = jets;
   const centre = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
   s.scene.add(centre); parts.centre = centre; centre.visible = false;
   const INFO = {
@@ -76,9 +120,9 @@ function humanTime(s) {
   const tag = document.createElement('div'); tag.className = 'anat-tag'; labels.appendChild(tag);
   const v = new THREE.Vector3();
   s.tick = (dt, t) => {
-    disc.material.uniforms.uT.value = t;
-    for (let i = 0; i < JN; i++) { jv[i] = (jv[i] + dt * (0.25 + (i % 7) * 0.02)) % 1; const side = i % 2 ? 1 : -1, h = jv[i] * 14, w = 0.15 + jv[i] * 0.9; const a = i * 2.4; jp.set([Math.cos(a) * w * ((i * 37 % 10) / 10), side * (1.2 + h), Math.sin(a) * w * ((i * 53 % 10) / 10)], i * 3); }
-    jg.attributes.position.needsUpdate = true;
+    disc.material.uniforms.uT.value = t; halo.material.uniforms.uT.value = t; jetMat.uniforms.uT.value = t;
+    discMat.uniforms.uCam.value.copy(s.camera.position);
+    halo.quaternion.copy(s.camera.quaternion); pring.quaternion.copy(s.camera.quaternion);
     const p = INFO[cur][2]; v.set(...p).project(s.camera);
     const r = host.getBoundingClientRect();
     tag.style.transform = `translate3d(${(v.x + 1) / 2 * r.width}px, ${(1 - v.y) / 2 * r.height}px, 0)`;
@@ -88,7 +132,8 @@ function humanTime(s) {
     cap.innerHTML = `<strong>${INFO[k][0]}.</strong> ${INFO[k][1]}`;
     const dim = (o, on) => { if (o.material.uniforms?.uHi) o.material.uniforms.uHi.value = on ? 1 : 0.25; else { o.material.opacity = on ? 1 : 0.2; o.material.transparent = true; } };
     hz.material.uniforms.uHi.value = k === 'horizon' ? 2.2 : 1;
-    dim(ps, k === 'photon' || k === 'horizon'); dim(isco, k === 'isco'); dim(disc, k === 'disc' || k === 'isco'); dim(jets, k === 'jets');
+    dim(shell, k === 'photon'); dim(isco, k === 'isco'); dim(disc, k !== 'jets' && k !== 'photon'); dim(halo, k !== 'jets' && k !== 'photon'); jetMat.uniforms.uHi.value = k === 'jets' ? 1.0 : 0.3;
+    pring.material.opacity = k === 'photon' ? 1 : 0.6;
     centre.visible = k === 'centre'; hz.visible = k !== 'centre';
   });
 }

@@ -7,6 +7,8 @@ import { STARS, NAMES, CONS, LINES } from './sky-data.js';
 import { INFO } from './sky-stars.js';
 import { bloom, bvToTemp, tempToRGB } from './gl.js';
 import { reduceMotion } from './site.js';
+import { sun as sunPos, moon as moonPos, planet as planetPos } from './ephem.js';
+import { planetMaterial, glowTexture } from './planets.js';
 
 const D2R = Math.PI / 180, R = 1000;
 const host = document.getElementById('skyGl'), labelsEl = document.getElementById('skyLabels');
@@ -235,6 +237,95 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 function firstTouch() { if (!state.interacted) { state.interacted = true; document.querySelector('.sky').classList.add('touched'); } }
 
+
+/* ---------------- the Sun, Moon and planets, where they really are tonight ---------------- */
+const BR = 960; // between the ground (900) and the stars (1000)
+// the Moon reflects sunlight almost evenly right up to its shadow line (Lommel–Seeliger law), unlike a matte ball
+const moonMat = new THREE.ShaderMaterial({
+  uniforms: { uMap: { value: planetMaterial('moon').map }, uSun: { value: new THREE.Vector3(1, 0, 0) } },
+  vertexShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv = uv; vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }',
+  fragmentShader: `uniform sampler2D uMap; uniform vec3 uSun; varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+    void main(){ vec3 n = normalize(vN); float mu0 = dot(n, normalize(uSun)), mu = max(dot(n, vV), 0.0);
+      float ls = mu0 > 0.0 ? 2.0 * mu0 / (mu0 + mu + 1e-4) : 0.0;
+      ls *= smoothstep(-0.02, 0.06, mu0);
+      vec3 tex = texture2D(uMap, vUv).rgb;
+      vec3 c = tex * (ls * 0.95 + 0.02);
+      gl_FragColor = vec4(c, 1.0);
+      #include <colorspace_fragment>
+    }`,
+});
+const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(Math.tan(0.75 * D2R) * BR, 96, 64), moonMat);
+const moonGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(220,230,255,0.5)', 'rgba(200,210,255,0)'), blending: THREE.AdditiveBlending, depthWrite: false }));
+sky.add(moonMesh, moonGlow);
+const sunSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(255,250,235,1)', 'rgba(255,210,140,0)'), blending: THREE.AdditiveBlending, depthWrite: false }));
+sunSprite.scale.setScalar(110); sky.add(sunSprite);
+const PL = {
+  mercury: { n: 'Mercury', c: '#e6d6c4', f: 'The smallest planet and the closest to the Sun. It never strays far from the Sun in our sky, so you only see it low down just after sunset or before sunrise.', what: 'The smallest planet, a rocky world closest to the Sun' },
+  venus: { n: 'Venus', c: '#fff4dc', f: 'After the Moon, the brightest thing in the night sky. People often call it the evening or morning star, but it is a planet: thick clouds reflect most of the sunlight that hits them.', what: 'A rocky planet wrapped in bright clouds, the hottest planet of all' },
+  mars: { n: 'Mars', c: '#ff9c6b', f: 'Its orange-red colour is real: rusty iron dust covers the ground. Every 26 months Earth overtakes Mars and it shines at its brightest.', what: 'The red planet, half Earth’s size, with the tallest volcano in the solar system' },
+  jupiter: { n: 'Jupiter', c: '#ffe9c8', f: 'With binoculars held steady, you can see up to four of its moons as tiny dots in a line beside it. Galileo first saw them in 1610.', what: 'The largest planet, a giant ball of hydrogen and helium' },
+  saturn: { n: 'Saturn', c: '#f6dfa8', f: 'Its rings are invisible to the eye, but even a small telescope shows them. It looks slightly golden and does not twinkle, which is a good way to tell a planet from a star.', what: 'The ringed giant, about 95 times Earth’s mass' },
+};
+Object.values(PL).forEach(p => { p.sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(p.c.replace('#', 'rgba(').replace(/rgba\((..)(..)(..)/, (m, a, b, c) => `rgba(${parseInt(a, 16)},${parseInt(b, 16)},${parseInt(c, 16)}`) + ',1)', 'rgba(255,255,255,0)'), blending: THREE.AdditiveBlending, depthWrite: false })); sky.add(p.sprite); });
+const bodies = { moon: null, sun: null };
+let bodyTick = -1;
+function updateBodies(force) {
+  const date = new Date(Date.now() + state.timeOffset), key = Math.round(date.getTime() / 60000);
+  if (!force && key === bodyTick) return; bodyTick = key;
+  const s = sunPos(date), m = moonPos(date);
+  const sunDir = new THREE.Vector3(...unit(s.ra, s.dec)), moonDir = new THREE.Vector3(...unit(m.ra, m.dec));
+  bodies.sun = { ...s, dir: sunDir }; bodies.moon = { ...m, dir: moonDir };
+  sunSprite.position.copy(sunDir).multiplyScalar(BR);
+  moonMesh.position.copy(moonDir).multiplyScalar(BR); moonGlow.position.copy(moonMesh.position);
+  moonGlow.scale.setScalar(70); moonGlow.material.opacity = 0.08 + 0.3 * m.lit;
+    sky.updateMatrixWorld(true); moonMesh.lookAt(sky.localToWorld(new THREE.Vector3(0, 0, 0))); moonMesh.rotateY(-Math.PI / 2);
+  for (const [k, p] of Object.entries(PL)) {
+    const q = planetPos(k, date); p.pos = q; p.dir = new THREE.Vector3(...unit(q.ra, q.dec));
+    p.sprite.position.copy(p.dir).multiplyScalar(BR);
+    p.sprite.scale.setScalar(Math.max(9, Math.min(34, 16 + (1 - q.mag) * 4.5)));
+  }
+}
+const bodyWorld = (k, out) => {
+  const p = k === 'moon' ? moonMesh.position : k === 'sun' ? sunSprite.position : PL[k].sprite.position;
+  return out.copy(p).applyMatrix4(sky.matrixWorld);
+};
+const BODY_KEYS = ['moon', 'sun', ...Object.keys(PL)];
+const bodyName = k => k === 'moon' ? 'The Moon' : k === 'sun' ? 'The Sun' : PL[k].n;
+function nearestBody(cx, cy, maxPx = 26) {
+  if (state.fly > 0.05) return null;
+  const r = cv.getBoundingClientRect(), x = cx - r.left, y = cy - r.top; let best = null, bd = maxPx;
+  BODY_KEYS.forEach(k => { bodyWorld(k, tmp); if (!aboveHorizon(tmp)) return; const sc = toScreen(tmp); if (!sc.ok) return; const d = Math.hypot(sc.x - x, sc.y - y); if (d < bd) { bd = d; best = k; } });
+  return best;
+}
+function selectBody(k, look) {
+  state.sel = -1; state.body = k; state.hiCons = []; applyHi(); updateBodies(true);
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  let sub, rows, fact, dot;
+  if (k === 'moon') {
+    const m = bodies.moon; dot = '#e8e4da';
+    sub = `${m.phase} · ${Math.round(m.lit * 100)}% lit`;
+    rows = [['Phase', `${m.phase}, ${m.waxing ? 'growing' : 'shrinking'} each night`], ['Days since New Moon', `about ${m.age.toFixed(1)} of 29.5`], ['Distance', `about ${fmt(m.km)} km; its light takes ${(m.km / 299792).toFixed(2)} seconds to reach you`], ['How it is drawn', 'Three times larger than it looks, so you can see its face. The lit side really faces the Sun.']];
+    fact = 'The Moon always shows us the same face: it turns exactly once for every trip around Earth. Its phases are not Earth’s shadow; they are how much of its sunlit half we can see from here.';
+  } else if (k === 'sun') {
+    const s = bodies.sun; dot = '#fff2c4'; sub = 'Our star';
+    rows = [['Distance', `about ${(s.au * 149.6).toFixed(1)} million km; its light takes ${(s.au * 499).toFixed(0)} seconds (about 8 minutes)`], ['What it is', 'A middle-aged yellow star, 4.6 billion years old'], ['Safety', 'Never look straight at it, even briefly, and never through binoculars or a telescope.']];
+    fact = 'When the Sun is above the horizon its light, scattered by the air, turns the sky blue and hides the stars. They are all still there in the daytime.';
+  } else {
+    const p = PL[k], q = p.pos; dot = p.c; sub = 'A planet';
+    rows = [['Distance from Earth', `about ${fmt(q.au * 149.6)} million km; its light takes ${(q.au * 8.317).toFixed(q.au < 2 ? 1 : 0)} minutes to arrive`], ['Brightness', `magnitude ${q.mag.toFixed(1)}${q.mag < -1 ? ', brighter than any star' : ''}`], ['What it is', p.what]];
+    fact = p.f;
+  }
+  $('scName').textContent = bodyName(k); $('scSub').textContent = sub; $('scDot').style.background = dot;
+  $('scRows').innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('scFact').textContent = fact; $('scFly').hidden = true;
+  const card = $('starCard'); card.hidden = false; requestAnimationFrame(() => card.classList.add('in'));
+  if (look) {
+    const v = (k === 'moon' ? bodies.moon.dir : k === 'sun' ? bodies.sun.dir : PL[k].dir).clone().applyMatrix4(new THREE.Matrix4().extractRotation(sky.matrixWorld));
+    ensureVisible(v); orientSky(); updateBodies(true);
+    lookAtDir((k === 'moon' ? bodies.moon.dir : k === 'sun' ? bodies.sun.dir : PL[k].dir).clone().applyMatrix4(new THREE.Matrix4().extractRotation(sky.matrixWorld)), k === 'moon' ? 30 : 50);
+  }
+}
+
 /* ---------------- labels, picking, hover ---------------- */
 const tmp = new THREE.Vector3();
 function starWorld(i, out) {
@@ -259,8 +350,8 @@ function nearestStar(cx, cy, maxPx = 22) {
   }
   return best;
 }
-function hoverAt(cx, cy) { state.hover = nearestStar(cx, cy, 14); cv.style.cursor = state.hover >= 0 ? 'pointer' : 'grab'; }
-function pickAt(cx, cy) { const i = nearestStar(cx, cy); if (i >= 0) select(i, false); else closeCard(); }
+function hoverAt(cx, cy) { state.hoverBody = nearestBody(cx, cy, 20); state.hover = state.hoverBody ? -1 : nearestStar(cx, cy, 14); cv.style.cursor = state.hover >= 0 || state.hoverBody ? 'pointer' : 'grab'; }
+function pickAt(cx, cy) { const b = nearestBody(cx, cy); if (b) { selectBody(b, false); return; } const i = nearestStar(cx, cy); if (i >= 0) select(i, false); else closeCard(); }
 
 const labelPool = [];
 function label(k) { if (!labelPool[k]) { const d = document.createElement('div'); d.className = 'sky-label'; labelsEl.appendChild(d); labelPool[k] = d; } return labelPool[k]; }
@@ -280,6 +371,8 @@ function updateLabels() {
       }
     }
     if (flying) put('The Sun · home', new THREE.Vector3(0, 0, 0), 'sun');
+    else BODY_KEYS.forEach(k => { if (k === state.body) return; if (!state.names && k !== state.hoverBody) return; const v = bodyWorld(k, tmp).clone(); put(bodyName(k), v, 'body' + (k === 'moon' ? ' moon' : '') + (k === state.hoverBody ? ' hover' : '')); });
+    if (!flying && state.body) { const v = bodyWorld(state.body, tmp).clone(); if (state.body !== 'moon') put('', v, 'ring'); put(bodyName(state.body), v, 'sel'); }
     if (state.mode === 'city' && !flying) [['N', 0, 0, 1], ['E', -1, 0, 0], ['S', 0, 0, -1], ['W', 1, 0, 0]].forEach(([t, x, y, z]) => put(t, new THREE.Vector3(x * 800, 8, z * 800), 'card'));
     if (state.hover >= 0 && state.hover !== state.sel) { const n = NAMES[STARS[state.hover][4]]; put(n ? (n[0] || `${n[1]} ${CONS[n[2]]?.g || ''}`.trim()) || 'A star' : 'A star', starWorld(state.hover, tmp), 'hover'); }
     if (state.sel >= 0) { const n = NAMES[STARS[state.sel][4]]; const v = starWorld(state.sel, tmp).clone(); put('', v, 'ring'); put(n && n[0] ? n[0] : cardName(state.sel), v, 'sel'); }
@@ -293,7 +386,7 @@ function cardName(i) { const n = NAMES[STARS[i][4]]; if (!n) return 'An unnamed 
 const rank = i => i + 1; // STARS is sorted by brightness
 function colourWord(T) { return T < 3700 ? 'red' : T < 5200 ? 'orange' : T < 6000 ? 'yellow' : T < 7500 ? 'yellow-white' : T < 10000 ? 'white' : 'blue-white'; }
 function select(i, fly) {
-  state.sel = i; const [ra, dec, m, bv, hip] = STARS[i]; const n = NAMES[hip], info = INFO[hip];
+  state.body = null; state.sel = i; const [ra, dec, m, bv, hip] = STARS[i]; const n = NAMES[hip], info = INFO[hip];
   const T = bvToTemp(bv), c = tempToRGB(T);
   $('scName').textContent = cardName(i);
   $('scSub').textContent = [n && n[0] && n[1] ? `${n[1]} ${CONS[n[2]]?.g || ''}` : '', n ? `in ${CONNAME(n[2])}` : ''].filter(Boolean).join(' · ');
@@ -318,7 +411,7 @@ function select(i, fly) {
   if (fly && state.fly < 0.5) { lookAtDir(worldDirOfStar(i), Math.min(state.tFov, 45)); }
 }
 function ord(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
-function closeCard() { state.sel = -1; const c = $('starCard'); c.classList.remove('in'); setTimeout(() => { if (state.sel < 0) c.hidden = true; }, 300); state.hiCons = []; applyHi(); }
+function closeCard() { state.sel = -1; state.body = null; const c = $('starCard'); c.classList.remove('in'); setTimeout(() => { if (state.sel < 0) c.hidden = true; }, 300); state.hiCons = []; applyHi(); }
 function applyHi() { const v = state.hiCons.map(k => conIdx[k] ?? -1); while (v.length < 4) v.push(-1); lineMat.uniforms.uHi.value.set(...v.slice(0, 4)); }
 $('scClose').addEventListener('click', closeCard);
 
@@ -398,10 +491,12 @@ $('skyPlay').addEventListener('click', e => { state.playing = !state.playing; e.
 const searchList = [];
 STARS.forEach((s, i) => { const n = NAMES[s[4]]; if (n && n[0] && s[2] < 4.5) searchList.push([n[0], 's', i]); });
 Object.entries(CONS).forEach(([k, c]) => searchList.push([c.n, 'c', k]));
+['moon', ...Object.keys(PL), 'sun'].forEach(k => searchList.unshift([bodyName(k).replace('The ', ''), 'b', k]));
 $('skyList').innerHTML = searchList.map(([n]) => `<option value="${n}">`).join('');
 $('skySearch').addEventListener('change', e => {
   const q = e.target.value.trim().toLowerCase(); const hit = searchList.find(([n]) => n.toLowerCase() === q) || searchList.find(([n]) => n.toLowerCase().startsWith(q));
   if (!hit) return;
+  if (hit[1] === 'b') { if (state.mode === 'space') setMode('city'); setTimeout(() => selectBody(hit[2], true), state.mode === 'space' ? 2800 : 0); e.target.value = ''; e.target.blur(); return; }
   if (hit[1] === 's') { if (state.mode === 'space') { select(hit[2]); flyTo(hit[2]); } else { ensureVisible(worldDirOfStar(hit[2])); select(hit[2], true); } }
   else { const c = CONS[hit[2]]; state.hiCons = [hit[2]]; applyHi(); if (state.mode !== 'space') { ensureVisible(worldDirOfRaDec(c.ra, c.dec)); lookAtDir(worldDirOfRaDec(c.ra, c.dec), 55); } }
   e.target.value = ''; e.target.blur();
@@ -422,6 +517,7 @@ const TOURS = {
   space: { cons: ['Ori'], fly: 26311, text: 'Now leave Earth and fly towards Orion. Watch the belt come apart: the three stars that look like a neat row are actually hundreds of light-years apart. Constellations are only patterns from where we happen to stand.' },
 };
 document.querySelectorAll('[data-tour]').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.tour === 'moon') { firstTouch(); document.querySelectorAll('[data-tour]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('tourBox').hidden = true; if (state.mode === 'space') setMode('city'); setTimeout(() => selectBody('moon', true), state.mode === 'space' ? 2800 : 50); return; }
   const t = TOURS[b.dataset.tour]; firstTouch();
   document.querySelectorAll('[data-tour]').forEach(x => x.setAttribute('aria-pressed', x === b));
   $('tourText').textContent = t.text; $('tourBox').hidden = false;
@@ -476,6 +572,11 @@ function loop(now) {
   starMat.uniforms.uTime.value = now / 1000;
   starMat.uniforms.uLimit.value = state.fly > 0.5 ? 7.5 : 6.2 + (70 - state.fov) / 40;
   sunPoint.visible = state.fly > 0.05;
+  updateBodies(false);
+  if (bodies.sun) moonMat.uniforms.uSun.value.copy(bodies.sun.dir).transformDirection(sky.matrixWorld);
+  const onEarth = state.fly < 0.05;
+  moonMesh.visible = moonGlow.visible = onEarth; sunSprite.visible = onEarth;
+  Object.values(PL).forEach(p => { p.sprite.visible = onEarth; });
   lines.visible = state.lines; lineMat.uniforms.uAlpha.value = state.fly > 0.02 && state.fly < 0.98 ? 0.5 : 1;
   mw.visible = state.milky;
   ground.visible = state.mode === 'city' && state.fly < 0.02;

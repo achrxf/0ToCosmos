@@ -24,8 +24,8 @@
 
 .sky__top { position: absolute; top: 16px; left: var(--margin); right: var(--margin); z-index: 3; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; pointer-events: none; }
 .sky__top > * { pointer-events: auto; }
-.sky__top .seg button { background: #111; }
-.sky__top .seg button[aria-pressed="true"] { background: var(--c-space); color: #000; }
+.sky__top .seg { background: rgba(12,12,14,0.88); --accent: var(--c-space); }
+.sky__top .seg button { background: transparent; }
 .sky__search input { width: min(340px, 80vw); background: #111; }
 
 .sky__tours { position: absolute; left: var(--margin); top: 76px; z-index: 3; width: min(560px, 60vw); }
@@ -115,3 +115,6 @@
 .skylearn__credit { margin: 32px 0 0; color: #a3a3a3; font-size: 0.875rem; max-width: 90ch; }
 @media (max-width: 1100px) { .skylearn__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .skylearn__grid { grid-template-columns: 1fr; } .skylearn__grid article { min-height: 0; } }
+.sky-label.body { color: #fff; font-weight: 700; margin: 10px 0 0 12px; }
+.sky-label.body.moon { margin: 0; translate: -50% 26px; font-size: 0.875rem; }
+.sky-label.ring.big { width: 58px; height: 58px; }

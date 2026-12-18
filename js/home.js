@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { sim, reduceMotion, COL, rng } from './site.js';
-import { planetTexture, ringMesh, glowTexture, starfield, pointMaterial } from './planets.js';
+import { planetTexture, planetMaterial, ringMesh, glowTexture, starfield, pointMaterial, imageTexture, skyDome, atmosphere, cloudShell } from './planets.js';
 import { bloom } from './gl.js';
 import { STORIES, storyArt, STORY_COL } from './stories-data.js';
 
@@ -9,7 +9,7 @@ import { STORIES, storyArt, STORY_COL } from './stories-data.js';
 (function galaxy() {
   const host = document.getElementById('galaxy'); if (!host) return;
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(55, 1, 0.05, 2000);
@@ -19,64 +19,43 @@ import { STORIES, storyArt, STORY_COL } from './stories-data.js';
   controls.enableDamping = true; controls.dampingFactor = 0.06; controls.enableZoom = false; controls.enablePan = false;
   controls.autoRotate = !reduceMotion; controls.autoRotateSpeed = 0.35; controls.rotateSpeed = 0.6;
 
-  // build the spiral
-  const N = innerWidth < 700 ? 40000 : 90000; document.getElementById('starCount').textContent = N.toLocaleString('en-US');
+  // the disc: a galaxy rendered in Blender, laid flat; stars and glowing clouds on top give it depth
+  const galaxyGroup = new THREE.Group(); galaxyGroup.rotation.x = 0.15; scene.add(galaxyGroup);
+  const RW = 18, PITCH = 0.45;
+  const discTex = imageTexture('galaxy-spiral.jpg');
+  const discMat = new THREE.MeshBasicMaterial({ map: discTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  const disc = new THREE.Mesh(new THREE.PlaneGeometry(RW * 2, RW * 2), discMat); disc.rotation.x = -Math.PI / 2; galaxyGroup.add(disc);
+  // a second, softer copy just above and below makes the disc look thick from the side
+  for (const dy of [-0.18, 0.18]) { const d2 = new THREE.Mesh(disc.geometry, new THREE.MeshBasicMaterial({ map: discTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.28, side: THREE.DoubleSide })); d2.rotation.x = -Math.PI / 2; d2.position.y = dy; d2.scale.setScalar(0.985); galaxyGroup.add(d2); }
+  const N = innerWidth < 700 ? 14000 : 30000; document.getElementById('starCount').textContent = N.toLocaleString('en-US');
   const r = rng(42); const gauss = () => { let u = 0, v = 0; while (!u) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), size = new Float32Array(N);
-  const R = 15, ARMS = 4;
-  const cCore = new THREE.Color('#fff2c4'), cArm = new THREE.Color(COL.light), cArm2 = new THREE.Color(COL.gravity), cPink = new THREE.Color(COL.space), tmp = new THREE.Color();
+  const cCore = new THREE.Color('#ffe9c4'), cArm = new THREE.Color('#bcd3ff'), tmp = new THREE.Color();
   for (let i = 0; i < N; i++) {
     let x, y, z, c;
-    if (i < N * 0.18) { // bulge
-      const rad = Math.abs(gauss()) * 1.6; const th = r() * Math.PI * 2, ph = Math.acos(2 * r() - 1);
-      x = rad * Math.sin(ph) * Math.cos(th); y = rad * Math.cos(ph) * 0.55; z = rad * Math.sin(ph) * Math.sin(th);
-      c = tmp.copy(cCore).lerp(new THREE.Color('#ffd38a'), r() * 0.6);
-      size[i] = 0.8 + r() * 1.6;
-    } else {
-      const rad = Math.pow(r(), 0.9) * R + 0.6;
-      const arm = (i % ARMS) / ARMS * Math.PI * 2;
-      const th = arm + rad * 0.42 + gauss() * (0.18 + 0.12 / rad);
-      const spread = gauss() * (0.25 + rad * 0.05);
-      x = Math.cos(th) * rad + spread; z = Math.sin(th) * rad + gauss() * (0.25 + rad * 0.05);
-      y = gauss() * (0.12 + 0.35 * Math.exp(-rad / 4));
-      const t = rad / R;
-      c = tmp.copy(cCore).lerp(r() < 0.5 ? cArm : cArm2, Math.min(1, t * 1.6));
-      if (r() < 0.035) c = tmp.copy(cPink);
-      size[i] = 0.5 + Math.pow(r(), 4) * 3.2;
+    if (i < N * 0.15) { // bulge
+      const rad = Math.abs(gauss()) * 1.3; const th = r() * Math.PI * 2, ph = Math.acos(2 * r() - 1);
+      x = rad * Math.sin(ph) * Math.cos(th); y = rad * Math.cos(ph) * 0.6; z = rad * Math.sin(ph) * Math.sin(th);
+      c = tmp.copy(cCore); size[i] = 0.5 + r() * 1.1;
+    } else { // stars along the two arms of the rendered disc
+      const rn = 0.08 + Math.pow(r(), 0.8) * 0.62, rad = rn * RW;
+      const th = Math.log(rn) / PITCH + (i % 2) * Math.PI + gauss() * 0.16;
+      x = Math.cos(th) * rad + gauss() * 0.3; z = -Math.sin(th) * rad + gauss() * 0.3;
+      y = gauss() * (0.1 + 0.25 * Math.exp(-rad / 4));
+      c = tmp.copy(cCore).lerp(cArm, Math.min(1, rn * 2.2));
+      size[i] = 0.35 + Math.pow(r(), 5) * 2.6;
     }
-    pos.set([x, y, z], i * 3); col.set([c.r, c.g, c.b], i * 3);
+    const b = 0.55 + r() * 0.45; pos.set([x, y, z], i * 3); col.set([c.r * b, c.g * b, c.b * b], i * 3);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.setAttribute('size', new THREE.BufferAttribute(size, 1));
-  const gal = new THREE.Points(g, pointMaterial(1));
-  const galaxyGroup = new THREE.Group(); galaxyGroup.add(gal); galaxyGroup.rotation.x = 0.15; scene.add(galaxyGroup);
-
-  const core = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(255,236,190,0.9)', 'rgba(255,200,120,0)'), blending: THREE.AdditiveBlending, depthWrite: false }));
-  core.scale.setScalar(6); core.material.opacity = 0.7; galaxyGroup.add(core);
-  scene.add(starfield(3500, 500, 11));
-  // dust lanes along the inner edge of each arm, and glowing pink star-forming clouds
-  const DN = innerWidth < 700 ? 6000 : 14000, dpos = new Float32Array(DN * 3), dcol = new Float32Array(DN * 3), dsz = new Float32Array(DN);
-  for (let i = 0; i < DN; i++) {
-    const rad = 1.5 + Math.pow(r(), 0.8) * (R - 2), arm = (i % ARMS) / ARMS * Math.PI * 2, th = arm + rad * 0.42 - 0.22 + gauss() * 0.07;
-    dpos.set([Math.cos(th) * rad + gauss() * 0.25, gauss() * 0.08, Math.sin(th) * rad + gauss() * 0.25], i * 3);
-    dcol.set([0.05, 0.03, 0.035], i * 3); dsz[i] = 3 + r() * 5;
-  }
-  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dpos, 3)); dg.setAttribute('color', new THREE.BufferAttribute(dcol, 3)); dg.setAttribute('size', new THREE.BufferAttribute(dsz, 1));
-  const dustMat = pointMaterial(1); dustMat.blending = THREE.NormalBlending;
-  dustMat.fragmentShader = `varying vec3 vC; void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.0, d) * 0.28; gl_FragColor = vec4(vC, a); }`;
-  const dust = new THREE.Points(dg, dustMat); dust.renderOrder = 2; galaxyGroup.add(dust);
-  const HN = 700, hpos = new Float32Array(HN * 3), hcol = new Float32Array(HN * 3), hsz = new Float32Array(HN);
-  for (let i = 0; i < HN; i++) {
-    const rad = 3 + r() * (R - 4), arm = (i % ARMS) / ARMS * Math.PI * 2, th = arm + rad * 0.42 + gauss() * 0.12;
-    hpos.set([Math.cos(th) * rad, gauss() * 0.06, Math.sin(th) * rad], i * 3);
-    const pink = r() < 0.75; hcol.set(pink ? [1, 0.45, 0.65] : [0.55, 0.75, 1], i * 3); hsz[i] = 4 + r() * 9;
-  }
-  const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.BufferAttribute(hpos, 3)); hg.setAttribute('color', new THREE.BufferAttribute(hcol, 3)); hg.setAttribute('size', new THREE.BufferAttribute(hsz, 1));
-  const hmat = pointMaterial(1); hmat.fragmentShader = `varying vec3 vC; void main(){ float d = length(gl_PointCoord - 0.5); float a = exp(-d * d * 30.0) * 0.55; gl_FragColor = vec4(vC * a, a); }`;
-  galaxyGroup.add(new THREE.Points(hg, hmat));
-  const fx = bloom(renderer, scene, camera, { strength: 0.7, radius: 0.6, threshold: 0.42 });
+  galaxyGroup.add(new THREE.Points(g, pointMaterial(0.8)));
+  const core = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(255,236,200,0.9)', 'rgba(255,200,120,0)'), blending: THREE.AdditiveBlending, depthWrite: false }));
+  core.scale.setScalar(4.5); core.material.opacity = 0.6; galaxyGroup.add(core);
+  scene.add(skyDome(900, 0.42));
+  const fx = bloom(renderer, scene, camera, { strength: 0.55, radius: 0.5, threshold: 0.55 });
 
   function resize() { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); fx.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
   new ResizeObserver(resize).observe(host); resize();
@@ -159,11 +138,11 @@ export function arrow(ctx, x1, y1, x2, y2, c, wdt = 3) {
 
   function show(i) {
     cur = i; const w = W[i];
-    if (mesh) { holder.remove(mesh); mesh.material.dispose(); }
+    if (mesh) { holder.remove(mesh); }
     if (ring) { holder.remove(ring); ring = null; }
-    const mat = w.k === 'sun' ? new THREE.MeshBasicMaterial({ map: planetTexture('sun') }) : new THREE.MeshStandardMaterial({ map: planetTexture(w.k), roughness: 0.95, metalness: 0 });
-    mesh = new THREE.Mesh(geo, mat); holder.add(mesh);
-    if (w.k === 'saturn') { ring = ringMesh(1.95, 3.3); ring.rotation.x = -Math.PI / 2 + 0.42; holder.add(ring); mesh.scale.setScalar(0.82); }
+    mesh = new THREE.Mesh(geo, planetMaterial(w.k)); holder.add(mesh);
+    if (w.k === 'earth') mesh.add(cloudShell(geo.parameters.radius), atmosphere(geo.parameters.radius, 0x6fb0ff, 1));
+    if (w.k === 'saturn') { ring = ringMesh(1.95 * 0.98, 1.95 * 1.97); ring.rotation.x = -Math.PI / 2 + 0.42; holder.add(ring); mesh.scale.setScalar(0.82); }
     mesh.scale.setScalar(w.k === 'saturn' ? 0.82 : 1);
     document.getElementById('worldDisc').style.setProperty('--wc', w.c);
     document.getElementById('worldName').textContent = w.n;

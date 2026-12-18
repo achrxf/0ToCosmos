@@ -13,7 +13,7 @@ export function dotTexture() {
 
 export function stage3d(host, { camPos = [0, 4, 10], fov = 45, controls = true, autoRotate = 0.4, target = [0, 0, 0], zoom = false, shift = 0, bloom = null } = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   host.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(fov, 1, 0.05, 2000); camera.position.set(...camPos);
