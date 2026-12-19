@@ -41,6 +41,10 @@ python3 build.py
 * The night sky's data is in `js/sky-data.js`, made by `tools/make_sky_data.py` from the d3-celestial catalogue. The star fact cards are in `js/sky-stars.js`.
 * Three.js (r170), Lenis (smooth scrolling) and the Red Hat fonts are included in `lib/` and `fonts/`, so the site has no outside dependencies.
 
+## Fly free
+
+In the night sky, **Fly free** is an open-world trip at true scale: the Sun, the eight planets and the Moon in their real positions for today, and the 5,044 naked-eye stars at their real distances. Drag to look, drag the throttle (or W/S, Shift to boost) to fly, scroll for a quick hop, or pick a destination and the autopilot glides you there. Speed scales with the distance to the nearest object, so a planet takes seconds and the next star about a minute. Code: `js/fly.js`.
+
 ## Credits
 
 * Planet, Moon and Sun surface maps, Saturn's rings and the starry backdrop: [Solar System Scope](https://www.solarsystemscope.com/textures/), CC BY 4.0 (licence in `tools/solarsystemscope-LICENSE.txt`).

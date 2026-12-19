@@ -131,11 +131,19 @@ export function cloudShell(radius) {
 export function atmosphere(radius, color = 0x6fb0ff, strength = 1) {
   const mat = new THREE.ShaderMaterial({
     uniforms: { uC: { value: new THREE.Color(color) }, uS: { value: strength } },
-    vertexShader: `varying vec3 vN; varying vec3 vV; varying vec3 vW;
+    vertexShader: `#include <common>
+    #include <logdepthbuf_pars_vertex>
+    varying vec3 vN; varying vec3 vV; varying vec3 vW;
       void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.0); vV = normalize(-mv.xyz);
-      vW = normalize((modelMatrix * vec4(position,1.0)).xyz - (modelMatrix * vec4(0.,0.,0.,1.)).xyz); gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `uniform vec3 uC; uniform float uS; varying vec3 vN; varying vec3 vV; varying vec3 vW;
-      void main(){ float f = pow(1.0 - max(dot(vN, vV), 0.0), 3.0); gl_FragColor = vec4(uC * f * uS * 1.6, f * uS); }`,
+      vW = normalize((modelMatrix * vec4(position,1.0)).xyz - (modelMatrix * vec4(0.,0.,0.,1.)).xyz); gl_Position = projectionMatrix * mv;
+      #include <logdepthbuf_vertex>
+      }`,
+    fragmentShader: `#include <logdepthbuf_pars_fragment>
+    uniform vec3 uC; uniform float uS; varying vec3 vN; varying vec3 vV; varying vec3 vW;
+      void main(){
+      #include <logdepthbuf_fragment>
+      float f = pow(1.0 - max(dot(vN, vV), 0.0), 3.0);
+      gl_FragColor = vec4(uC * f * uS * 1.6, f * uS); }`,
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.FrontSide,
   });
   return new THREE.Mesh(new THREE.SphereGeometry(radius * 1.035, 64, 48), mat);

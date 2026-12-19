@@ -422,8 +422,14 @@ const tween = (obj, to, ms, done) => {
   const step = now => { const t = Math.min(1, (now - t0) / ms), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; for (const k in to) obj[k] = from[k] + (to[k] - from[k]) * e; if (t < 1) requestAnimationFrame(step); else done && done(); };
   requestAnimationFrame(step);
 };
+let flyMod = null;
 function setMode(m) {
   const prev = state.mode; state.mode = m;
+  if (m === 'fly' || prev === 'fly') {
+    const on = m === 'fly';
+    (flyMod ? Promise.resolve(flyMod) : import('./fly.js').then(mod => (flyMod = mod))).then(mod => mod.setActive(state.mode === 'fly', document.querySelector('.sky')));
+    if (on) { if (prev === 'space') leaveSpace(); ground.visible = false; document.querySelectorAll('#skyMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === m)); document.querySelector('.sky').dataset.mode = m; closeCard(); $('tourBox').hidden = true; return; }
+  }
   document.querySelectorAll('#skyMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === m));
   document.querySelector('.sky').dataset.mode = m;
   ground.visible = m === 'city';
@@ -552,6 +558,7 @@ let visible = true, last = performance.now(), raf = 0, labelTick = 0;
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }).observe(host);
 function loop(now) {
   const dt = Math.min((now - last) / 1000, 0.05); last = now;
+  if (state.mode === 'fly') { raf = visible ? requestAnimationFrame(loop) : 0; return; }
   if (state.playing) state.timeOffset += dt * 3600e3; // one hour per second
   if (state.mode === 'city') { $('skyClock').textContent = timeLabel(); }
   if (state.fly < 0.02) {
