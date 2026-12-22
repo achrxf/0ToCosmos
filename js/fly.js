@@ -198,7 +198,12 @@ function buildStars() {
   }));
   starPts.frustumCulled = false; starPts.renderOrder = -1; world.add(starPts);
   // the star you are near is drawn as a real glowing ball
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), new THREE.MeshBasicMaterial({ map: planetMaterial('sun').map, color: 0xffffff }));
+  // the Sun's surface pattern, recoloured to the star's own colour (a blue star stays blue)
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), new THREE.ShaderMaterial({
+    uniforms: { uMap: { value: planetMaterial('sun').map }, uCol: { value: new THREE.Color(1, 1, 1) } },
+    vertexShader: '#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv = uv; vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv;\n#include <logdepthbuf_vertex>\n}',
+    fragmentShader: '#include <logdepthbuf_pars_fragment>\nuniform sampler2D uMap; uniform vec3 uCol; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){\n#include <logdepthbuf_fragment>\n float l = dot(texture2D(uMap, vUv).rgb, vec3(0.3, 0.5, 0.2)); float limb = 0.55 + 0.45 * max(dot(vN, vV), 0.0); vec3 c = uCol * (0.55 + 0.9 * l) * limb; gl_FragColor = vec4(c, 1.0); }',
+  }));
   const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture('rgba(255,255,255,1)', 'rgba(255,255,255,0)'), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
   halo.scale.setScalar(4.2); halo.material.opacity = 0.7; starMesh.add(ball, halo); starMesh.userData = { ball, halo }; starMesh.visible = false; world.add(starMesh);
 }
@@ -207,7 +212,7 @@ function starRadius(i) { const L = Math.pow(10, (4.83 - starAbs[i]) / 2.5), T = 
 const starWorld = (i, out) => out.set(starPos[i * 3], starPos[i * 3 + 1], starPos[i * 3 + 2]);
 
 /* ---------- destinations ---------- */
-const QUICK = [['sun'], ['mercury'], ['venus'], ['earth'], ['moon'], ['mars'], ['jupiter'], ['saturn'], ['uranus'], ['neptune'], ['star', 71683, 'Alpha Centauri'], ['star', 32349, 'Sirius'], ['star', 27989, 'Betelgeuse'], ['star', 11767, 'Polaris'], ['star', 91262, 'Vega'], ['star', 24436, 'Rigel']];
+const QUICK = [['sun'], ['mercury'], ['venus'], ['earth'], ['moon'], ['mars'], ['jupiter'], ['saturn'], ['uranus'], ['neptune'], ['star', 71683, 'Alpha Centauri'], ['star', 26311, 'Orion’s Belt'], ['star', 32349, 'Sirius'], ['star', 27989, 'Betelgeuse'], ['star', 11767, 'Polaris'], ['star', 91262, 'Vega'], ['star', 24436, 'Rigel']];
 const hipIdx = new Map(); STARS.forEach((s, i) => hipIdx.set(s[4], i));
 function buildUI() {
   const q = $('flyQuick');
@@ -409,7 +414,7 @@ function loop(now) {
   if (nearestStar >= 0 && nearestStarD < 3000) {
     const R = starRadius(nearestStar), c = starCol[nearestStar];
     starWorld(nearestStar, starMesh.position); starMesh.scale.setScalar(R); starMesh.visible = true;
-    starMesh.userData.ball.material.color.setRGB(0.4 + c[0] * 0.8, 0.4 + c[1] * 0.8, 0.4 + c[2] * 0.8);
+    starMesh.userData.ball.material.uniforms.uCol.value.setRGB(c[0], c[1], c[2]);
     starMesh.userData.halo.material.color.setRGB(c[0], c[1], c[2]);
     starPts.material.uniforms.uHide.value = nearestStarD < 200 ? nearestStar : -1;
   } else { starMesh.visible = false; starPts.material.uniforms.uHide.value = -1; }
