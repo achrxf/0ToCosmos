@@ -76,7 +76,7 @@ export function planet(name, date) {
   const lon = norm(Math.atan2(g[1], g[0]) / D), lat = Math.asin(g[2] / dist) / D;
   // brightness: distance from Sun and Earth, plus a rough dimming when we see it partly unlit
   const cosPh = (r * r + dist * dist - Math.hypot(...e) ** 2) / (2 * r * dist), phase = Math.acos(Math.max(-1, Math.min(1, cosPh))) / D;
-  const mag = H[name] + 5 * Math.log10(r * dist) + (name === 'mercury' ? 0.038 * phase : name === 'venus' ? 0.013 * phase : name === 'mars' ? 0.016 * phase : 0.005 * phase);
+  const mag = H[name] + 5 * Math.log10(r * dist) + (name === 'mercury' ? 0.038 * phase - 0.000273 * phase ** 2 + 0.000002 * phase ** 3 : name === 'venus' ? 0.0009 * phase + 0.000239 * phase ** 2 - 0.00000065 * phase ** 3 : name === 'mars' ? 0.016 * phase : 0.005 * phase);
   return { lon, lat, au: dist, mag, ...eclToEq(lon, lat, 23.43928) };
 }
 

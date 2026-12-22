@@ -1,0 +1,36 @@
+<!--
+title: Your passport — Zero to Cosmos
+desc: Every stamp you have earned, every chapter you have finished, and a certificate with your name on it.
+ch: quantum
+nav: passport
+css: css/play.css
+script: js/passport-page.js
+-->
+<header class="pp-head">
+  <h1>Your passport</h1>
+  <div class="pp-nums">
+    <p><b id="ppStamps">0</b><span id="ppOf">stamps</span></p>
+    <p><b id="ppLessons">0</b><span>of 62 lessons</span></p>
+    <p><b id="ppStories">0</b><span>of 24 stories</span></p>
+  </div>
+  <div class="pp-next" id="ppNext"></div>
+</header>
+<div id="ppGroups"></div>
+<section class="pp-cert" aria-labelledby="ppc-h">
+  <div>
+    <h2 id="ppc-h">Your certificate</h2>
+    <p>Type your name to put it on the picture, then save it. It updates as you collect more.</p>
+    <label for="ppName">Your name</label>
+    <input type="text" id="ppName" maxlength="32" autocomplete="off" placeholder="Explorer">
+    <button class="btn" id="ppSave">Save the picture</button>
+  </div>
+  <canvas id="ppCert" width="1600" height="1000" role="img" aria-label="Certificate showing your name and progress"></canvas>
+</section>
+<section class="pp-data" aria-labelledby="ppd-h">
+  <h2 id="ppd-h">Your data</h2>
+  <div>
+    <p>Everything here lives only in this browser. Save a copy to move it to another phone or computer.</p>
+    <div class="controls__row"><button class="btn btn--ghost" id="ppExport">Save a copy</button><label class="btn btn--ghost" for="ppImport">Load a copy</label><input type="file" id="ppImport" accept="application/json,.json" class="sr-only"><button class="btn btn--ghost" id="ppReset">Erase everything</button></div>
+    <p id="ppMsg" role="status"></p>
+  </div>
+</section>

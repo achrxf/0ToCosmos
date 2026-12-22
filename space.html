@@ -11,7 +11,9 @@
 <meta property="og:description" content="The very big from scratch: a 3D solar system, the true scale of space, the lives of stars, a ray-traced black hole, the expanding universe and the cosmic calendar.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2393f1f7'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23000'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5.5' fill='none' stroke='%23000' stroke-width='2.6' transform='rotate(-28 16 16)'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/red-hat-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="css/site.css?v=459deecd">
 
 <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/", "lenis": "./lib/lenis.mjs" } }</script>
 </head>
@@ -19,11 +21,12 @@
 <a class="sr-only" href="#main">Skip to content</a>
 <header class="nav">
   <a class="nav__mark" href="index.html" aria-label="Zero to Cosmos, home"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="5" fill="#000"/><ellipse cx="13" cy="13" rx="12" ry="5" fill="none" stroke="#000" stroke-width="2.6" transform="rotate(-28 13 13)"/></svg><span>Zero to cosmos</span></a>
-  <ul class="nav__links"><li><button class="nav__chapters" aria-expanded="false" aria-controls="drawer" aria-current="page">Chapters <span class="caret" aria-hidden="true"></span></button></li><li><a href="sky.html" data-ch="sky" style="--accent:#ffb0cf">Night sky</a></li><li><a href="stories.html" data-ch="stories" style="--accent:#ffffff">Stories</a></li><li><a href="glossary.html" data-ch="glossary" style="--accent:#ffffff">Glossary</a></li></ul>
+  <ul class="nav__links"><li><button class="nav__chapters" aria-expanded="false" aria-controls="drawer" aria-current="page">Chapters <span class="caret" aria-hidden="true"></span></button></li><li><a href="sky.html" data-ch="sky" style="--accent:#ffb0cf">Night sky</a></li><li><a href="lab.html" data-ch="lab" style="--accent:#b9c8ff">Gravity lab</a></li><li><a href="scale.html" data-ch="scale" style="--accent:#f3ea7a">Scale</a></li><li><a href="tonight.html" data-ch="tonight" style="--accent:#93f1f7">Tonight</a></li><li><a href="stories.html" data-ch="stories" style="--accent:#ffffff">Stories</a></li></ul>
+  <button class="nav__find" data-search aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.8"/></svg></button>
   <div class="nav__action"><a class="btn btn--sm" href="quiz.html">Take the quiz</a></div>
   <button class="nav__menu" aria-expanded="false" aria-controls="drawer"><span></span>Menu</button>
 </header>
-<nav class="drawer" id="drawer" aria-label="All chapters and pages"><div class="dr__grid"><a href="math.html" class="dr__ch" style="--c:#f3ea7a"><span class="dr__t">Numbers</span><span class="dr__d">The language of everything</span></a><a href="motion.html" class="dr__ch" style="--c:#fbb65c"><span class="dr__t">Motion</span><span class="dr__d">Why things move and stop</span></a><a href="gravity.html" class="dr__ch" style="--c:#b9c8ff"><span class="dr__t">Gravity</span><span class="dr__d">The pull of everything</span></a><a href="light.html" class="dr__ch" style="--c:#93f1f7"><span class="dr__t">Light & Time</span><span class="dr__d">The cosmic speed limit</span></a><a href="quantum.html" class="dr__ch" style="--c:#9ae187"><span class="dr__t">Quantum</span><span class="dr__d">The rules of the very small</span></a><a href="space.html" class="dr__ch" style="--c:#ffb0cf" aria-current="page"><span class="dr__t">Space</span><span class="dr__d">Planets, stars and scale</span></a><a href="holes.html" class="dr__ch" style="--c:#ff8a6b"><span class="dr__t">Black holes</span><span class="dr__d">Where space and time break</span></a><a href="galaxies.html" class="dr__ch" style="--c:#d4f07a"><span class="dr__t">Galaxies</span><span class="dr__d">And the dark universe</span></a><a href="theories.html" class="dr__ch" style="--c:#e9d5b5"><span class="dr__t">Big theories</span><span class="dr__d">Strings and everything</span></a></div><div class="dr__more"><a href="sky.html" class="dr__x">Night sky</a><a href="stories.html" class="dr__x">Stories</a><a href="glossary.html" class="dr__x">Glossary</a><a href="quiz.html" class="dr__x">Quiz</a><a href="index.html" class="dr__x">Home</a></div></nav>
+<nav class="drawer" id="drawer" aria-label="All chapters and pages" data-lenis-prevent><p class="dr__h">Learn</p><div class="dr__grid"><a href="math.html" class="dr__ch" style="--c:#f3ea7a"><span class="dr__t">Numbers</span><span class="dr__d">The language of everything</span></a><a href="motion.html" class="dr__ch" style="--c:#fbb65c"><span class="dr__t">Motion</span><span class="dr__d">Why things move and stop</span></a><a href="gravity.html" class="dr__ch" style="--c:#b9c8ff"><span class="dr__t">Gravity</span><span class="dr__d">The pull of everything</span></a><a href="light.html" class="dr__ch" style="--c:#93f1f7"><span class="dr__t">Light & Time</span><span class="dr__d">The cosmic speed limit</span></a><a href="quantum.html" class="dr__ch" style="--c:#9ae187"><span class="dr__t">Quantum</span><span class="dr__d">The rules of the very small</span></a><a href="space.html" class="dr__ch" style="--c:#ffb0cf" aria-current="page"><span class="dr__t">Space</span><span class="dr__d">Planets, stars and scale</span></a><a href="holes.html" class="dr__ch" style="--c:#ff8a6b"><span class="dr__t">Black holes</span><span class="dr__d">Where space and time break</span></a><a href="galaxies.html" class="dr__ch" style="--c:#d4f07a"><span class="dr__t">Galaxies</span><span class="dr__d">And the dark universe</span></a><a href="theories.html" class="dr__ch" style="--c:#e9d5b5"><span class="dr__t">Big theories</span><span class="dr__d">Strings and everything</span></a></div><p class="dr__h">Explore</p><div class="dr__grid dr__grid--play"><a href="sky.html" class="dr__ch dr__play" style="--c:#ffb0cf"><span class="dr__t">Night sky</span><span class="dr__d">Every star you can see</span></a><a href="sky.html?fly=free" class="dr__ch dr__play" style="--c:#ffb0cf"><span class="dr__t">Fly free</span><span class="dr__d">An open universe to explore</span></a><a href="lab.html" class="dr__ch dr__play" style="--c:#b9c8ff"><span class="dr__t">Gravity lab</span><span class="dr__d">Build your own solar system</span></a><a href="scale.html" class="dr__ch dr__play" style="--c:#f3ea7a"><span class="dr__t">Scale of everything</span><span class="dr__d">From the smallest to it all</span></a><a href="tonight.html" class="dr__ch dr__play" style="--c:#93f1f7"><span class="dr__t">Tonight</span><span class="dr__d">What is up over your city</span></a><a href="passport.html" class="dr__ch dr__play" style="--c:#9ae187"><span class="dr__t">Passport</span><span class="dr__d">Your stamps and progress</span></a></div><div class="dr__more"><a href="stories.html" class="dr__x">Stories</a><a href="quiz.html" class="dr__x">Quiz</a><a href="glossary.html" class="dr__x">Glossary</a><a href="index.html" class="dr__x">Home</a></div></nav>
 <main id="main">
 <section class="ch-hero ch-hero--dark" aria-labelledby="ch-title">
   <div class="ch-hero__art" id="bhHero" role="img" aria-label="A black hole bending the light of its glowing disc and the stars behind it, drawn live"></div>
@@ -304,12 +307,17 @@
         <li><a href="holes.html">Black holes: where space breaks</a></li>
         <li><a href="galaxies.html">Galaxies and the dark universe</a></li>
         <li><a href="theories.html">The big theories</a></li>
-        <li><a href="sky.html">The night sky in 3D</a></li>
       </ul>
     </div>
     <div class="foot__tile foot__b">
       <h2>Keep going</h2>
       <ul>
+        <li><a href="sky.html">The night sky in 3D</a></li>
+        <li><a href="sky.html?fly=free">Fly free through the universe</a></li>
+        <li><a href="lab.html">The gravity lab</a></li>
+        <li><a href="scale.html">The scale of everything</a></li>
+        <li><a href="tonight.html">What is up tonight</a></li>
+        <li><a href="passport.html">Your passport</a></li>
         <li><a href="stories.html">Stories worth retelling</a></li>
         <li><a href="quiz.html">The quiz</a></li>
         <li><a href="glossary.html">Every word explained</a></li>
@@ -318,7 +326,7 @@
     </div>
     <div class="foot__tile foot__c">
       <h2>About</h2>
-      <p>A free, open learning site for curious people who start from zero. No sign-up, nothing to install: your progress stays on your own device.</p>
+      <p>A free, open learning site for curious people who start from zero. No sign-up, nothing to install, and it works offline once you have visited: your progress stays on your own device.</p>
       <p class="foot__small">Every scene is drawn live in your browser. Planet and Moon maps by Solar System Scope (CC BY 4.0); galaxy and black hole disc images rendered in Blender. Facts checked against standard physics and astronomy references; if you spot a mistake, open an issue on GitHub.</p>
     </div>
     <div class="foot__name" aria-hidden="true"><b>Zero to cosmos</b></div>

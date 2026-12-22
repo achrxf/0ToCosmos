@@ -1,0 +1,41 @@
+<!--
+title: The scale of everything — Zero to Cosmos
+desc: Zoom from the smallest length in physics to the whole observable universe: 37 stops, 62 powers of ten, one smooth ride.
+ch: math
+nav: scale
+css: css/play.css
+script: js/scale.js
+-->
+<section class="zoom" id="zoom" aria-label="Zoom through the scale of everything">
+  <canvas id="zoomCv" tabindex="0" role="img" aria-label="Objects drawn at their true relative sizes. Scroll, pinch or use the arrow keys to zoom."></canvas>
+  <div class="zoom__head">
+    <h1>The scale of everything</h1>
+    <p id="zWidth" class="zoom__width" aria-live="off"></p>
+    <p id="zPow" class="zoom__pow"></p>
+  </div>
+  <div class="zoom__card" id="zCard" aria-live="polite">
+    <h2 id="zName"></h2>
+    <p id="zSize" class="zoom__size"></p>
+    <p id="zFact"></p>
+    <p id="zCmp" class="zoom__cmp"></p>
+  </div>
+  <div class="zoom__bar">
+    <button class="btn btn--sm btn--ghost" id="zPrev">Smaller</button>
+    <div class="zoom__rail">
+      <label class="sr-only" for="zRange">Zoom level</label>
+      <input type="range" id="zRange" min="-34.4" max="27.3" step="0.01" value="0.6">
+      <div class="zoom__ends" aria-hidden="true"><span>Smallest</span><span>You</span><span>Everything</span></div>
+    </div>
+    <button class="btn btn--sm btn--ghost" id="zNext">Bigger</button>
+    <button class="btn btn--sm" id="zRide">Take the ride</button>
+  </div>
+</section>
+<section class="play-notes">
+  <h2>How to read it</h2>
+  <div>
+    <p>Everything is drawn at its true size compared with everything else on screen. One full step of the slider’s scale, one “power of ten”, makes the view ten times wider. From you to the edge of the observable universe is nearly 27 of those steps. Going down, it takes 35 to reach the smallest length that still means anything in physics.</p>
+    <p>The halfway point of the whole journey is about the width of a hair. And a person is much closer in size to an atom (10 steps down) than to the Milky Way (21 steps up).</p>
+    <p>Sizes are rounded. Quarks may have no size at all: experiments only show they are smaller than the size given here. The Oort cloud has never been seen directly; its size is an estimate. Between a quark and the Planck length lie 15 steps where nobody has ever looked.</p>
+    <p><a class="btn" href="math.html#powers">Learn powers of ten <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>

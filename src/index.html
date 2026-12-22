@@ -71,6 +71,23 @@ script: js/home.js
   <div class="skypromo__art"><canvas id="skyTeaser" aria-label="Real stars around Orion with the constellation lines drawn in"></canvas></div>
 </section>
 
+<section class="play" aria-labelledby="play-title">
+  <div class="play__head"><h2 id="play-title" data-reveal><span>Go and play</span></h2><p>Five places with no lessons in them. Press things and see what happens.</p></div>
+  <a class="play__fly" href="sky.html?fly=free">
+    <img src="img/play-hole.webp" width="1600" height="936" loading="lazy" alt="The black hole at the centre of the Milky Way, its glowing disc bent into a ring">
+    <div class="play__cap"><h3>Fly anywhere</h3><p>A spaceship with no speed limit and the universe at its true size. Thirteen missions, from the Moon to another galaxy.</p><span class="btn" style="--accent: var(--c-space)">Take off <span class="arrow" aria-hidden="true">→</span></span></div>
+  </a>
+  <ul class="play__stops">
+    <li><a href="sky.html?fly=voyager"><img src="img/play-voyager.webp" width="720" height="842" loading="lazy" alt="The Voyager 1 probe with its white dish and long antennas"><b>Catch up with Voyager 1</b></a></li>
+    <li><a href="sky.html?fly=orion"><img src="img/play-orion.webp" width="720" height="842" loading="lazy" alt="The pink and blue Orion Nebula with four bright stars inside"><b>Dive into the Orion Nebula</b></a></li>
+    <li><a href="sky.html?fly=outside"><img src="img/play-galaxy.webp" width="720" height="842" loading="lazy" alt="The Milky Way seen from above, with two bright spiral arms"><b>See our galaxy from outside</b></a></li>
+  </ul>
+  <a class="play__lab" href="lab.html"><img src="img/play-lab.webp" width="1400" height="770" loading="lazy" alt="Planets circling a star on a bent grid of space"><div><h3>Gravity lab</h3><p>Throw planets, stars and black holes at each other. Real gravity decides who survives.</p></div></a>
+  <a class="play__scale field-quantum" href="scale.html"><h3>The scale of everything</h3><canvas id="playScale" aria-hidden="true"></canvas><p>One slider, from the smallest length that means anything to the edge of what we can see.</p></a>
+  <a class="play__moon" href="tonight.html"><canvas id="playMoon" role="img" aria-label="Tonight’s Moon"></canvas><div><h3>Tonight’s sky</h3><p id="playMoonText">The Moon, the planets and the best time to look, for your city.</p></div></a>
+  <a class="play__pass field-space" href="passport.html"><h3>Your passport</h3><p id="playPass">Collect a stamp for every place, trick and chapter.</p><div class="play__dots" id="playDots" aria-hidden="true"></div></a>
+</section>
+
 <div class="sheets-head">
   <h2 data-reveal><span>Nine chapters, one climb</span></h2>
   <p>Each chapter builds on the one before. Start with numbers if you are new; jump anywhere if you are curious.</p>
@@ -183,8 +200,9 @@ script: js/home.js
     <details name="faq"><summary>Where should I start?<span class="pm" aria-hidden="true"></span></summary><div><p>If you are new, read the chapters in order: Numbers, Motion, Gravity, Light &amp; Time, Quantum, Space, Black holes, Galaxies, Big theories. Each one quietly uses tools from the one before. If you only came for black holes or string theory, go straight there; the glossary will catch you when a word is new.</p></div></details>
     <details name="faq"><summary>How long does it take?<span class="pm" aria-hidden="true"></span></summary><div><p>A lesson takes about ten minutes if you play with it. A chapter is an evening. The whole climb is around a week of evenings, and the stories are good on their own any time.</p></div></details>
     <details name="faq"><summary>Is all of this actually true?<span class="pm" aria-hidden="true"></span></summary><div><p>The physics here is standard, tested science taught at universities. Where a famous story is partly legend (like Newton’s apple), the lesson says so. Simulations simplify on purpose, and each one tells you what it leaves out, such as air or the true scale of distances.</p></div></details>
-    <details name="faq"><summary>Is my progress saved?<span class="pm" aria-hidden="true"></span></summary><div><p>Yes, in your own browser on this device. Answer a lesson’s quick check correctly and it is ticked off on the chapter pages and above. Nothing is sent anywhere; clearing your browser data resets it.</p></div></details>
+    <details name="faq"><summary>Is my progress saved?<span class="pm" aria-hidden="true"></span></summary><div><p>Yes, in your own browser on this device. Answer a lesson’s quick check correctly and it is ticked off on the chapter pages and above. Nothing is sent anywhere; clearing your browser data resets it. The passport page can save everything to a small file, so you can move it to another phone or computer.</p></div></details>
     <details name="faq"><summary>Why do the planets in the 3D models look so close together?<span class="pm" aria-hidden="true"></span></summary><div><p>Because at the true scale you would see nothing at all: the planets would be specks thousands of screens apart. The models squeeze distances so you can see everything at once. The “real scale” lesson in the Space chapter shows the honest version, and it is astonishing.</p></div></details>
+    <details name="faq"><summary>Does it work without internet?<span class="pm" aria-hidden="true"></span></summary><div><p>Yes. Pages you have opened once keep working offline on this device. On a phone, choose “Add to Home Screen” in your browser’s menu and it opens like an app.</p></div></details>
     <details name="faq"><summary>Can I share or copy this site?<span class="pm" aria-hidden="true"></span></summary><div><p>Yes. It is a plain website with no server and no tracking, designed to be hosted for free on GitHub Pages. Fork it, translate it, add your own lessons.</p></div></details>
   </div>
 </section>

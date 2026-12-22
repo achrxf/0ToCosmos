@@ -125,7 +125,7 @@ if (fine && !reduce) {
 }
 
 /* ---------- 5. leaving the page: a colour wipe in the destination chapter's colour ---------- */
-const CH = { 'math.html': '#f3ea7a', 'motion.html': '#fbb65c', 'gravity.html': '#b9c8ff', 'light.html': '#93f1f7', 'quantum.html': '#9ae187', 'space.html': '#ffb0cf', 'holes.html': '#ff8a6b', 'galaxies.html': '#d4f07a', 'theories.html': '#e9d5b5', 'sky.html': '#0d0d0d', 'stories.html': '#ffffff', 'glossary.html': '#ffffff', 'quiz.html': '#93f1f7', 'index.html': '#93f1f7' };
+const CH = { 'math.html': '#f3ea7a', 'motion.html': '#fbb65c', 'gravity.html': '#b9c8ff', 'light.html': '#93f1f7', 'quantum.html': '#9ae187', 'space.html': '#ffb0cf', 'holes.html': '#ff8a6b', 'galaxies.html': '#d4f07a', 'theories.html': '#e9d5b5', 'sky.html': '#0d0d0d', 'lab.html': '#b9c8ff', 'scale.html': '#f3ea7a', 'tonight.html': '#93f1f7', 'passport.html': '#9ae187', 'stories.html': '#ffffff', 'glossary.html': '#ffffff', 'quiz.html': '#93f1f7', 'index.html': '#93f1f7' };
 const wipe = document.createElement('div'); wipe.className = 'wipe'; wipe.setAttribute('aria-hidden', 'true'); document.body.appendChild(wipe);
 // arriving: the wipe from the previous page lifts away
 if (!reduce && sessionStorage.getItem('cfz-wipe')) {

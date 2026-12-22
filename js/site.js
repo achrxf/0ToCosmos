@@ -1,5 +1,8 @@
 // ZERO TO COSMOS — shared behaviour: nav, reveals, glossary tips, guess-first, checks, progress, canvas stages.
 import { GLOSSARY } from './glossary.js';
+import { lessonDone } from './passport.js';
+import './search.js';
+import './listen.js';
 
 document.documentElement.classList.add('js');
 export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,7 +16,7 @@ export function markDone(id) {
   if (!id) return;
   const p = getProgress(); p[id] = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(p)); } catch {}
-  paintProgress();
+  paintProgress(); lessonDone(p);
 }
 function paintProgress() {
   const p = getProgress();
@@ -227,6 +230,9 @@ export function sup(n) { const m = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: 
 
 /* tiny seeded random for stable starfields */
 export function rng(seed = 1) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+
+/* offline copy and fresh files: the worker always asks the server first, so updates show at once */
+if ('serviceWorker' in navigator && (/\.github\.io$/.test(location.hostname) || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 
 function init() { initNav(); initReveal(); initTips(); initQuestions(); paintProgress(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

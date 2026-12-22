@@ -13,5 +13,6 @@ function filter() {
   cards.forEach(c => { const show = (ch === 'all' || c.dataset.ch === ch) && (!s || c.dataset.s.includes(s)); c.hidden = !show; if (show) n++; });
   empty.hidden = n > 0;
 }
+q.value = new URLSearchParams(location.search).get('q') || '';
 q.addEventListener('input', filter);
 bindSeg('#glCh', v => { ch = v; filter(); });

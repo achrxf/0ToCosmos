@@ -1,0 +1,57 @@
+<!--
+title: The gravity lab — Zero to Cosmos
+desc: A 3D gravity sandbox. Throw planets, stars and black holes onto a bending sheet of space and watch real gravity decide what happens.
+ch: gravity
+nav: lab
+css: css/play.css
+script: js/lab.js
+-->
+<section class="lab" aria-label="Gravity lab">
+  <div class="lab__gl" id="labGl"></div>
+  <div class="lab__top">
+    <h1>Gravity lab</h1>
+    <p id="labHint" class="lab__hint">Pick a body, then drag on the grid and let go to throw it.</p>
+  </div>
+  <div class="lab__side">
+    <div class="lab__tools" id="labTools" role="group" aria-label="What to throw">
+      <button data-k="moon" aria-pressed="false"><i style="--s:10px;--c:#c9c6bf"></i>Moon</button>
+      <button data-k="planet" aria-pressed="true"><i style="--s:16px;--c:#6fb0ff"></i>Planet</button>
+      <button data-k="giant" aria-pressed="false"><i style="--s:22px;--c:#e7c89f"></i>Giant</button>
+      <button data-k="star" aria-pressed="false"><i style="--s:28px;--c:#ffd479"></i>Star</button>
+      <button data-k="hole" aria-pressed="false"><i style="--s:24px;--c:#000;--b:#ff8a6b"></i>Black hole</button>
+      <button data-k="look" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M21 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>Turn view</button>
+    </div>
+    <ol class="lab__goals" id="labGoals" aria-label="Challenges"></ol>
+  </div>
+  <p class="lab__say" id="labSay" aria-live="polite"></p>
+  <div class="lab__bar">
+    <label class="sr-only" for="labPreset">Start from</label>
+    <select id="labPreset">
+      <option value="system">Small solar system</option>
+      <option value="empty">Empty space</option>
+      <option value="binary">Two suns</option>
+      <option value="eight">Figure of eight</option>
+      <option value="build">Build a solar system</option>
+      <option value="rings">Rings around a giant</option>
+      <option value="hole">Hungry black hole</option>
+      <option value="crash">Two galaxies meet</option>
+      <option value="chaos">Three-star chaos</option>
+    </select>
+    <button class="btn btn--sm btn--ghost" id="labPlay" aria-pressed="false">Pause</button>
+    <button class="btn btn--sm btn--ghost" id="labReset">Restart</button>
+    <button class="btn btn--sm btn--ghost" id="labUndo">Undo throw</button>
+    <div class="lab__speed"><label for="labSpeed">Speed</label><input type="range" id="labSpeed" min="0.1" max="3" step="0.05" value="1"></div>
+    <button class="btn btn--sm btn--ghost" id="labSheet" aria-pressed="true">Bent space</button>
+    <button class="btn btn--sm btn--ghost" id="labTrail" aria-pressed="true">Trails</button>
+    <button class="btn btn--sm btn--ghost" id="labShare">Copy link</button>
+  </div>
+</section>
+<section class="play-notes">
+  <h2>What is real here</h2>
+  <div>
+    <p>Every body pulls on every other body with Newton’s law: twice the mass pulls twice as hard, twice the distance pulls four times weaker. Nothing is scripted. If a system falls apart, gravity did it.</p>
+    <p>The sheet shows how deep the gravity well is at each spot. It is the famous rubber-sheet picture: a good way to see it, with one catch. Real things do not roll downhill on a sheet; space and time themselves are bent, in every direction.</p>
+    <p>Sizes, masses and speeds are squeezed so you can see everything at once. When two bodies touch they merge and keep their combined mass and motion. Black holes here swallow what gets close; real ones do the same, but are far smaller than drawn. In “Two galaxies meet”, the small dots feel gravity but are too light to pull back.</p>
+    <p><a class="btn" href="gravity.html">Learn the gravity behind it <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+</section>

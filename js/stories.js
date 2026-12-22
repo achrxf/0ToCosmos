@@ -1,3 +1,5 @@
+import { award, collect, collected } from './passport.js';
+import { listenButton } from './listen.js';
 import { bindSeg } from './site.js';
 import { STORIES, storyArt, STORY_COL } from './stories-data.js';
 
@@ -23,6 +25,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 
 let cur = 0;
+const hear = listenButton(() => { const s = STORIES[cur]; return [s.title, s.tell, ...s.body, s.twist].join('. ').replace(/<[^>]+>/g, ''); }, 'Listen to this story');
+if (hear) document.getElementById('dlgTitle').after(hear);
+function paintRead() { const r = collected('stories'); cards.forEach((c, i) => c.classList.toggle('read', r.includes(STORIES[i].id))); }
+paintRead();
 function fill(i) {
   cur = (i + STORIES.length) % STORIES.length; const s = STORIES[cur];
   dlg.style.setProperty('--sc', STORY_COL[s.ch]);
@@ -34,12 +40,14 @@ function fill(i) {
   document.getElementById('dlgTwist').textContent = s.twist;
   const ch = document.getElementById('dlgCh'); ch.href = CH_PAGE[s.ch]; ch.textContent = `Learn the science: ${CH_NAME[s.ch]}`;
   history.replaceState(null, '', '#' + s.id);
-  dlg.querySelector('.sdlg__inner').scrollTop = 0;
+  dlg.querySelector('.sdlg__inner').scrollTop = 0; hear?.stop();
+  award('story-1'); if (collect('stories', s.id).length >= STORIES.length) award('story-all'); paintRead();
 }
 function open(i) {
   const go = () => { fill(i); if (!dlg.open) dlg.showModal(); };
   if (document.startViewTransition && !dlg.open) document.startViewTransition(go); else go();
 }
+dlg.addEventListener('close', () => hear?.stop());
 function close() { dlg.close(); history.replaceState(null, '', location.pathname); }
 grid.addEventListener('click', e => { const b = e.target.closest('.scard'); if (b) open(+b.dataset.i); });
 document.getElementById('dlgClose').addEventListener('click', close);
@@ -54,3 +62,5 @@ bindSeg('#stFilter', v => cards.forEach(c => c.hidden = v !== 'all' && c.dataset
 
 const fromHash = STORIES.findIndex(s => '#' + s.id === location.hash);
 if (fromHash >= 0) setTimeout(() => open(fromHash), 300);
+
+addEventListener('hashchange', () => { const i = STORIES.findIndex(s => '#' + s.id === location.hash); if (i >= 0 && !(dlg.open && i === cur)) open(i); });

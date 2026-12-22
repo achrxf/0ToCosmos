@@ -1,0 +1,54 @@
+<!--
+title: Tonight’s sky — Zero to Cosmos
+desc: What you can see tonight from your city: the Moon and its phase, every bright planet and when to look, the next 30 nights, and the great eclipse of 2027.
+ch: light
+nav: tonight
+css: css/play.css
+script: js/tonight.js
+-->
+<header class="tn-head">
+  <div>
+    <h1>Tonight over <span id="tnCity">your city</span></h1>
+    <p id="tnLead" class="tn-lead"></p>
+    <label class="tn-pick"><span>Look from</span><select id="tnSel"></select></label>
+  </div>
+  <div class="tn-moon">
+    <canvas id="tnMoon" role="img" aria-label="Tonight’s Moon"></canvas>
+    <div><h2 id="tnPhase"></h2><p id="tnMoonTxt"></p><a class="btn btn--sm" href="sky.html?tour=moon">Find it in the 3D sky <span class="arrow" aria-hidden="true">→</span></a></div>
+  </div>
+</header>
+
+<section class="tn-chart" aria-labelledby="tnc-h">
+  <h2 id="tnc-h">Hour by hour</h2>
+  <p>How high each one climbs between sunset and sunrise. Anything above the line is up; higher is easier to see.</p>
+  <canvas id="tnChart" role="img" aria-label="Chart of the height of the Moon and planets through the night"></canvas>
+</section>
+
+<section class="tn-list" aria-labelledby="tnl-h">
+  <h2 id="tnl-h">What to look for</h2>
+  <div id="tnPlanets" class="tn-planets"></div>
+</section>
+
+<section class="tn-month" aria-labelledby="tnm-h">
+  <h2 id="tnm-h">The next 30 nights</h2>
+  <p>Dark nights around the New Moon are best for faint stars and the Milky Way.</p>
+  <ol id="tnMonth"></ol>
+</section>
+
+<section class="tn-ecl" aria-labelledby="tne-h" id="eclipse">
+  <canvas id="tnEcl" role="img" aria-label="The Moon sliding in front of the Sun"></canvas>
+  <div class="tn-ecl__t">
+    <h2 id="tne-h">The day the Sun goes dark</h2>
+    <p class="tn-ecl__d">Monday 2 August 2027</p>
+    <p id="tnEclCity" class="tn-ecl__city"></p>
+    <p>A total solar eclipse will cross southern Spain, northern Morocco, Algeria, Tunisia, Libya, Egypt and Arabia. In Tangier the Sun disappears for almost five minutes in the middle of the morning: stars come out, the air cools and birds go quiet. Near Luxor, in Egypt, it lasts over six minutes, the longest from land until the year 2114.</p>
+    <p class="tn-warn"><strong>Protect your eyes.</strong> Never look at the Sun without real eclipse glasses (marked ISO 12312-2), not even when 97% is covered. Sunglasses, smoked glass and phone cameras do not protect you. Only inside the path, and only during the minutes of total darkness, is it safe to look with bare eyes.</p>
+    <div class="controls"><div class="ctl"><label for="tnT">Slide the Moon</label><input type="range" id="tnT" min="0" max="1" step="0.002" value="0.3"><output for="tnT"></output></div></div>
+    <button class="btn" id="tnIcs">Add it to my calendar</button>
+  </div>
+</section>
+
+<section class="tn-next" aria-labelledby="tnn-h">
+  <h2 id="tnn-h">Coming up</h2>
+  <ul id="tnEvents"></ul>
+</section>

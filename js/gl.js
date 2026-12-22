@@ -10,6 +10,13 @@ export function bloom(renderer, scene, camera, { strength = 0.9, radius = 0.6, t
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   const pass = new UnrealBloomPass(new THREE.Vector2(size.x, size.y), strength, radius, threshold);
+  // the stock blur is cut off at one standard deviation, which draws faint squares around small bright stars: use a full bell curve
+  const wide = matchMedia('(pointer: fine)').matches;
+  pass.separableBlurMaterials.forEach((m, i) => {
+    const kr = (wide ? [6, 10, 13, 16, 19] : [5, 7, 9, 11, 13])[i], sigma = kr / 2.7, c = [];
+    for (let k = 0; k < kr; k++) c.push(0.39894 * Math.exp(-0.5 * k * k / (sigma * sigma)) / sigma);
+    m.defines.KERNEL_RADIUS = kr; m.uniforms.gaussianCoefficients.value = c; m.needsUpdate = true;
+  });
   composer.addPass(pass);
   composer.addPass(new OutputPass());
   return {

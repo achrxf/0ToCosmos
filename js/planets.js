@@ -169,7 +169,8 @@ export function imageTexture(file) { const t = loader.load(new URL('../img/' + f
 /* A soft round sprite texture for glows and star points */
 export function glowTexture(inner = 'rgba(255,255,255,1)', outer = 'rgba(255,255,255,0)') {
   const cv = document.createElement('canvas'); cv.width = cv.height = 128; const c = cv.getContext('2d');
-  const g = c.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, inner); g.addColorStop(0.25, inner.replace(/[\d.]+\)$/, '0.5)')); g.addColorStop(1, outer);
+  const g = c.createRadialGradient(64, 64, 0, 64, 64, 64); const a0 = +inner.match(/([\d.]+)\)$/)[1];
+  for (let k = 0; k <= 16; k++) { const x = k / 16, f = Math.pow(1 - x, 2.4) * (1 / (1 + 5 * x)) ; g.addColorStop(x, k === 16 ? outer : inner.replace(/[\d.]+\)$/, (a0 * f).toFixed(4) + ')')); }
   c.fillStyle = g; c.fillRect(0, 0, 128, 128);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }

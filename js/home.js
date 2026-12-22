@@ -1,3 +1,8 @@
+import { drawMoon, moonMap } from './moon-art.js';
+import { moon } from './ephem.js';
+import { homeCity } from './cities.js';
+import { stamps } from './passport.js';
+import { STAMPS } from './passport-data.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { sim, reduceMotion, COL, rng } from './site.js';
@@ -296,3 +301,12 @@ document.querySelectorAll('canvas[data-art]').forEach(cv => {
     [['Betelgeuse', 88.79, 7.41], ['Rigel', 78.63, -8.2], ['Sirius', 101.29, -16.72], ['Aldebaran', 68.98, 16.51], ['Procyon', 114.83, 5.22]].forEach(([n, ra, dec]) => { const [x, y] = P(ra, dec); ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.font = '500 13px "Red Hat Text", sans-serif'; ctx.fillText(n, x + 10, y + 4); });
   } });
 })();
+
+/* ---------- go and play: the live tiles ---------- */
+{ const cv = document.getElementById('playMoon');
+  if (cv) { const m = moon(new Date()), c = homeCity(); document.getElementById('playMoonText').textContent = `Right now the Moon is ${Math.round(m.lit * 100)}% lit and ${m.waxing ? 'growing' : 'shrinking'}. See which planets are up over ${c[0]}, and when to look.`;
+    new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect(); moonMap(map => drawMoon(cv, cv.clientWidth || 200, m, map, c[1] < 0)); }, { rootMargin: '300px' }).observe(cv); }
+  const got = stamps(), n = STAMPS.filter(s => got[s[0]]).length, d = document.getElementById('playDots'); if (d) { d.innerHTML = STAMPS.map(s => `<i class="${got[s[0]] ? 'on' : ''}"></i>`).join(''); if (n) document.getElementById('playPass').textContent = `${n} of ${STAMPS.length} stamps so far. ${n < STAMPS.length ? 'Which one is next?' : 'All of them. Extraordinary.'}`; }
+  const sc = document.getElementById('playScale'); // circles inside circles, each ten times wider than the last, zooming for ever
+  if (sc) sim(sc, { draw(x, w, h, t) { x.clearRect(0, 0, w, h); const cx = w / 2, cy = h, z = (reduceMotion ? 0.35 : t * 0.16) % 1; for (let k = 4; k >= -3; k--) { const r = Math.pow(10, (k - z) * 0.42) * w * 0.17; if (r > w * 3) continue; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fillStyle = ((k + Math.floor(reduceMotion ? 0 : t * 0.16)) & 1) ? '#9ae187' : '#000'; x.fill(); } } });
+}

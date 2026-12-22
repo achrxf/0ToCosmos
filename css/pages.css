@@ -87,3 +87,5 @@
 .quiz__opts button.right::before { content: "✓"; background: #000; color: var(--c-quantum); box-shadow: none; }
 .quiz__opts button.wrong::before { content: "✕"; background: #ff6b6b; color: #000; box-shadow: none; }
 .quiz__opts button:disabled:not(.right):not(.wrong) { opacity: 0.55; }
+.scard.read .scard__strip .r1 span:last-child::after { content: "  ✓ read"; font-weight: 700; }
+.sdlg .listen { background: var(--sc); color: #000; margin-top: -12px; }

@@ -1,3 +1,4 @@
+import { award } from './passport.js';
 import { bindSeg } from './site.js';
 
 // [chapter, question, [options], index of the right one, why]
@@ -99,11 +100,11 @@ function render() {
 }
 function finish() {
   const b = best(); if (b[topic] == null || score > b[topic]) { b[topic] = score; try { localStorage.setItem(BEST, JSON.stringify(b)); } catch {} }
-  showBest();
-  const msg = score === 10 ? 'Perfect. You could teach this.' : score >= 7 ? 'Excellent. A couple to revisit.' : score >= 4 ? 'Good start. The lessons will fill the gaps.' : 'Everyone starts at zero. Try a chapter, then come back.';
+  showBest(); if (score >= 7) award('quiz-7'); if (score === 10) award('quiz-10');
+  const msg = score === set.length ? 'Perfect. You could teach this.' : score >= 7 ? 'Excellent. A couple to revisit.' : score >= 4 ? 'Good start. The lessons will fill the gaps.' : 'Everyone starts at zero. Try a chapter, then come back.';
   swap(`<div class="quiz__bar"><i style="transform:scaleX(1)"></i></div>
     <p class="quiz__meta"><span>Finished</span></p>
-    <p class="quiz__score">${score}/10</p>
+    <p class="quiz__score">${score}/${set.length}</p>
     <p style="font-size:var(--step-lead);font-weight:500">${msg}</p>
     <div class="quiz__next"><button class="btn" id="qAgain">New set of questions</button>${wrong.length ? '<button class="btn btn--ghost" id="qWrong">Retry the ones I missed</button>' : ''}</div>`);
   setTimeout(() => {

@@ -7,6 +7,8 @@ import { STARS, NAMES, CONS, LINES } from './sky-data.js';
 import { INFO } from './sky-stars.js';
 import { bloom, bvToTemp, tempToRGB } from './gl.js';
 import { reduceMotion } from './site.js';
+import { CITIES, homeCity, saveCity } from './cities.js';
+import { award } from './passport.js';
 import { sun as sunPos, moon as moonPos, planet as planetPos } from './ephem.js';
 import { planetMaterial, glowTexture } from './planets.js';
 
@@ -160,16 +162,7 @@ const state = {
   fly: 0, tFly: 0, lines: true, names: true, milky: true, sel: -1, hover: -1, hiCons: [],
   timeOffset: 0, playing: false, city: null, interacted: false,
 };
-const CITIES = [
-  ['Casablanca', 33.57, -7.59, 'Africa/Casablanca'], ['London', 51.51, -0.13, 'Europe/London'], ['Oslo', 59.91, 10.75, 'Europe/Oslo'], ['Paris', 48.86, 2.35, 'Europe/Paris'],
-  ['Madrid', 40.42, -3.70, 'Europe/Madrid'], ['Berlin', 52.52, 13.40, 'Europe/Berlin'], ['Cairo', 30.04, 31.24, 'Africa/Cairo'], ['Dubai', 25.20, 55.27, 'Asia/Dubai'],
-  ['Mumbai', 19.08, 72.88, 'Asia/Kolkata'], ['Singapore', 1.35, 103.82, 'Asia/Singapore'], ['Tokyo', 35.68, 139.69, 'Asia/Tokyo'], ['Sydney', -33.87, 151.21, 'Australia/Sydney'],
-  ['Cape Town', -33.92, 18.42, 'Africa/Johannesburg'], ['Nairobi', -1.29, 36.82, 'Africa/Nairobi'], ['Rio de Janeiro', -22.91, -43.17, 'America/Sao_Paulo'], ['New York', 40.71, -74.01, 'America/New_York'],
-  ['Los Angeles', 34.05, -118.24, 'America/Los_Angeles'], ['Mexico City', 19.43, -99.13, 'America/Mexico_City'], ['Reykjavik', 64.15, -21.94, 'Atlantic/Reykjavik'], ['North Pole', 90, 0, 'UTC'], ['Equator (Quito)', -0.18, -78.47, 'America/Guayaquil'],
-];
-const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return ''; } })();
-const real = CITIES.filter(c => c[3] !== 'UTC');
-state.city = real.find(c => c[3] === tz) || real.find(c => tz && c[3].split('/')[0] === tz.split('/')[0] && tz.includes('/')) || CITIES[1];
+state.city = homeCity();
 const citySel = $('skyCity');
 citySel.innerHTML = CITIES.map((c, i) => `<option value="${i}" ${c === state.city ? 'selected' : ''}>${c[0]}</option>`).join('');
 
@@ -427,7 +420,7 @@ function setMode(m) {
   const prev = state.mode; state.mode = m;
   if (m === 'fly' || prev === 'fly') {
     const on = m === 'fly';
-    (flyMod ? Promise.resolve(flyMod) : import('./fly.js').then(mod => (flyMod = mod))).then(mod => mod.setActive(state.mode === 'fly', document.querySelector('.sky')));
+    (flyMod ? Promise.resolve(flyMod) : import('./fly.js').then(mod => (flyMod = mod))).then(mod => mod.setActive(state.mode === 'fly', document.querySelector('.sky'), new URLSearchParams(location.search).get('fly')));
     if (on) { if (prev === 'space') leaveSpace(); ground.visible = false; document.querySelectorAll('#skyMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === m)); document.querySelector('.sky').dataset.mode = m; closeCard(); $('tourBox').hidden = true; return; }
   }
   document.querySelectorAll('#skyMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === m));
@@ -487,7 +480,7 @@ document.querySelectorAll('#skyMode button').forEach(b => b.addEventListener('cl
 /* ---------------- toggles, time, city, search ---------------- */
 const tog = (id, key, fn) => { const b = $(id); b.addEventListener('click', () => { state[key] = !state[key]; b.setAttribute('aria-pressed', state[key]); fn && fn(); }); };
 tog('tLines', 'lines'); tog('tNames', 'names'); tog('tMilky', 'milky');
-citySel.addEventListener('change', () => { state.city = CITIES[+citySel.value]; });
+citySel.addEventListener('change', () => { state.city = CITIES[+citySel.value]; saveCity(state.city[0]); });
 const tSlider = $('skyTime');
 tSlider.addEventListener('input', () => { state.timeOffset = +tSlider.value * 3600e3 + baseOffset; state.playing = false; $('skyPlay').setAttribute('aria-pressed', false); });
 const baseOffset = state.timeOffset;
@@ -502,6 +495,7 @@ $('skyList').innerHTML = searchList.map(([n]) => `<option value="${n}">`).join('
 $('skySearch').addEventListener('change', e => {
   const q = e.target.value.trim().toLowerCase(); const hit = searchList.find(([n]) => n.toLowerCase() === q) || searchList.find(([n]) => n.toLowerCase().startsWith(q));
   if (!hit) return;
+  if (hit[1] === 'b' && hit[2] === 'moon') award('moon-look');
   if (hit[1] === 'b') { if (state.mode === 'space') setMode('city'); setTimeout(() => selectBody(hit[2], true), state.mode === 'space' ? 2800 : 0); e.target.value = ''; e.target.blur(); return; }
   if (hit[1] === 's') { if (state.mode === 'space') { select(hit[2]); flyTo(hit[2]); } else { ensureVisible(worldDirOfStar(hit[2])); select(hit[2], true); } }
   else { const c = CONS[hit[2]]; state.hiCons = [hit[2]]; applyHi(); if (state.mode !== 'space') { ensureVisible(worldDirOfRaDec(c.ra, c.dec)); lookAtDir(worldDirOfRaDec(c.ra, c.dec), 55); } }
@@ -524,6 +518,7 @@ const TOURS = {
   space: { cons: ['Ori'], fly: 26311, text: 'Now leave Earth and fly towards Orion. Watch the belt come apart: the three stars that look like a neat row are actually hundreds of light-years apart. Constellations are only patterns from where we happen to stand.' },
 };
 document.querySelectorAll('[data-tour]').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.tour === 'moon') award('moon-look'); if (b.dataset.tour === 'belt') award('belt-tour');
   if (b.dataset.tour === 'moon') { firstTouch(); document.querySelectorAll('[data-tour]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('tourBox').hidden = true; if (state.mode === 'space') setMode('city'); setTimeout(() => selectBody('moon', true), state.mode === 'space' ? 2800 : 50); return; }
   const t = TOURS[b.dataset.tour]; firstTouch();
   document.querySelectorAll('[data-tour]').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -593,6 +588,9 @@ function loop(now) {
   raf = visible ? requestAnimationFrame(loop) : 0;
 }
 raf = requestAnimationFrame(loop);
-setMode('city');
+const q = new URLSearchParams(location.search);
+setMode(q.has('fly') ? 'fly' : 'city');
+if (q.has('tour')) setTimeout(() => document.querySelector(`[data-tour="${CSS.escape(q.get('tour'))}"]`)?.click(), 600);
+if (q.has('find')) setTimeout(() => { const k = q.get('find'); if (BODY_KEYS.includes(k)) selectBody(k, true); }, 600);
 $('skyClock').textContent = timeLabel();
 if (state.timeOffset) toast(`It is daytime in ${state.city[0]}, so this is tonight’s sky at 22:00.`);
