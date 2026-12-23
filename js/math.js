@@ -35,7 +35,7 @@ initHero('math');
   let e = 0, playing = false;
   const s = sim(cv, { animate: true, draw(ctx, w, h, t, dt) {
     if (playing) { e += dt * 2.6; if (e >= 27) { e = 27; playing = false; } slider.value = e; slider.dispatchEvent(new Event('input')); }
-    ctx.fillStyle = '#0d0d0d'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#0e0e10'; ctx.fillRect(0, 0, w, h);
     const R0 = w * 0.3, cx = w / 2, cy = h / 2;
     let best = null, bd = 99;
     OBJ.forEach(([size, name], i) => {
@@ -44,11 +44,11 @@ initHero('math');
       if (r < 1.5 || r > w * 2) return;
       ctx.globalAlpha = 0.16; ctx.fillStyle = cols[i % cols.length]; ctx.beginPath(); ctx.arc(cx, cy + R0 / 2 - r, r, 0, 7); ctx.fill();
       ctx.globalAlpha = 1; ctx.strokeStyle = cols[i % cols.length]; ctx.lineWidth = 2.5; ctx.stroke();
-      if (r > 10 && r < w * 0.6) { ctx.fillStyle = '#fff'; ctx.font = '500 14px "Red Hat Text", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(name, cx, cy + R0 / 2 - 2 * r - 8); }
+      if (r > 10 && r < w * 0.6) { ctx.fillStyle = '#fff'; ctx.font = '500 14px "Inter Variable", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(name, cx, cy + R0 / 2 - 2 * r - 8); }
     });
     // ruler showing the current scale
     ctx.fillStyle = '#fff'; ctx.fillRect(cx - R0 / 2, h - 34, R0, 6);
-    ctx.font = '700 16px "Red Hat Text", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(`this bar = ${scaleName(e)}`, cx, h - 44);
+    ctx.font = '700 16px "Inter Variable", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(`this bar = ${scaleName(e)}`, cx, h - 44);
     if (best !== null) cap.innerHTML = `<strong>${OBJ[best][1]}.</strong> ${OBJ[best][2]}`;
   } });
   const slider = bindRange('pow', v => `10${sup(Math.round(v))} m`, v => { e = v; s.redraw(); });
@@ -67,7 +67,7 @@ initHero('math');
   let mode = 'roll', size = 0.7, sides = 6, t0 = performance.now() / 1000;
   const easeInOut = x => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
   const s = sim(cv, { draw(ctx, w, h) {
-    ctx.fillStyle = '#0d0d0d'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#0e0e10'; ctx.fillRect(0, 0, w, h);
     if (mode === 'roll') {
       const d = Math.min(h * 0.5, (w - 60) / 3.9) * size, r = d / 2, x0 = 30, ground = h * 0.78;
       const T = Math.min(1, (performance.now() / 1000 - t0) / 3.2), th = (reduceMotion ? 1 : easeInOut(T)) * Math.PI * 2;
@@ -76,7 +76,7 @@ initHero('math');
       for (let k = 1; k <= 4; k++) {
         const x = x0 + d * k; if (x > w - 10) break;
         ctx.fillStyle = '#444'; ctx.fillRect(x - 1.5, ground, 3, 18);
-        ctx.fillStyle = '#a3a3a3'; ctx.font = '500 14px "Red Hat Text", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(`${k} width${k > 1 ? 's' : ''}`, x, ground + 36);
+        ctx.fillStyle = '#a1a1a6'; ctx.font = '500 14px "Inter Variable", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(`${k} width${k > 1 ? 's' : ''}`, x, ground + 36);
       }
       ctx.fillStyle = '#333'; ctx.fillRect(0, ground, w, 4);
       ctx.fillStyle = COL.math; ctx.fillRect(x0, ground - 2, r * th, 8);
@@ -91,7 +91,7 @@ initHero('math');
       if (T < 1) requestAnimationFrame(() => s.redraw());
     } else {
       const cx = w / 2, cy = h / 2, R = h * 0.4, n = sides;
-      ctx.fillStyle = 'rgba(243,234,122,0.12)'; poly(ctx, cx, cy, R / Math.cos(Math.PI / n), n); ctx.fill();
+      ctx.fillStyle = 'rgba(255, 209, 92,0.12)'; poly(ctx, cx, cy, R / Math.cos(Math.PI / n), n); ctx.fill();
       ctx.strokeStyle = COL.light; ctx.lineWidth = 3; poly(ctx, cx, cy, R / Math.cos(Math.PI / n), n); ctx.stroke();
       ctx.strokeStyle = COL.math; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
       ctx.strokeStyle = COL.space; ctx.lineWidth = 3; poly(ctx, cx, cy, R, n); ctx.stroke();
@@ -113,7 +113,7 @@ initHero('math');
   let w0 = 1, size = 0.8, th = 0;
   sim(cv, { draw(ctx, w, h, t, dt) {
     th += dt * w0 * 2;
-    ctx.fillStyle = '#0d0d0d'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#0e0e10'; ctx.fillRect(0, 0, w, h);
     const R = h * 0.36 * size, cx = h * 0.42, cy = h / 2, penX = cx + h * 0.42, v = 90;
     ctx.fillStyle = '#2a2a2a'; ctx.fillRect(penX, cy - 1, w - penX, 2);
     ctx.strokeStyle = '#444'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
@@ -136,11 +136,11 @@ initHero('math');
   let mode = 'line', a = 1, b = 1, px = 2, drag = false;
   const f = x => mode === 'line' ? a * x + b : mode === 'sq' ? a * x * x / 3 + b : b + a * 3 * Math.sin(x);
   const s = sim(cv, { animate: false, draw(ctx, w, h) {
-    ctx.fillStyle = '#0d0d0d'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#0e0e10'; ctx.fillRect(0, 0, w, h);
     const U = w / 20, X = x => w / 2 + x * U, Y = y => h / 2 - y * U;
     ctx.fillStyle = '#1c1c1c'; for (let i = -10; i <= 10; i++) { ctx.fillRect(X(i), 0, 1, h); ctx.fillRect(0, Y(i), w, 1); }
     ctx.fillStyle = '#555'; ctx.fillRect(X(0) - 1, 0, 3, h); ctx.fillRect(0, Y(0) - 1, w, 3);
-    ctx.fillStyle = '#a3a3a3'; ctx.font = '500 13px "Red Hat Text", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#a1a1a6'; ctx.font = '500 13px "Inter Variable", sans-serif'; ctx.textAlign = 'center';
     for (let i = -8; i <= 8; i += 2) if (i) { ctx.fillText(i, X(i), Y(0) + 18); ctx.fillText(i, X(0) - 14, Y(i) + 4); }
     ctx.fillText('x', w - 12, Y(0) - 10); ctx.fillText('y', X(0) + 14, 16);
     ctx.strokeStyle = COL.math; ctx.lineWidth = 4; ctx.beginPath();
@@ -170,7 +170,7 @@ initHero('math');
   const short = v => { const s = v.toString(); if (s.length <= 7) return Number(v).toLocaleString('en-US'); return `${s[0]}.${s[1]}×10${sup(s.length - 1)}`; };
   const s = sim(cv, { animate: true, draw(ctx, w, h, t, dt) {
     if (running) { acc += dt; if (acc > 0.14) { acc = 0; if (n < 64) { n++; paintText(); } else running = false; } }
-    ctx.fillStyle = '#0d0d0d'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#0e0e10'; ctx.fillRect(0, 0, w, h);
     const m = 12, S = (w - m * 2) / 8;
     for (let i = 0; i < 64; i++) {
       const r = Math.floor(i / 8), c = i % 8, x = m + c * S, y = m + r * S;
@@ -178,7 +178,7 @@ initHero('math');
       if (i < n) {
         const f = (i + 1) / 64; ctx.globalAlpha = 0.25 + f * 0.75; ctx.fillStyle = COL.math;
         const k = Math.max(0.18, Math.min(1, (i + 1) / 64 * 1.1)); ctx.fillRect(x + S * (1 - k) / 2, y + S * (1 - k) / 2, S * k, S * k); ctx.globalAlpha = 1;
-        ctx.fillStyle = i + 1 > 20 ? '#000' : '#fff'; ctx.font = `700 ${Math.max(10, S * 0.2)}px "Red Hat Text", sans-serif`; ctx.textAlign = 'center';
+        ctx.fillStyle = i + 1 > 20 ? '#000' : '#fff'; ctx.font = `700 ${Math.max(10, S * 0.2)}px "Inter Variable", sans-serif`; ctx.textAlign = 'center';
         ctx.fillText(short(big(i + 1)), x + S / 2, y + S / 2 + S * 0.07);
       }
     }
@@ -209,7 +209,7 @@ initHero('math');
   let N = 1, shown = 1;
   sim(cv, { draw(ctx, w, h, t, dt) {
     shown += (N - shown) * Math.min(1, dt * 6);
-    ctx.fillStyle = '#0d0d0d'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#0e0e10'; ctx.fillRect(0, 0, w, h);
     const bx = 24, bw = w - 48, by = 34, bh = 56;
     ctx.fillStyle = '#262626'; ctx.fillRect(bx, by, bw, bh);
     let x = 0;
@@ -217,17 +217,17 @@ initHero('math');
       const piece = Math.pow(0.5, k) * bw * Math.min(1, shown - k + 1);
       ctx.fillStyle = k % 2 ? COL.math : '#fff'; ctx.fillRect(bx + x, by, piece, bh); x += piece;
     }
-    ctx.fillStyle = '#fff'; ctx.font = '500 14px "Red Hat Text", sans-serif'; ctx.textAlign = 'left'; ctx.fillText('0', bx, by + bh + 20); ctx.textAlign = 'right'; ctx.fillText('1', bx + bw, by + bh + 20);
+    ctx.fillStyle = '#fff'; ctx.font = '500 14px "Inter Variable", sans-serif'; ctx.textAlign = 'left'; ctx.fillText('0', bx, by + bh + 20); ctx.textAlign = 'right'; ctx.fillText('1', bx + bw, by + bh + 20);
     // the race
     const ty = h * 0.72, L = w - 48, sc = L / 2.05;
     ctx.fillStyle = '#262626'; ctx.fillRect(24, ty, L, 6);
     const ach = 2 - Math.pow(0.5, shown - 1), tor = 2 - Math.pow(0.5, shown);
     ctx.fillStyle = COL.quantum; ctx.beginPath(); ctx.ellipse(24 + tor * sc, ty - 14, 18, 11, 0, Math.PI, 0); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(24 + ach * sc, ty - 22, 10, 0, 7); ctx.fill(); ctx.fillRect(24 + ach * sc - 3, ty - 14, 6, 14);
-    ctx.font = '500 14px "Red Hat Text", sans-serif'; ctx.textAlign = 'center';
+    ctx.font = '500 14px "Inter Variable", sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('Achilles', 24 + ach * sc, ty + 30); ctx.fillStyle = COL.quantum; ctx.fillText('tortoise', 24 + tor * sc, ty - 34);
     ctx.fillStyle = COL.motion; ctx.fillRect(24 + 2 * sc - 2, ty - 40, 4, 52);
-    ctx.fillStyle = '#a3a3a3'; ctx.fillText('they meet here', 24 + 2 * sc - 40, ty + 52);
+    ctx.fillStyle = '#a1a1a6'; ctx.fillText('they meet here', 24 + 2 * sc - 40, ty + 52);
   } });
   bindRange('infN', v => v, v => {
     N = v; const gap = Math.pow(0.5, v);
@@ -241,12 +241,12 @@ initHero('math');
   const cv = document.getElementById('vecCv');
   let A = { x: 0, y: 3 }, B = { x: 4, y: 0 }, drag = null, hinted = false, gU = 1, gO = { x: 0, y: 0 };
   const s = sim(cv, { draw(ctx, w, h, t) {
-    ctx.fillStyle = '#0d0d0d'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#0e0e10'; ctx.fillRect(0, 0, w, h);
     const U = Math.min(w, h) / 10, O = { x: w * 0.16, y: h * 0.86 }, P = v => ({ x: O.x + v.x * U, y: O.y - v.y * U });
-    ctx.fillStyle = 'rgba(147,241,247,0.10)'; ctx.fillRect(0, h * 0.12, w, h * 0.7);
+    ctx.fillStyle = 'rgba(111, 214, 255,0.10)'; ctx.fillRect(0, h * 0.12, w, h * 0.7);
     ctx.fillStyle = '#2b4a2b'; ctx.fillRect(0, h * 0.82, w, h * 0.18); ctx.fillRect(0, 0, w, h * 0.12);
     // current ripples
-    ctx.strokeStyle = 'rgba(147,241,247,0.35)'; ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(111, 214, 255,0.35)'; ctx.lineWidth = 2;
     for (let i = 0; i < 18; i++) { const yy = h * 0.16 + (i % 6) * h * 0.11, xx = ((i * 97 + t * 40 * Math.max(0.3, Math.abs(B.x))) % (w + 60)) - 30; ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx + 24, yy); ctx.stroke(); }
     const pa = P(A), pc = P({ x: A.x + B.x, y: A.y + B.y });
     arrowTo(ctx, O.x, O.y, pc.x, pc.y, '#fff', 5);

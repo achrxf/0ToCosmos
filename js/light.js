@@ -1,9 +1,9 @@
 import { sim, bindRange, bindSeg, COL, sup, reduceMotion } from './site.js';
 import { initHero } from './heroes.js';
-import { label, text } from './draw.js';
+import { label, text, globe } from './draw.js';
 
 initHero('light');
-const BG = '#0d0d0d';
+const BG = '#0e0e10';
 
 /* ---------- 1. waves ---------- */
 {
@@ -21,10 +21,10 @@ const BG = '#0d0d0d';
         if (special) { ctx.fillStyle = '#333'; ctx.fillRect(x0 - 1, cy - A - 10, 2, A * 2 + 20); }
       } else {
         const x = x0 - s * amp * 18;
-        for (let k = 0; k < 9; k++) { ctx.fillStyle = special && k === 4 ? COL.motion : 'rgba(147,241,247,0.8)'; ctx.fillRect(x - 2, cy - h * 0.32 + k * h * 0.08, special && k === 4 ? 8 : 4, special && k === 4 ? 8 : 4); }
+        for (let k = 0; k < 9; k++) { ctx.fillStyle = special && k === 4 ? COL.motion : 'rgba(111, 214, 255,0.8)'; ctx.fillRect(x - 2, cy - h * 0.32 + k * h * 0.08, special && k === 4 ? 8 : 4, special && k === 4 ? 8 : 4); }
       }
     }
-    text(ctx, mode === 't' ? 'The orange bead only moves up and down.' : 'Each air layer only shuffles back and forth.', 20, 28, { c: '#a3a3a3', size: 13 });
+    text(ctx, mode === 't' ? 'The orange bead only moves up and down.' : 'Each air layer only shuffles back and forth.', 20, 28, { c: '#a1a1a6', size: 13 });
   } });
   const f = () => { document.getElementById('wvF').textContent = (speed * 0.25 / lam).toFixed(2) + ' crests per second'; };
   bindSeg('#wvMode', v => mode = v);
@@ -36,13 +36,13 @@ const BG = '#0d0d0d';
 {
   const cv = document.getElementById('specCv'), cap = document.getElementById('spCap');
   const BANDS = [
-    [-14, -11, 'Gamma rays', '#b9c8ff', 'From exploding stars, lightning and radioactive atoms. The most energetic light of all.'],
-    [-11, -8, 'X-rays', '#93f1f7', 'Pass through skin but not bone, which is why hospitals use them. Hot gas around black holes glows in X-rays.'],
+    [-14, -11, 'Gamma rays', '#9d97ff', 'From exploding stars, lightning and radioactive atoms. The most energetic light of all.'],
+    [-11, -8, 'X-rays', '#6fd6ff', 'Pass through skin but not bone, which is why hospitals use them. Hot gas around black holes glows in X-rays.'],
     [-8, Math.log10(3.8e-7), 'Ultraviolet', '#c9a0ff', 'Gives you sunburn. Bees can see some of it; flowers have patterns only in ultraviolet.'],
     [Math.log10(3.8e-7), Math.log10(7e-7), 'Visible light', '#ffffff', 'The tiny slice our eyes evolved to see, because the Sun is brightest here.'],
-    [Math.log10(7e-7), -3, 'Infrared', '#ff8a6b', 'Felt as heat. TV remotes, night-vision cameras and the James Webb Space Telescope use it.'],
-    [-3, -0.5, 'Microwaves', '#fbb65c', 'Heat food and carry Wi-Fi and phone signals. The afterglow of the Big Bang is microwaves too.'],
-    [-0.5, 4, 'Radio', '#f3ea7a', 'Waves from centimetres to kilometres long. Radio, TV, and the hiss of distant galaxies.'],
+    [Math.log10(7e-7), -3, 'Infrared', '#ff7a55', 'Felt as heat. TV remotes, night-vision cameras and the James Webb Space Telescope use it.'],
+    [-3, -0.5, 'Microwaves', '#ff9f45', 'Heat food and carry Wi-Fi and phone signals. The afterglow of the Big Bang is microwaves too.'],
+    [-0.5, 4, 'Radio', '#ffd15c', 'Waves from centimetres to kilometres long. Radio, TV, and the hiss of distant galaxies.'],
   ];
   let L = -6.3;
   const visCol = nm => { // rough wavelength to colour
@@ -57,7 +57,7 @@ const BG = '#0d0d0d';
       const x0 = x(Math.max(a, -12)), x1 = x(Math.min(b, 3));
       if (n === 'Visible light') { for (let px = x0; px < x1; px++) { ctx.fillStyle = visCol(380 + (px - x0) / (x1 - x0) * 320); ctx.fillRect(px, by, 1, bh); } }
       else { ctx.fillStyle = c; ctx.globalAlpha = 0.25; ctx.fillRect(x0, by, x1 - x0, bh); ctx.globalAlpha = 1; }
-      text(ctx, n, (x0 + x1) / 2, by + bh + 20, { c: '#a3a3a3', size: 12, align: 'center' });
+      text(ctx, n, (x0 + x1) / 2, by + bh + 20, { c: '#a1a1a6', size: 12, align: 'center' });
     });
     const band = BANDS.find(([a, b]) => L >= a && L < b);
     const mx = x(L); ctx.fillStyle = '#fff'; ctx.fillRect(mx - 2, by - 10, 4, bh + 20);
@@ -90,8 +90,8 @@ const BG = '#0d0d0d';
     ctx.fillStyle = BG; ctx.fillRect(0, 0, w, h);
     const d = D[k], x0 = 60, x1 = w - 60, cy = h * 0.5;
     for (let i = 0; i < 70; i++) { ctx.fillStyle = '#fff'; ctx.globalAlpha = 0.25; ctx.fillRect((i * 191) % w, (i * 83) % h, 1.5, 1.5); } ctx.globalAlpha = 1;
-    ctx.fillStyle = '#1f5fb0'; ctx.beginPath(); ctx.arc(x0, cy, 26, 0, 7); ctx.fill();
-    ctx.fillStyle = d[4]; ctx.beginPath(); ctx.arc(x1, cy, k === 0 ? 26 : 20, 0, 7); ctx.fill();
+    globe(ctx, 'earth', x0, cy, 26, { lon: -15 });
+    { const g = ['earth', 'moon', 'sun', 'mars', 'neptune'][k]; if (g) globe(ctx, g, x1, cy, k === 1 ? 16 : 26, { shade: g !== 'sun', back: d[4] }); else { ctx.fillStyle = d[4]; ctx.beginPath(); ctx.arc(x1, cy, 14, 0, 7); ctx.fill(); } }
     text(ctx, 'Earth', x0, cy + 50, { c: '#fff', size: 13, align: 'center' }); text(ctx, d[2], x1, cy + 50, { c: '#fff', size: 13, align: 'center' });
     ctx.fillStyle = '#222'; ctx.fillRect(x0 + 30, cy - 2, x1 - x0 - 54, 4);
     if (start !== null) {
@@ -134,7 +134,7 @@ const BG = '#0d0d0d';
     octx.putImageData(img, 0, 0);
     ctx.imageSmoothingEnabled = true; ctx.drawImage(off, 0, 0, w * 0.9, h);
     ctx.fillStyle = '#000'; ctx.fillRect(w * 0.9, 0, w * 0.1, h);
-    for (let j = 0; j < GH; j++) { ctx.fillStyle = `rgba(147,241,247,${scr[j]})`; ctx.fillRect(w * 0.92, j / GH * h, w * 0.06, h / GH + 1); }
+    for (let j = 0; j < GH; j++) { ctx.fillStyle = `rgba(111, 214, 255,${scr[j]})`; ctx.fillRect(w * 0.92, j / GH * h, w * 0.06, h / GH + 1); }
     [s1, s2].forEach(s => { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s[0] * w * 0.9, s[1] * h, 6, 0, 7); ctx.fill(); });
   } });
   bindRange('ifD', v => Math.round(v * 100) + '%', v => gap = v);
@@ -164,7 +164,7 @@ const BG = '#0d0d0d';
     // moving clock: drawn travelling across the right part, leaving its zig-zag path
     const span = w * 0.62, x0 = w * 0.34, cyc = 4; // the clock crosses the panel in `cyc` of its own ticks
     const pos = ((ticksB + pb) % cyc) / cyc, cx = x0 + pos * span;
-    ctx.strokeStyle = 'rgba(147,241,247,0.35)'; ctx.lineWidth = 2; ctx.beginPath();
+    ctx.strokeStyle = 'rgba(111, 214, 255,0.35)'; ctx.lineWidth = 2; ctx.beginPath();
     const n0 = Math.floor((ticksB + pb) / cyc) * cyc;
     for (let s = n0; s <= ticksB + pb; s += 0.02) { const pp = s % 1, f = pp < 0.5 ? pp * 2 : (1 - pp) * 2; const X = x0 + ((s - n0) / cyc) * span, Y = h * 0.12 + Lh - f * Lh + 3; s === n0 ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y); }
     if (beta > 0.01) ctx.stroke();
@@ -203,7 +203,7 @@ const BG = '#0d0d0d';
       ctx.fillStyle = me ? c : '#262626'; ctx.fillRect(x0, y + 4, L, rh - 22);
       if (!me) { ctx.fillStyle = c; ctx.fillRect(x0, y + 4, 6, rh - 22); }
       text(ctx, n, x0 + 14, y + rh / 2 - 2, { c: me ? '#000' : '#fff', size: 13, weight: 700 });
-      text(ctx, fmtJ(v), x0 + L + 8 > w - 120 ? w - 24 : x0 + L + 8, y + rh / 2 - 2, { c: me && x0 + L + 8 > w - 120 ? '#000' : '#a3a3a3', size: 12, align: x0 + L + 8 > w - 120 ? 'right' : 'left' });
+      text(ctx, fmtJ(v), x0 + L + 8 > w - 120 ? w - 24 : x0 + L + 8, y + rh / 2 - 2, { c: me && x0 + L + 8 > w - 120 ? '#000' : '#a1a1a6', size: 12, align: x0 + L + 8 > w - 120 ? 'right' : 'left' });
     });
     const homes = E / 3.8e10;
     cap.innerHTML = `<strong>${fmtJ(E)}</strong>. ${homes >= 1 ? `Enough to power about ${homes < 10 ? homes.toFixed(1) : Math.round(homes).toLocaleString('en-US')} homes for a year.` : `That would power one home for about ${(homes * 365 * 24).toFixed(homes * 365 * 24 < 10 ? 1 : 0)} hours.`}`;
@@ -221,7 +221,7 @@ const BG = '#0d0d0d';
     [499, 'The Sun', COL.math, 'The sunlight on your skin left the Sun about 8 minutes ago.'],
     [2600, 'Jupiter', COL.motion, 'Jupiter as it was roughly 35 to 52 minutes ago, depending on where it is in its orbit.'],
     [4.24 * 3.156e7, 'Proxima Centauri', '#ff6b6b', `The nearest star, as it was 4.2 years ago: its light set off around ${year - 4}.`],
-    [550 * 3.156e7, 'Betelgeuse', '#ff8a6b', `A red supergiant in Orion, roughly 550 light-years away (the distance is uncertain). Its light left around the year ${year - 550}. It will explode one day; it may even have done so already.`],
+    [550 * 3.156e7, 'Betelgeuse', '#ff7a55', `A red supergiant in Orion, roughly 550 light-years away (the distance is uncertain). Its light left around the year ${year - 550}. It will explode one day; it may even have done so already.`],
     [26000 * 3.156e7, 'Centre of the Milky Way', COL.space, 'The heart of our galaxy, with its giant black hole: light from 26,000 years ago, during the last ice age.'],
     [2.5e6 * 3.156e7, 'Andromeda galaxy', COL.gravity, 'The most distant thing you can see with your bare eyes: light that left 2.5 million years ago, before our species existed.'],
     [1.3e10 * 3.156e7, 'The first galaxies', COL.quantum, 'The James Webb Space Telescope sees galaxies as they were over 13 billion years ago, when the universe was young.'],

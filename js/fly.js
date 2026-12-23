@@ -31,7 +31,7 @@ const BODY = {
 };
 Object.assign(BODY, Object.fromEntries(Object.entries(MOONS).map(([k, m]) => [k, { n: m.n, r: m.r, kind: m.kind, day: m.day, fact: m.fact }])));
 const TILT = { mercury: 0.03, venus: 177.4, earth: 23.44, mars: 25.19, jupiter: 3.13, saturn: 26.73, uranus: 97.77, neptune: 28.32, moon: 6.7, sun: 7.25 };
-const ORBIT_COL = { mercury: '#b8a99a', venus: '#e8cf9a', earth: '#7fb6ff', mars: '#ff8a6b', jupiter: '#e7c89f', saturn: '#e9d38c', uranus: '#9ae6f0', neptune: '#7d9cff' };
+const ORBIT_COL = { mercury: '#b8a99a', venus: '#e8cf9a', earth: '#7fb6ff', mars: '#ff7a55', jupiter: '#e7c89f', saturn: '#e9d38c', uranus: '#9ae6f0', neptune: '#7d9cff' };
 
 let started = false, active = false;
 let jump = null, jumped = false;

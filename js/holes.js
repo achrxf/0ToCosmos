@@ -3,9 +3,9 @@ import { sim, bindRange, bindSeg, COL, sup, reduceMotion } from './site.js';
 import { stage3d, dotTexture } from './heroes.js';
 import { imageTexture, skyDome } from './planets.js';
 import { createBlackHole } from './blackhole.js';
-import { label, text, arrowTo } from './draw.js';
+import { label, text, arrowTo, globe } from './draw.js';
 
-const BG = '#0d0d0d', C = COL.holes;
+const BG = '#0e0e10', C = COL.holes;
 const hero = createBlackHole(document.getElementById('bhHero'), { distance: 15, pitch: 0.28, yaw: 1.2, auto: 0.035, scale: 0.75 });
 if (hero) addEventListener('scroll', () => { hero.tDist = 15 - Math.min(scrollY / innerHeight, 1) * 5; }, { passive: true });
 
@@ -48,7 +48,7 @@ function humanTime(s) {
   }));
   ps.add(shell); s.scene.add(ps); parts.photon = shell;
   // the innermost stable orbit, 3 radii
-  const isco = new THREE.Mesh(new THREE.TorusGeometry(3, 0.025, 8, 256), new THREE.MeshBasicMaterial({ color: 0x93f1f7, transparent: true }));
+  const isco = new THREE.Mesh(new THREE.TorusGeometry(3, 0.025, 8, 256), new THREE.MeshBasicMaterial({ color: 0x6fd6ff, transparent: true }));
   isco.rotation.x = Math.PI / 2; s.scene.add(isco); parts.isco = isco;
   // the disc: a Blender-rendered texture, spun faster near the centre, brighter on the side coming towards you
   const discMat = new THREE.ShaderMaterial({
@@ -153,13 +153,13 @@ function humanTime(s) {
     const big = Math.max(D, ref[1]), sc = (Math.min(w * 0.42, h * 0.75)) / big;
     const cy = h * 0.5, x1 = w * 0.28, x2 = w * 0.72;
     const rb = Math.max(2, D * sc / 2), rr = Math.max(2, ref[1] * sc / 2);
-    ctx.fillStyle = 'rgba(255,138,107,0.25)'; ctx.beginPath(); ctx.arc(x1, cy, rb * 1.5, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(255, 122, 85,0.25)'; ctx.beginPath(); ctx.arc(x1, cy, rb * 1.5, 0, 7); ctx.fill();
     ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(x1, cy, rb, 0, 7); ctx.fill(); ctx.strokeStyle = C; ctx.lineWidth = 2; ctx.stroke();
-    ctx.strokeStyle = '#93f1f7'; ctx.lineWidth = ref[0].includes('orbit') ? 2 : 0; ctx.fillStyle = ref[0].includes('orbit') ? 'transparent' : '#3a6fb0';
-    ctx.beginPath(); ctx.arc(x2, cy, rr, 0, 7); if (ref[0].includes('orbit')) ctx.stroke(); else ctx.fill();
-    text(ctx, 'black hole horizon', x1, h - 24, { c: '#fff', size: 13, align: 'center', weight: 700 });
-    text(ctx, ref[0], x2, h - 24, { c: '#a3a3a3', size: 13, align: 'center' });
-    text(ctx, 'drawn to the same scale', 16, 26, { c: '#a3a3a3', size: 12 });
+    ctx.strokeStyle = '#6fd6ff'; ctx.lineWidth = ref[0].includes('orbit') ? 2 : 0; ctx.fillStyle = ref[0].includes('orbit') ? 'transparent' : '#3a6fb0';
+    const gl = { 'the Moon': 'moon', 'the Earth': 'earth', Jupiter: 'jupiter', 'the Sun': 'sun' }[ref[0]]; ctx.beginPath(); ctx.arc(x2, cy, rr, 0, 7); if (gl) globe(ctx, gl, x2, cy, rr, { shade: gl !== 'sun' }); else if (ref[0].includes('orbit')) ctx.stroke(); else ctx.fill();
+    text(ctx, 'black hole horizon', x1, h - 14, { c: '#fff', size: 13, align: 'center', weight: 700 });
+    text(ctx, ref[0], x2, h - 14, { c: '#a1a1a6', size: 13, align: 'center' });
+    text(ctx, 'drawn to the same scale', 16, 26, { c: '#a1a1a6', size: 12 });
   } });
   const kindOf = M => M < 3 ? 'Lighter than any black hole made by a dying star. Only tiny primordial ones from the Big Bang could be this light, if they exist.' : M < 150 ? 'A stellar black hole: the collapsed core of a giant star.' : M < 1e5 ? 'An intermediate black hole. Rare and hard to find; only a handful of good candidates are known.' : 'A supermassive black hole, the kind that sits in the heart of a galaxy.';
   const out = () => {
@@ -261,8 +261,8 @@ function humanTime(s) {
     draw(0, benD, benC, benA);
     const ax = Math.max(adaD, -0.9);
     draw(half, ax, '#fff', 1);
-    text(ctx, 'Ben sees', 16, 26, { c: '#a3a3a3', size: 13, weight: 700 }); text(ctx, benNote, 16, 46, { c: '#fff', size: 13 });
-    text(ctx, 'Ada feels', half + 16, 26, { c: '#a3a3a3', size: 13, weight: 700 }); text(ctx, adaNote, half + 16, 46, { c: '#fff', size: 13 });
+    text(ctx, 'Ben sees', 16, 26, { c: '#a1a1a6', size: 13, weight: 700 }); text(ctx, benNote, 16, 46, { c: '#fff', size: 13 });
+    text(ctx, 'Ada feels', half + 16, 26, { c: '#a1a1a6', size: 13, weight: 700 }); text(ctx, adaNote, half + 16, 46, { c: '#fff', size: 13 });
   } });
   document.getElementById('flGo').addEventListener('click', () => { T = 0; });
 }
@@ -283,7 +283,7 @@ function humanTime(s) {
     parts = parts.filter(p => { p.l -= dt * 0.8; p.r += p.out ? p.v * dt : -p.v * dt * 0.3; if (p.r < R * 0.8 || p.l < 0) return false; ctx.globalAlpha = p.l; ctx.fillStyle = p.out ? `hsl(${30 + glow * 180},90%,${60 + glow * 30}%)` : '#555'; ctx.fillRect(cx + Math.cos(p.a) * p.r, cy + Math.sin(p.a) * p.r, 3, 3); return true; });
     ctx.globalAlpha = 1;
     ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill(); ctx.strokeStyle = C; ctx.lineWidth = 2; ctx.stroke();
-    text(ctx, `As heavy as ${massName(M)}`, 16, 26, { c: '#a3a3a3', size: 13 });
+    text(ctx, `As heavy as ${massName(M)}`, 16, 26, { c: '#a1a1a6', size: 13 });
     if (temp < 2.7) label(ctx, 'Colder than the Big Bang’s afterglow: it is still growing', w - 16, h - 16, { align: 'right' });
     else if (L(M) < 4.35e17) label(ctx, 'Would already have evaporated, if made in the Big Bang', w - 16, h - 16, { align: 'right', bg: C, fg: '#000' });
   } });
@@ -311,11 +311,11 @@ function humanTime(s) {
       [[m2 / tot, r1, 0], [m1 / tot, r2, Math.PI]].forEach(([k, r, off]) => { const x = cx + Math.cos(phase + off) * D * k * 2, y = cy + Math.sin(phase + off) * D * k * 2 * 0.45; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.strokeStyle = C; ctx.lineWidth = 2; ctx.stroke(); });
     } else { const R = (r1 + r2) * 0.8; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill(); ctx.strokeStyle = C; ctx.lineWidth = 3; ctx.stroke(); label(ctx, `One black hole of about ${Math.round(tot * 0.95)} Suns`, cx, cy + R + 34, { align: 'center' }); }
     // the waveform so far
-    const gy = h * 0.8, gh = h * 0.12; ctx.fillStyle = '#171717'; ctx.fillRect(16, gy - gh - 10, w - 32, gh * 2 + 20);
+    const gy = h * 0.8, gh = h * 0.12; ctx.fillStyle = '#1a1a1c'; ctx.fillRect(16, gy - gh - 10, w - 32, gh * 2 + 20);
     ctx.strokeStyle = C; ctx.lineWidth = 2; ctx.beginPath();
     for (let x = 0; x <= w - 32; x++) { const q = x / (w - 32) * p, ta = Math.max(1 - q, 0.002); const amp = q >= 0.999 ? 0 : Math.min(1, 0.12 / Math.pow(ta, 0.25)); const y = gy - Math.sin(-Math.pow(ta, 0.625) * 120) * amp * gh; x ? ctx.lineTo(16 + x, y) : ctx.moveTo(16 + x, y); }
     ctx.stroke();
-    text(ctx, 'the wave, as the detectors record it', 24, gy - gh + 4, { c: '#a3a3a3', size: 12 });
+    text(ctx, 'the wave, as the detectors record it', 24, gy - gh + 4, { c: '#a1a1a6', size: 12 });
   } });
   bindRange('cm1', v => v + ' Suns', v => m1 = v);
   bindRange('cm2', v => v + ' Suns', v => m2 = v);

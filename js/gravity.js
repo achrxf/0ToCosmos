@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { sim, pointer, bindRange, COL } from './site.js';
 import { initHero, stage3d } from './heroes.js';
-import { arrowTo, label, text, clamp } from './draw.js';
+import { arrowTo, label, text, clamp, globe } from './draw.js';
 
 initHero('gravity');
-const BG = '#0d0d0d';
+const BG = '#0e0e10';
 
 /* ---------- 1. Newton's cannon (real units, km and s) ---------- */
 {
@@ -16,9 +16,8 @@ const BG = '#0d0d0d';
     ctx.fillStyle = BG; ctx.fillRect(0, 0, w, h);
     const sc = (Math.min(w, h) * 0.24) / RE, cx = w / 2, cy = h * 0.55;
     // atmosphere and Earth
-    ctx.fillStyle = 'rgba(147,241,247,0.12)'; ctx.beginPath(); ctx.arc(cx, cy, (RE + 100) * sc, 0, 7); ctx.fill();
-    ctx.fillStyle = '#1f5fb0'; ctx.beginPath(); ctx.arc(cx, cy, RE * sc, 0, 7); ctx.fill();
-    ctx.fillStyle = '#3f7a3a'; [[0.2, 0.3, 0.5], [-0.5, -0.1, 0.35], [0.1, -0.55, 0.3]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(cx + a * RE * sc, cy + b * RE * sc, r * RE * sc, 0, 7); ctx.fill(); });
+    ctx.fillStyle = 'rgba(111, 214, 255,0.12)'; ctx.beginPath(); ctx.arc(cx, cy, (RE + 100) * sc, 0, 7); ctx.fill();
+    globe(ctx, 'earth', cx, cy, RE * sc, { lon: -15 });
     // mountain
     ctx.fillStyle = '#ddd'; ctx.beginPath(); ctx.moveTo(cx - 26, cy - RE * sc + 6); ctx.lineTo(cx, cy - (RE + H) * sc); ctx.lineTo(cx + 26, cy - RE * sc + 6); ctx.fill();
     // physics: speed time up so one low orbit takes ~9 seconds
@@ -42,7 +41,7 @@ const BG = '#0d0d0d';
       for (let i = 0; i < steps; i++) { const r = Math.hypot(cur.x, cur.y), a = -GM / (r * r * r); cur.vx += a * cur.x * h0; cur.vy += a * cur.y * h0; cur.x += cur.vx * h0; cur.y += cur.vy * h0; }
     }
     const P = ([x, y]) => [cx + x * sc, cy - y * sc];
-    shots.forEach(s => { ctx.strokeStyle = 'rgba(185,200,255,0.45)'; ctx.lineWidth = 2.5; ctx.beginPath(); s.pts.forEach((p, i) => { const [X, Y] = P(p); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.stroke(); });
+    shots.forEach(s => { ctx.strokeStyle = 'rgba(157, 151, 255,0.45)'; ctx.lineWidth = 2.5; ctx.beginPath(); s.pts.forEach((p, i) => { const [X, Y] = P(p); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.stroke(); });
     if (cur) {
       ctx.strokeStyle = COL.gravity; ctx.lineWidth = 3; ctx.beginPath(); cur.pts.forEach((p, i) => { const [X, Y] = P(p); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.lineTo(...P([cur.x, cur.y])); ctx.stroke();
       const [X, Y] = P([cur.x, cur.y]); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(X, Y, 6, 0, 7); ctx.fill();
@@ -64,15 +63,15 @@ const BG = '#0d0d0d';
     ctx.fillStyle = BG; ctx.fillRect(0, 0, w, h);
     const R = h * 0.13, cx = w * 0.14, cy = h * 0.5; G = { cx, cy, R };
     for (let k = 1; k <= 5; k++) { ctx.strokeStyle = '#222'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R * k, -1, 1); ctx.stroke(); if (k > 1) text(ctx, k + '×', cx + R * k, cy + R * 1.9, { c: '#666', size: 12, align: 'center' }); }
-    ctx.fillStyle = '#1f5fb0'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+    globe(ctx, 'earth', cx, cy, R, { lon: -60 });
     const mx = cx + d * R, my = cy;
     const F = 1 / (d * d), L = F * (w * 0.5);
     arrowTo(ctx, mx - 16, my, mx - 16 - Math.max(L, 6), my, COL.gravity, 6, 16);
     ctx.fillStyle = '#ccc'; ctx.beginPath(); ctx.arc(mx, my, 14, 0, 7); ctx.fill();
     // bar chart of pull at whole-number distances
     const bx = w * 0.62, bw = w * 0.32, by = h * 0.12, bh = h * 0.34;
-    for (let k = 1; k <= 5; k++) { const x0 = bx + (k - 1) * bw / 5, hh = bh / (k * k); ctx.fillStyle = Math.round(d) === k ? COL.gravity : '#333'; ctx.fillRect(x0, by + bh - hh, bw / 5 - 6, hh); text(ctx, k + '×', x0 + bw / 10 - 3, by + bh + 18, { c: '#a3a3a3', size: 12, align: 'center' }); }
-    text(ctx, 'pull at each distance', bx, by - 10, { c: '#a3a3a3', size: 13 });
+    for (let k = 1; k <= 5; k++) { const x0 = bx + (k - 1) * bw / 5, hh = bh / (k * k); ctx.fillStyle = Math.round(d) === k ? COL.gravity : '#333'; ctx.fillRect(x0, by + bh - hh, bw / 5 - 6, hh); text(ctx, k + '×', x0 + bw / 10 - 3, by + bh + 18, { c: '#a1a1a6', size: 12, align: 'center' }); }
+    text(ctx, 'pull at each distance', bx, by - 10, { c: '#a1a1a6', size: 13 });
   } });
   const out = () => { document.getElementById('invD').textContent = d.toFixed(1) + ' radii'; document.getElementById('invF').textContent = frac(d); };
   out();
@@ -145,7 +144,7 @@ const BG = '#0d0d0d';
     const N = 12, Tn = 1;
     const pos = M => { let E = M; for (let i = 0; i < 12; i++) E = M + e * Math.sin(E); return [cx + a * Math.cos(E), cy + b * Math.sin(E)]; };
     for (let k = 0; k < N; k++) {
-      ctx.fillStyle = k % 2 ? 'rgba(185,200,255,0.18)' : 'rgba(185,200,255,0.36)';
+      ctx.fillStyle = k % 2 ? 'rgba(157, 151, 255,0.18)' : 'rgba(157, 151, 255,0.36)';
       ctx.beginPath(); ctx.moveTo(fx, cy);
       for (let j = 0; j <= 20; j++) { const [x, y] = pos((k + j / 20) / N * Math.PI * 2); ctx.lineTo(x, y); }
       ctx.closePath(); ctx.fill();
@@ -176,21 +175,20 @@ const BG = '#0d0d0d';
     ctx.fillStyle = 'rgba(31,95,176,0.55)'; ctx.beginPath();
     for (let k = 0; k <= 120; k++) { const th = k / 120 * Math.PI * 2; const r = R * (1.12 + 0.2 * Math.cos(2 * (th - moonA)) + 0.09 * Math.cos(2 * (th - sunA))); const x = cx + Math.cos(th) * r, y = cy - Math.sin(th) * r; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
     ctx.fill();
-    ctx.fillStyle = '#3f7a3a'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
-    ctx.fillStyle = '#1f5fb0'; [[0.4, 0.5], [2.6, 0.6], [4.3, 0.45]].forEach(([a0, s0]) => { ctx.beginPath(); ctx.arc(cx + Math.cos(a0 + spin) * R * 0.5, cy - Math.sin(a0 + spin) * R * 0.5, R * s0 * 0.5, 0, 7); ctx.fill(); });
+    globe(ctx, 'earth', cx, cy, R, { pole: true, turn: -spin });
     // town
     const town = spin, tx = cx + Math.cos(town) * R, ty = cy - Math.sin(town) * R;
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(tx, ty, 6, 0, 7); ctx.fill();
     // Moon
     const mr = R * 2.4, mx = cx + Math.cos(moonA) * mr, my = cy - Math.sin(moonA) * mr;
     ctx.strokeStyle = '#222'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, mr, 0, 7); ctx.stroke();
-    ctx.fillStyle = '#ccc'; ctx.beginPath(); ctx.arc(mx, my, R * 0.27, 0, 7); ctx.fill();
+    globe(ctx, 'moon', mx, my, R * 0.27, { back: '#aaa' });
     // water level at the town
     const lvl = 0.2 * Math.cos(2 * (town - moonA)) + 0.09 * Math.cos(2 * (town - sunA));
     hist.push(lvl); if (hist.length > 400) hist.shift();
-    const gy = h * 0.82, gh = h * 0.12; ctx.fillStyle = '#171717'; ctx.fillRect(14, gy - gh, w - 28, gh * 2);
+    const gy = h * 0.82, gh = h * 0.12; ctx.fillStyle = '#1a1a1c'; ctx.fillRect(14, gy - gh, w - 28, gh * 2);
     ctx.strokeStyle = COL.light; ctx.lineWidth = 3; ctx.beginPath(); hist.forEach((v, i) => { const x = 14 + i / 400 * (w - 28), y = gy - v / 0.3 * gh; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
-    text(ctx, 'water height at the town', 22, gy - gh + 18, { c: '#a3a3a3', size: 12 });
+    text(ctx, 'water height at the town', 22, gy - gh + 18, { c: '#a1a1a6', size: 12 });
     const align = Math.abs(Math.cos(moonA - sunA));
     label(ctx, align > 0.92 ? 'Sun and Moon lined up: spring tides' : align < 0.25 ? 'Sun and Moon at right angles: neap tides' : `Day ${Math.floor(day) + 1} of the Moon’s month`, w - 16, 30, { align: 'right', bg: align > 0.92 ? COL.gravity : '#000', fg: align > 0.92 ? '#000' : '#fff' });
   } });

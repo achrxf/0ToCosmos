@@ -1,148 +1,83 @@
-// The cinematic layer: letter-by-letter headlines, picture wipes, scroll-linked depth,
-// magnetic buttons, a cursor that answers the hand, stacked chapter sheets, page transitions.
-// Everything here is decoration on top of a page that already works without it.
+// The motion layer: weighted scrolling, soft entrances, scroll-linked scenes, the chapter bar and the rails.
+// Everything here sits on top of a page that already works without it.
+import Lenis from 'lenis';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const root = document.documentElement;
-import Lenis from 'lenis';
+const $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
 
-/* ---------- 0. weighted, smooth scrolling on desktop (touch keeps the phone's own physics) ---------- */
+/* ---------- weighted scrolling on desktop; touch keeps the phone's own physics ---------- */
 export let lenis = null;
 if (!reduce && fine) {
   try {
-    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, anchors: { offset: -80 }, prevent: n => !!n.closest && !!n.closest('[data-lenis-prevent], canvas, .sky, dialog') });
+    lenis = new Lenis({ lerp: 0.11, anchors: { offset: -70 }, prevent: n => !!n.closest && !!n.closest('[data-lenis-prevent], .sky, dialog') });
     root.classList.add('smooth');
     const tick = t => { lenis.raf(t); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
   } catch (e) { lenis = null; }
 }
 
-/* ---------- 1. headlines that build letter by letter ---------- */
-function splitChars(el) {
-  if (el.dataset.split) return; el.dataset.split = '1';
-  let i = 0;
-  const walk = node => {
-    [...node.childNodes].forEach(n => {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(word => {
-          if (!word) return;
-          if (/^\s+$/.test(word)) { frag.appendChild(document.createTextNode(' ')); return; }
-          const w = document.createElement('span'); w.className = 'w';
-          [...word].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = c; w.appendChild(s); });
-          frag.appendChild(w);
-        });
-        n.replaceWith(frag);
-      } else if (n.nodeType === 1 && !n.classList.contains('term')) walk(n);
-    });
-  };
-  walk(el);
-  el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-  el.querySelectorAll('.w').forEach(w => w.setAttribute('aria-hidden', 'true'));
-}
-if (!reduce) {
-  const heads = document.querySelectorAll('.mask, .lesson h2, .story-field h2, .sheets-head h2, .worlds__head, .toc h2, .stories-teaser h2, .faq h2, .tile--d h2, .next strong');
-  heads.forEach(h => { h.classList.add('split'); splitChars(h.classList.contains('mask') ? h : h); });
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  heads.forEach(h => io.observe(h));
+/* ---------- entrances ---------- */
+const rise = '.toc h2, .toc li, .lesson__text > *, .lesson__more > *, .lesson__stage, .story-field > *, .next > *, .sure-intro > *, .sec-head > *, .tile, .chap, .ways > *, .faq > h2, .faq details, .close > *, .rail, .skylearn > h2, .skylearn article, .scard, .pp-group h2, .play-notes > *, .worlds__pick, .stops li';
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; e.target.style.setProperty('--d', Math.min(k++, 6)); e.target.classList.add('in'); io.unobserve(e.target); setTimeout(() => e.target.classList.remove('rise', 'in'), 2000); }); }, { rootMargin: '0px 0px -7% 0px' });
+  const watch = el => { if (el.getBoundingClientRect().top < innerHeight * 0.9 && scrollY < 10) return; el.classList.add('rise'); io.observe(el); };
+  $$(rise).forEach(watch);
 }
 
-/* ---------- 2. stages open like a shutter ---------- */
-if (!reduce && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('open'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.stage, .sheet__art, .stile, .tile').forEach(s => { s.classList.add('shutter'); io.observe(s); });
-}
-
-/* ---------- 3. scroll-linked depth ---------- */
-const scrolled = [];
-const onScroll = fn => scrolled.push(fn);
-let ticking = false;
-addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { scrolled.forEach(f => f()); ticking = false; }); } }, { passive: true });
-addEventListener('resize', () => scrolled.forEach(f => f()));
-
-// reading progress
-const bar = document.createElement('div'); bar.className = 'readbar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
-onScroll(() => { const max = root.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; });
+/* ---------- scroll-linked scenes ---------- */
+const scrolled = []; let ticking = false;
+const run = () => { scrolled.forEach(f => f()); ticking = false; };
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
+addEventListener('resize', run);
+const through = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
 
 if (!reduce) {
-  // chapter heroes: the text lifts away faster than the scene, the scene sinks and dims
   const hero = document.querySelector('.ch-hero');
-  if (hero) {
-    const art = hero.querySelector('.ch-hero__art'), txt = hero.querySelector('.ch-hero__text');
-    onScroll(() => {
-      const p = Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
-      txt.style.transform = `translate3d(0, ${-p * 120}px, 0)`; txt.style.opacity = 1 - p * 1.2;
-      art.style.transform = `translate3d(0, ${p * 140}px, 0) scale(${1 + p * 0.12})`; art.style.opacity = 1 - p * 0.7;
-    });
-  }
-  // story fields open from a window to the full width as they arrive
-  document.querySelectorAll('.story-field, .next').forEach(f => {
-    const yr = f.querySelector('.year');
-    onScroll(() => {
-      const r = f.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.7)));
-      const ins = (1 - p) * 9;
-      f.style.clipPath = `inset(${ins * 0.6}% ${ins}% ${ins * 0.6}% ${ins}%)`;
-      if (yr) yr.style.transform = `translate3d(${(1 - p) * -12}vw, 0, 0)`;
-    });
-  });
-  // home: covered chapter sheets recede as the next one slides over
-  const sheets = [...document.querySelectorAll('.sheet')];
-  if (sheets.length && innerWidth > 860) onScroll(() => {
-    sheets.forEach((s, i) => {
-      const nxt = sheets[i + 1]; if (!nxt) return;
-      const r = nxt.getBoundingClientRect(), top = parseFloat(getComputedStyle(nxt).top);
-      const p = Math.min(1, Math.max(0, 1 - (r.top - top) / (innerHeight * 0.8)));
-      const body = s.querySelector('.sheet__body'), art = s.querySelector('.sheet__art');
-      body.style.transform = `scale(${1 - p * 0.06})`; body.style.opacity = 1 - p * 0.6;
-      art.style.transform = `scale(${1 - p * 0.08}) translateY(${-p * 30}px)`;
-    });
-  });
-  scrolled.forEach(f => f());
+  if (hero) { const art = hero.querySelector('.ch-hero__art'), txt = hero.querySelector('.ch-hero__text');
+    scrolled.push(() => { const p = clamp(scrollY / hero.offsetHeight); txt.style.transform = `translate3d(0, ${-p * 70}px, 0)`; txt.style.opacity = 1 - p * 1.6; art.style.transform = `translate3d(0, ${p * 110}px, 0) scale(${1 + p * 0.08})`; art.style.opacity = 1 - p; }); }
+  // a bright page slides in as a card and settles edge to edge
+  $$('.story-field').forEach(f => scrolled.push(() => { const r = f.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return; const k = 1 - ease(clamp((innerHeight - r.top) / (innerHeight * 0.75))); f.style.clipPath = k ? `inset(0 ${k * 5}% round ${k * 44}px)` : 'none'; }));
 }
 
-/* ---------- 4. magnetic buttons and a cursor that answers ---------- */
-if (fine && !reduce) {
-  document.querySelectorAll('.btn, .seg button, .nav__links a, .worlds__list button').forEach(b => {
-    b.classList.add('mag');
-    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5) * Math.min(14, r.width * 0.12) + 'px'); b.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5) * 8 + 'px'); });
-    b.addEventListener('pointerleave', () => { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
-  });
-  const dot = document.createElement('div'); dot.className = 'cursor'; dot.setAttribute('aria-hidden', 'true'); document.body.appendChild(dot);
-  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, shown = false;
-  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; if (!shown) { shown = true; cx = x; cy = y; dot.classList.add('on'); } }, { passive: true });
-  document.addEventListener('pointerleave', () => { shown = false; dot.classList.remove('on'); });
-  document.addEventListener('pointerover', e => {
-    const t = e.target.closest('a, button, input, summary, .term, canvas, [id$="Gl"], .hero__gl');
-    dot.classList.toggle('big', !!t && !t.matches('canvas, [id$="Gl"], .hero__gl'));
-    dot.classList.toggle('drag', !!t && t.matches('canvas, [id$="Gl"], .hero__gl, .hero__gl *'));
-  });
-  (function loop() { cx += (x - cx) * 0.22; cy += (y - cy) * 0.22; dot.style.transform = `translate3d(${cx}px, ${cy}px, 0)`; requestAnimationFrame(loop); })();
-
-  // story tiles tilt towards the pointer
-  document.querySelectorAll('.stile, .scard').forEach(t => {
-    t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); const rx = ((e.clientY - r.top) / r.height - 0.5) * -6, ry = ((e.clientX - r.left) / r.width - 0.5) * 8; t.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`; });
-    t.addEventListener('pointerleave', () => { t.style.transform = ''; });
-  });
-}
-
-/* ---------- 5. leaving the page: a colour wipe in the destination chapter's colour ---------- */
-const CH = { 'math.html': '#f3ea7a', 'motion.html': '#fbb65c', 'gravity.html': '#b9c8ff', 'light.html': '#93f1f7', 'quantum.html': '#9ae187', 'space.html': '#ffb0cf', 'holes.html': '#ff8a6b', 'galaxies.html': '#d4f07a', 'theories.html': '#e9d5b5', 'sky.html': '#0d0d0d', 'lab.html': '#b9c8ff', 'scale.html': '#f3ea7a', 'tonight.html': '#93f1f7', 'passport.html': '#9ae187', 'stories.html': '#ffffff', 'glossary.html': '#ffffff', 'quiz.html': '#93f1f7', 'index.html': '#93f1f7' };
-const wipe = document.createElement('div'); wipe.className = 'wipe'; wipe.setAttribute('aria-hidden', 'true'); document.body.appendChild(wipe);
-// arriving: the wipe from the previous page lifts away
-if (!reduce && sessionStorage.getItem('cfz-wipe')) {
-  wipe.style.background = sessionStorage.getItem('cfz-wipe'); wipe.classList.add('cover', 'instant');
-  requestAnimationFrame(() => requestAnimationFrame(() => { wipe.classList.remove('instant'); wipe.classList.add('leave'); wipe.classList.remove('cover'); }));
-  sessionStorage.removeItem('cfz-wipe');
-}
-if (!reduce) document.addEventListener('click', e => {
-  const a = e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
-  const url = new URL(a.href, location.href);
-  if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
-  const file = url.pathname.split('/').pop() || 'index.html';
-  e.preventDefault();
-  const col = CH[file] || '#93f1f7';
-  wipe.classList.remove('leave'); wipe.style.background = col; wipe.classList.add('cover');
-  sessionStorage.setItem('cfz-wipe', col);
-  setTimeout(() => { location.href = url.href; }, 560);
+/* a sentence that lights up as you read it */
+$$('[data-light]').forEach(el => {
+  const words = []; const walk = n => [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w => { if (!w.trim()) return f.append(w); const s = document.createElement('span'); s.textContent = w; words.push(s); f.append(s); }); c.replaceWith(f); } else walk(c); });
+  if (reduce) return; walk(el);
+  scrolled.push(() => { const r = el.getBoundingClientRect(), p = clamp((innerHeight * 0.82 - r.top) / (r.height + innerHeight * 0.28)) * (words.length + 5); words.forEach((w, i) => { w.style.opacity = 0.16 + 0.84 * clamp((p - i) / 5); }); });
 });
-wipe.addEventListener('transitionend', () => { if (wipe.classList.contains('leave')) { wipe.classList.add('instant'); wipe.classList.remove('leave'); void wipe.offsetWidth; wipe.classList.remove('instant'); } });
-addEventListener('pageshow', e => { if (e.persisted) { wipe.classList.remove('cover'); } });
+
+/* a picture that grows from a tile to the whole screen */
+$$('[data-expand]').forEach(sec => {
+  const pic = sec.querySelector('.expand__pic'), img = pic.querySelector('img'), cap = sec.querySelector('.expand__cap');
+  if (reduce) { sec.classList.add('still'); return; }
+  scrolled.push(() => { const p = through(sec), k = 1 - ease(clamp(p / 0.55)); pic.style.clipPath = `inset(${k * 14}% ${k * (innerWidth < 760 ? 6 : 19)}% round ${k * 36}px)`; img.style.transform = `scale(${1 + k * 0.16})`; const c = clamp((p - 0.45) / 0.25); cap.style.opacity = c; cap.style.transform = `translate3d(0, ${(1 - c) * 40}px, 0)`; });
+});
+
+/* ---------- chapter bar ---------- */
+const bar = document.querySelector('.readbar'), local = document.querySelector('.localnav');
+if (local) {
+  const now = local.querySelector('[data-now]'), menu = local.querySelector('details'), links = $$('ol a', local), secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  scrolled.push(() => { const max = root.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    let k = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.45) k = i; });
+    const t = k < 0 ? 'Lessons' : links[k].firstChild.textContent; if (now.textContent !== t) { now.textContent = t; links.forEach((a, i) => i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); } });
+  menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
+  document.addEventListener('click', e => { if (!e.target.closest('.localnav__m')) menu.open = false; });
+  addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false; });
+}
+
+/* ---------- rails: swipe on touch, arrows and dots everywhere ---------- */
+$$('.rail').forEach(rail => {
+  const track = rail.querySelector('.rail__track'), prev = rail.querySelector('[data-prev]'), next = rail.querySelector('[data-next]'), dots = rail.querySelector('.rail__dots');
+  const items = () => [...track.children]; let cur = 0;
+  const at = i => { const t = items()[i]; if (t) track.scrollTo({ left: t.offsetLeft - items()[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' }); };
+  const paint = () => { const x = track.scrollLeft, L = items(); if (!L.length) return; cur = L.reduce((b, t, i) => Math.abs(t.offsetLeft - L[0].offsetLeft - x) < Math.abs(L[b].offsetLeft - L[0].offsetLeft - x) ? i : b, 0);
+    if (x > track.scrollWidth - track.clientWidth - 4) cur = Math.max(cur, dots ? L.length - 1 : cur);
+    prev.disabled = x < 4; next.disabled = x > track.scrollWidth - track.clientWidth - 4; if (dots) [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === cur)); };
+  const step = () => dots ? 1 : Math.max(1, Math.floor(track.clientWidth / (items()[0].offsetWidth + 20)));
+  prev.addEventListener('click', () => at(Math.max(0, cur - step()))); next.addEventListener('click', () => at(Math.min(items().length - 1, cur + step())));
+  if (dots) { dots.innerHTML = items().map((t, i) => `<button aria-label="Show ${i + 1} of ${items().length}"></button>`).join(''); dots.addEventListener('click', e => { const i = [...dots.children].indexOf(e.target); if (i >= 0) at(i); }); }
+  track.addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true }); new ResizeObserver(paint).observe(track); new MutationObserver(paint).observe(track, { childList: true }); paint();
+});
+run();

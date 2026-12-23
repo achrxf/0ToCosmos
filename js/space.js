@@ -5,7 +5,7 @@ import { planetTexture, planetMaterial, ringMesh, glowTexture, starfield, cloudS
 import { createBlackHole } from './blackhole.js';
 import { label, text, arrowTo } from './draw.js';
 
-const BG = '#0d0d0d';
+const BG = '#0e0e10';
 
 /* ---------- hero: live black hole ---------- */
 const heroBH = createBlackHole(document.getElementById('bhHero'), { distance: 24, pitch: 0.12, yaw: 0.4, auto: 0.03, scale: 0.75 });
@@ -102,7 +102,7 @@ if (heroBH) addEventListener('scroll', () => { const y = Math.min(scrollY / inne
       ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, cy, rr, 0, 7); ctx.fill();
       ctx.strokeStyle = c; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, cy, rr + 10, 0, 7); ctx.stroke();
       text(ctx, n, x, cy - 26, { c: '#fff', size: 13, align: 'center', weight: 700 });
-      text(ctx, (dia * k * 1000).toFixed(1) + ' mm', x, cy + 34, { c: '#a3a3a3', size: 12, align: 'center' });
+      text(ctx, (dia * k * 1000).toFixed(1) + ' mm', x, cy + 34, { c: '#a1a1a6', size: 12, align: 'center' });
     });
     label(ctx, `${walked.toFixed(walked < 100 ? 1 : 0)} m from the football`, 16, 34);
     cap.innerHTML = near ? `<strong>${near[0]}</strong> sits ${(near[1] * k).toFixed(1)} m from the football, and is ${an(near[3])} ${(near[2] * k * 1000).toFixed(1)} mm across.` : 'Empty space. Keep walking.';
@@ -115,7 +115,7 @@ if (heroBH) addEventListener('scroll', () => { const y = Math.min(scrollY / inne
   const cv = document.getElementById('starCv');
   let lm = 0, play = -1, tt = 0;
   const kind = M => M < 0.5 ? 'small' : M < 8 ? 'sun' : M < 20 ? 'big' : 'huge';
-  const colour = M => M < 0.5 ? '#ff7a5c' : M < 1.5 ? '#fff1a8' : M < 5 ? '#ffffff' : '#b9c8ff';
+  const colour = M => M < 0.5 ? '#ff7a5c' : M < 1.5 ? '#fff1a8' : M < 5 ? '#ffffff' : '#9d97ff';
   const stages = M => {
     const c = colour(M), k = kind(M);
     if (k === 'small') return [['Red dwarf', c, 0.35, 'Sips its fuel for trillions of years. None in the universe has died yet.'], ['White dwarf (one day)', '#fff', 0.12, 'Eventually a dim white dwarf, long after every star alive today.']];
@@ -138,7 +138,7 @@ if (heroBH) addEventListener('scroll', () => { const y = Math.min(scrollY / inne
     st.forEach(([n, cc], k) => { const x = x0 + k / Math.max(1, st.length - 1) * ww; ctx.fillStyle = k === i ? COL.space : '#333'; ctx.beginPath(); ctx.arc(x, y, k === i ? 9 : 6, 0, 7); ctx.fill(); text(ctx, n, x, y + 28, { c: k === i ? '#fff' : '#888', size: 12, align: k === 0 ? 'left' : k === st.length - 1 ? 'right' : 'center', weight: k === i ? 700 : 500 }); });
     ctx.fillStyle = '#333'; ctx.fillRect(x0, y - 1, ww, 2);
     label(ctx, name, 20, 34, { bg: COL.space, fg: '#000' });
-    text(ctx, note, 20, 62, { c: '#a3a3a3', size: 13 });
+    text(ctx, note, 20, 62, { c: '#a1a1a6', size: 13 });
   } });
   bindRange('stM', v => { const M = Math.pow(10, v); return (M < 1 ? M.toFixed(2) : M.toFixed(1)) + ' × the Sun'; }, v => {
     lm = v; play = -1; const M = Math.pow(10, v), T = 1e10 * Math.pow(M, -2.5);
@@ -178,12 +178,12 @@ if (heroBH) addEventListener('scroll', () => { const y = Math.min(scrollY / inne
     G.forEach((g, i) => {
       const x = hx + (g.x - H0.x) * w * a, y = hy + (g.y - H0.y) * h * a;
       if (x < -20 || x > w + 20 || y < -20 || y > h + 20) return;
-      if (i !== home && growing) arrowTo(ctx, x, y, x + (g.x - H0.x) * w * 0.25, y + (g.y - H0.y) * h * 0.25, 'rgba(255,176,207,0.6)', 2, 8);
+      if (i !== home && growing) arrowTo(ctx, x, y, x + (g.x - H0.x) * w * 0.25, y + (g.y - H0.y) * h * 0.25, 'rgba(255, 143, 191,0.6)', 2, 8);
       ctx.fillStyle = g.c; ctx.save(); ctx.translate(x, y); ctx.rotate(i); ctx.beginPath(); ctx.ellipse(0, 0, 7, 3.5, 0, 0, 7); ctx.fill(); ctx.restore();
     });
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(hx, hy, 16, 0, 7); ctx.stroke();
     label(ctx, 'home', hx + 20, hy - 12);
-    text(ctx, `Universe is ${a.toFixed(2)}× its starting size`, 16, h - 16, { c: '#a3a3a3', size: 13 });
+    text(ctx, `Universe is ${a.toFixed(2)}× its starting size`, 16, h - 16, { c: '#a1a1a6', size: 13 });
   } });
   cv.addEventListener('click', e => {
     const p = pointer(cv, e), { w, h } = dims, H0 = G[home];
@@ -224,7 +224,7 @@ if (heroBH) addEventListener('scroll', () => { const y = Math.min(scrollY / inne
     const x0 = 24, ww = w - 48, by = h * 0.42;
     const f0 = zoom ? 364 / 365 : 0, f1 = 1, P = f => x0 + (f - f0) / (f1 - f0) * ww;
     if (!zoom) { let acc = 0; M.forEach((m, i) => { const xa = P(acc / 365), xb = P((acc + ML[i]) / 365); ctx.fillStyle = i % 2 ? '#1a1a1a' : '#222'; ctx.fillRect(xa, by - 18, xb - xa, 36); text(ctx, m.slice(0, 3), (xa + xb) / 2, by + 5, { c: '#888', size: 12, align: 'center' }); acc += ML[i]; }); }
-    else { for (let hr = 0; hr < 24; hr++) { const xa = P(f0 + hr / 24 / 365), xb = P(f0 + (hr + 1) / 24 / 365); ctx.fillStyle = hr % 2 ? '#1a1a1a' : '#222'; ctx.fillRect(xa, by - 18, xb - xa, 36); if (hr % 3 === 0) text(ctx, hr + ':00', xa + 4, by + 5, { c: '#888', size: 11 }); } text(ctx, '31 December, hour by hour', x0, by - 30, { c: '#a3a3a3', size: 13 }); }
+    else { for (let hr = 0; hr < 24; hr++) { const xa = P(f0 + hr / 24 / 365), xb = P(f0 + (hr + 1) / 24 / 365); ctx.fillStyle = hr % 2 ? '#1a1a1a' : '#222'; ctx.fillRect(xa, by - 18, xb - xa, 36); if (hr % 3 === 0) text(ctx, hr + ':00', xa + 4, by + 5, { c: '#888', size: 11 }); } text(ctx, '31 December, hour by hour', x0, by - 30, { c: '#a1a1a6', size: 13 }); }
     const cur = zoom ? f0 + x / 365 : x;
     let lastEv = EV[0];
     EV.forEach(([ago, n, c], i) => {
@@ -260,8 +260,8 @@ if (heroBH) addEventListener('scroll', () => { const y = Math.min(scrollY / inne
     if (d < 1 - r2) cover = r2 * r2; else if (d < 1 + r2) { const a1 = Math.acos((d * d + r2 * r2 - 1) / (2 * d * r2)), a2 = Math.acos((d * d + 1 - r2 * r2) / (2 * d)); cover = (r2 * r2 * a1 + a2 - 0.5 * Math.sqrt(Math.max(0, (-d + r2 + 1) * (d + r2 - 1) * (d - r2 + 1) * (d + r2 + 1)))) / Math.PI; }
     curve.push([ph, 1 - cover]); if (curve.length > 600) curve.shift();
     const gy = h * 0.62, gh = h * 0.3, x0 = 30, ww = w - 60, depth = rp * rp;
-    ctx.fillStyle = '#171717'; ctx.fillRect(x0, gy, ww, gh);
-    text(ctx, 'brightness of the star', x0 + 10, gy + 20, { c: '#a3a3a3', size: 12 });
+    ctx.fillStyle = '#1a1a1c'; ctx.fillRect(x0, gy, ww, gh);
+    text(ctx, 'brightness of the star', x0 + 10, gy + 20, { c: '#a1a1a6', size: 12 });
     const Y = v => gy + 30 + (1 - v) / (depth * 1.3) * (gh - 44);
     ctx.fillStyle = COL.space; curve.forEach(([p, v]) => ctx.fillRect(x0 + p * ww, Y(v), 2.5, 2.5));
     ctx.fillStyle = '#444'; ctx.fillRect(x0, Y(1) - 1, ww, 1);

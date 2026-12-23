@@ -3,13 +3,13 @@ import { sim, pointer, bindRange, bindSeg, COL, rng, reduceMotion, sci } from '.
 import { stage3d } from './heroes.js';
 import { label, text, clamp } from './draw.js';
 
-const BG = '#0d0d0d', C = COL.theories;
+const BG = '#0e0e10', C = COL.theories;
 
 /* ---------- a Calabi–Yau slice (A. J. Hanson's construction, z1^n + z2^n = 1) ---------- */
-function calabiYau(n = 5, steps = 14, color = 0x000000, opacity = 0.85) {
+function calabiYau(n = 5, steps = 14, color = 0x6fe0d0, opacity = 0.85, solid = false) {
   const group = new THREE.Group(), alpha = Math.PI / 4, P = 2 / n;
   const cpow = (re, im) => { const r = Math.pow(Math.hypot(re, im), P), a = Math.atan2(im, re) * P; return [r * Math.cos(a), r * Math.sin(a)]; };
-  const pts = [];
+  const pts = [], tri = [];
   for (let k1 = 0; k1 < n; k1++) for (let k2 = 0; k2 < n; k2++) {
     const p1 = 2 * Math.PI * k1 / n, p2 = 2 * Math.PI * k2 / n;
     const at = (xi, eta) => {
@@ -24,8 +24,10 @@ function calabiYau(n = 5, steps = 14, color = 0x000000, opacity = 0.85) {
     for (let i = 0; i <= steps; i++) for (let j = 0; j <= steps; j++) {
       if (i < steps) pts.push(...grid[i][j], ...grid[i + 1][j]);
       if (j < steps) pts.push(...grid[i][j], ...grid[i][j + 1]);
+      if (solid && i < steps && j < steps) tri.push(...grid[i][j], ...grid[i + 1][j], ...grid[i + 1][j + 1], ...grid[i][j], ...grid[i + 1][j + 1], ...grid[i][j + 1]);
     }
   }
+  if (solid) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(tri, 3)); g.computeVertexNormals(); group.add(new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color: 0x9ff0e6, metalness: 0.35, roughness: 0.24, clearcoat: 1, clearcoatRoughness: 0.15, iridescence: 1, iridescenceIOR: 1.6, iridescenceThicknessRange: [180, 420], side: THREE.DoubleSide }))); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
   group.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color, transparent: true, opacity })));
   return group;
@@ -34,8 +36,9 @@ function calabiYau(n = 5, steps = 14, color = 0x000000, opacity = 0.85) {
 /* ---------- hero ---------- */
 {
   const host = document.getElementById('heroGl');
-  const s = stage3d(host, { camPos: [0, 0.6, 4.6], autoRotate: 0.8, shift: 0.24 });
-  const cy = calabiYau(5, innerWidth < 700 ? 10 : 14, 0x000000, 0.7); s.scene.add(cy);
+  const s = stage3d(host, { camPos: [0, 0.6, 4.6], autoRotate: 0.8, shift: 1 });
+  const cy = calabiYau(5, 22, 0xffffff, 0.05, true); s.scene.add(cy);
+  [[0xffffff, 3.2, -4, 6, 5], [0x6fe0d0, 4, 6, 1, -3], [0xc08bff, 2.4, -5, -4, -2], [0xffffff, 1.2, 2, -3, 6]].forEach(([c, i, x, y, z]) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); s.scene.add(l); }); s.scene.add(new THREE.AmbientLight(0xffffff, 0.25));
   s.tick = (dt, t) => { if (!reduceMotion) { cy.rotation.x = Math.sin(t * 0.2) * 0.4; cy.rotation.z += dt * 0.05; } };
 }
 
@@ -43,10 +46,10 @@ function calabiYau(n = 5, steps = 14, color = 0x000000, opacity = 0.85) {
 {
   const cv = document.getElementById('forceCv'), cap = document.getElementById('fCap');
   const F = [
-    { n: 'Strong', v: 1, c: '#ff8a6b', carrier: 'gluons', range: 'about the width of a proton (10⁻¹⁵ m)', job: 'It glues quarks into protons and neutrons, and holds every atomic nucleus together against the electric push of its protons.' },
-    { n: 'Electromagnetic', v: 1 / 137, c: '#93f1f7', carrier: 'photons', range: 'unlimited, fading with distance', job: 'Light, electricity, magnetism, chemistry, the feel of a table under your hand: all electromagnetism.' },
-    { n: 'Weak', v: 1e-6, c: '#9ae187', carrier: 'W and Z bosons', range: 'about a thousandth of a proton’s width', job: 'It lets one kind of quark turn into another. That powers some radioactivity, and the first step of the fusion that makes the Sun shine.' },
-    { n: 'Gravity', v: 6e-39, c: '#b9c8ff', carrier: 'gravitons, if they exist (never detected)', range: 'unlimited, fading with distance', job: 'Between two protons it is about 10³⁸ times weaker than electromagnetism. It wins on large scales because masses only ever add up.' },
+    { n: 'Strong', v: 1, c: '#ff7a55', carrier: 'gluons', range: 'about the width of a proton (10⁻¹⁵ m)', job: 'It glues quarks into protons and neutrons, and holds every atomic nucleus together against the electric push of its protons.' },
+    { n: 'Electromagnetic', v: 1 / 137, c: '#6fd6ff', carrier: 'photons', range: 'unlimited, fading with distance', job: 'Light, electricity, magnetism, chemistry, the feel of a table under your hand: all electromagnetism.' },
+    { n: 'Weak', v: 1e-6, c: '#4fdc86', carrier: 'W and Z bosons', range: 'about a thousandth of a proton’s width', job: 'It lets one kind of quark turn into another. That powers some radioactivity, and the first step of the fusion that makes the Sun shine.' },
+    { n: 'Gravity', v: 6e-39, c: '#9d97ff', carrier: 'gravitons, if they exist (never detected)', range: 'unlimited, fading with distance', job: 'Between two protons it is about 10³⁸ times weaker than electromagnetism. It wins on large scales because masses only ever add up.' },
   ];
   let sel = 0, shown = F.map(() => 0);
   const s = sim(cv, { draw(ctx, w, h, t, dt) {
@@ -56,7 +59,7 @@ function calabiYau(n = 5, steps = 14, color = 0x000000, opacity = 0.85) {
     F.forEach((f, i) => {
       shown[i] += ((1) - shown[i]) * Math.min(1, dt * 4 + (reduceMotion ? 1 : 0));
       const y = 24 + i * rowH, bw = (X(f.v) - x0) * shown[i];
-      text(ctx, f.n, x0 - 12, y + rowH * 0.42, { c: i === sel ? '#fff' : '#a3a3a3', size: w < 500 ? 11 : 14, weight: 700, align: 'right' });
+      text(ctx, f.n, x0 - 12, y + rowH * 0.42, { c: i === sel ? '#fff' : '#a1a1a6', size: w < 500 ? 11 : 14, weight: 700, align: 'right' });
       ctx.fillStyle = i === sel ? f.c : '#3a3a3a'; ctx.fillRect(x0, y + rowH * 0.18, Math.max(3, bw), rowH * 0.5);
     });
     text(ctx, 'strength, each mark 10 billion times stronger →', x1, h - 6, { c: '#8a8a8a', size: 12, align: 'right' });
@@ -154,21 +157,21 @@ function calabiYau(n = 5, steps = 14, color = 0x000000, opacity = 0.85) {
     L = { X, Y };
     // black hole line: M = R c^2 / 2G; quantum line: M = h / (c R)
     const bh = r => r * 6.7e26, qu = r => 2.2e-42 / r;
-    ctx.beginPath(); ctx.moveTo(X(10 ** xa), Y(bh(10 ** xa))); ctx.lineTo(X(10 ** xb), Y(bh(10 ** xb))); ctx.lineTo(X(10 ** xa), Y(10 ** yb)); ctx.closePath(); ctx.fillStyle = 'rgba(185,200,255,0.10)'; ctx.fill();
-    ctx.beginPath(); ctx.moveTo(X(10 ** xa), Y(qu(10 ** xa))); ctx.lineTo(X(10 ** xb), Y(qu(10 ** xb))); ctx.lineTo(X(10 ** xa), Y(10 ** ya)); ctx.closePath(); ctx.fillStyle = 'rgba(154,225,135,0.10)'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(X(10 ** xa), Y(bh(10 ** xa))); ctx.lineTo(X(10 ** xb), Y(bh(10 ** xb))); ctx.lineTo(X(10 ** xa), Y(10 ** yb)); ctx.closePath(); ctx.fillStyle = 'rgba(157, 151, 255,0.10)'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(X(10 ** xa), Y(qu(10 ** xa))); ctx.lineTo(X(10 ** xb), Y(qu(10 ** xb))); ctx.lineTo(X(10 ** xa), Y(10 ** ya)); ctx.closePath(); ctx.fillStyle = 'rgba(79, 220, 134,0.10)'; ctx.fill();
     ctx.save(); ctx.beginPath(); ctx.rect(gx, gy - gh, gw, gh); ctx.clip();
-    ctx.lineWidth = 3; ctx.strokeStyle = '#b9c8ff'; ctx.beginPath(); ctx.moveTo(X(10 ** xa), Y(bh(10 ** xa))); ctx.lineTo(X(10 ** xb), Y(bh(10 ** xb))); ctx.stroke();
-    ctx.strokeStyle = '#9ae187'; ctx.beginPath(); ctx.moveTo(X(10 ** xa), Y(qu(10 ** xa))); ctx.lineTo(X(10 ** xb), Y(qu(10 ** xb))); ctx.stroke();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#9d97ff'; ctx.beginPath(); ctx.moveTo(X(10 ** xa), Y(bh(10 ** xa))); ctx.lineTo(X(10 ** xb), Y(bh(10 ** xb))); ctx.stroke();
+    ctx.strokeStyle = '#4fdc86'; ctx.beginPath(); ctx.moveTo(X(10 ** xa), Y(qu(10 ** xa))); ctx.lineTo(X(10 ** xb), Y(qu(10 ** xb))); ctx.stroke();
     ctx.restore();
-    text(ctx, 'Relativity: heavier than this collapses into a black hole', X(1e-24), Y(bh(1e-24)) - 14, { c: '#b9c8ff', size: 12, weight: 700 });
-    text(ctx, 'Quantum: smaller than this, everything is a blur', X(1e-31), Y(qu(1e-31)) + 24, { c: '#9ae187', size: 12, weight: 700 });
+    text(ctx, 'Relativity: heavier than this collapses into a black hole', X(1e-24), Y(bh(1e-24)) - 14, { c: '#9d97ff', size: 12, weight: 700 });
+    text(ctx, 'Quantum: smaller than this, everything is a blur', X(1e-31), Y(qu(1e-31)) + 24, { c: '#4fdc86', size: 12, weight: 700 });
     ctx.fillStyle = '#444'; ctx.fillRect(gx, gy, gw, 2); ctx.fillRect(gx, gy - gh, 2, gh);
     text(ctx, 'size →', gx + gw, gy + 22, { c: '#8a8a8a', size: 12, align: 'right' });
     text(ctx, 'mass ↑', gx + 8, gy - gh + 12, { c: '#8a8a8a', size: 12 });
     O.forEach((o, i) => {
       const x = X(o[1]), y = Y(o[2]), on = i === hover, planck = i === O.length - 1;
-      ctx.fillStyle = planck ? '#ff8a6b' : on ? C : '#ffffff'; ctx.beginPath(); ctx.arc(x, y, on || planck ? 7 : 5, 0, 7); ctx.fill();
-      text(ctx, o[0], x + (x > w * 0.6 ? -10 : 10), y + 4, { c: on ? C : planck ? '#ff8a6b' : '#d4d4d4', size: w > 600 ? 12 : 11, weight: 700, align: x > w * 0.6 ? 'right' : 'left' });
+      ctx.fillStyle = planck ? '#ff7a55' : on ? C : '#ffffff'; ctx.beginPath(); ctx.arc(x, y, on || planck ? 7 : 5, 0, 7); ctx.fill();
+      text(ctx, o[0], x + (x > w * 0.6 ? -10 : 10), y + 4, { c: on ? C : planck ? '#ff7a55' : '#d4d4d4', size: w > 600 ? 12 : 11, weight: 700, align: x > w * 0.6 ? 'right' : 'left' });
     });
   } });
   const pick = e => {
@@ -216,10 +219,10 @@ function calabiYau(n = 5, steps = 14, color = 0x000000, opacity = 0.85) {
   const rings = new THREE.Group();
   for (let i = -200; i <= 200; i += 1.2) { const rgeo = new THREE.TorusGeometry(0.505, 0.012, 6, 48); const m = new THREE.Mesh(rgeo, new THREE.MeshBasicMaterial({ color: 0x3a332a })); m.rotation.y = Math.PI / 2; m.position.x = i; rings.add(m); }
   hose.add(rings);
-  const ant = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 12), new THREE.MeshBasicMaterial({ color: 0xff8a6b })); hose.add(ant);
-  const trail = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.018, 6, 64, Math.PI * 1.6), new THREE.MeshBasicMaterial({ color: 0xff8a6b, transparent: true, opacity: 0.6 }));
+  const ant = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 12), new THREE.MeshBasicMaterial({ color: 0xff7a55 })); hose.add(ant);
+  const trail = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.018, 6, 64, Math.PI * 1.6), new THREE.MeshBasicMaterial({ color: 0xff7a55, transparent: true, opacity: 0.6 }));
   trail.rotation.y = Math.PI / 2; hose.add(trail);
-  const cy = calabiYau(5, 12, 0xe9d5b5, 0.8); cy.visible = false; s.scene.add(cy);
+  const cy = calabiYau(5, 12, 0x6fe0d0, 0.8); cy.visible = false; s.scene.add(cy);
   let z = 0, shape = 'hose';
   const say = () => {
     if (shape === 'cy') cap.innerHTML = '<strong>A slice of a Calabi–Yau shape.</strong> String theory needs six extra dimensions curled into a shape like this one (a 3D shadow of a 6D object). Its holes and twists would decide which particles exist. Nobody knows which shape, if any, is ours.';
@@ -247,7 +250,7 @@ function calabiYau(n = 5, steps = 14, color = 0x000000, opacity = 0.85) {
     const scale = Math.min(w, h) * 0.5 * Math.pow(14, z), cx = w / 2, cy = h / 2, k = clamp((z - 0.35) / 0.4, 0, 1);
     // the smooth view: a soft continuous sheet that fades as the network appears
     ctx.globalAlpha = 1 - k; ctx.fillStyle = '#2a2722'; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(233,213,181,0.25)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(111, 224, 208,0.25)'; ctx.lineWidth = 1;
     for (let i = -10; i <= 10; i++) { ctx.beginPath(); for (let j = 0; j <= 40; j++) { const u = j / 40 * 2 - 1, x = cx + u * w, y = cy + i * h / 14 + Math.sin(u * 3 + i) * 6; j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
     ctx.globalAlpha = k;
     ctx.strokeStyle = C; ctx.lineWidth = 1 + k * 2;
@@ -293,7 +296,7 @@ function calabiYau(n = 5, steps = 14, color = 0x000000, opacity = 0.85) {
       ctx.globalAlpha = 1; ctx.setLineDash([]); text(ctx, name, X(E0) + 6, Y(f(E0)) - 10, { c, size: 12, weight: 700 });
       ctx.fillStyle = c; ctx.beginPath(); ctx.arc(X(cut), Y(f(cut)), 6, 0, 7); ctx.fill();
     };
-    line(grav, '#b9c8ff', 'Gravity'); line(weak, '#9ae187', 'Weak'); line(em, '#93f1f7', 'Electromagnetic'); line(strong, '#ff8a6b', 'Strong');
+    line(grav, '#9d97ff', 'Gravity'); line(weak, '#4fdc86', 'Weak'); line(em, '#6fd6ff', 'Electromagnetic'); line(strong, '#ff7a55', 'Strong');
     ctx.fillStyle = '#fff'; ctx.fillRect(X(cut) - 1, gy - gh, 2, gh);
     ctx.fillStyle = '#444'; ctx.fillRect(gx, gy, gw, 2);
     text(ctx, 'today', gx, gy + 22, { c: '#8a8a8a', size: 12 });

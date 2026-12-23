@@ -1,6 +1,6 @@
 // Twenty-four true stories from the history of physics, maths and astronomy.
 // Each has a 30-second version (to retell) and a longer version.
-const C = { math: '#f3ea7a', motion: '#fbb65c', gravity: '#b9c8ff', light: '#93f1f7', quantum: '#9ae187', space: '#ffb0cf', holes: '#ff8a6b', galaxies: '#d4f07a', theories: '#e9d5b5' };
+const C = { math: '#ffd15c', motion: '#ff9f45', gravity: '#9d97ff', light: '#6fd6ff', quantum: '#4fdc86', space: '#ff8fbf', holes: '#ff7a55', galaxies: '#c08bff', theories: '#6fe0d0' };
 
 export const STORIES = [
   {
@@ -61,7 +61,7 @@ export const STORIES = [
       'Using his numbers, Christiaan Huygens worked out a speed of roughly 220,000 km per second. The true value is about 300,000 km/s, but the first measurement of light’s speed was within a third of the answer.',
     ],
     twist: 'Most scientists then believed light arrives instantly. A moon proved them wrong.',
-    art: (c) => `<rect width="400" height="500" fill="#111"/><circle cx="200" cy="250" r="160" fill="none" stroke="#333" stroke-width="6"/><circle cx="200" cy="250" r="30" fill="#fff"/><circle cx="200" cy="90" r="18" fill="${c}"/><circle cx="200" cy="410" r="18" fill="${c}"/><circle cx="330" cy="440" r="40" fill="#fbb65c"/><circle cx="292" cy="455" r="7" fill="#fff"/>`
+    art: (c) => `<rect width="400" height="500" fill="#111"/><circle cx="200" cy="250" r="160" fill="none" stroke="#333" stroke-width="6"/><circle cx="200" cy="250" r="30" fill="#fff"/><circle cx="200" cy="90" r="18" fill="${c}"/><circle cx="200" cy="410" r="18" fill="${c}"/><circle cx="330" cy="440" r="40" fill="#ff9f45"/><circle cx="292" cy="455" r="7" fill="#fff"/>`
   },
   {
     id: 'halley', ch: 'gravity', year: '1758', place: 'Dresden, Germany', field: 'Orbits',
@@ -85,7 +85,7 @@ export const STORIES = [
       'In England, John Couch Adams had made a similar calculation, and the two countries argued over the credit for years.',
     ],
     twist: 'It was discovered at a desk before anyone saw it in a telescope.',
-    art: (c) => `<rect width="400" height="500" fill="#111"/><circle cx="250" cy="200" r="90" fill="#93f1f7"/><rect x="40" y="380" width="300" height="34" fill="${c}" transform="rotate(-20 190 397)"/><polygon points="40,430 60,400 72,428" fill="#fff" transform="rotate(-20 190 397)"/>`
+    art: (c) => `<rect width="400" height="500" fill="#111"/><circle cx="250" cy="200" r="90" fill="#6fd6ff"/><rect x="40" y="380" width="300" height="34" fill="${c}" transform="rotate(-20 190 397)"/><polygon points="40,430 60,400 72,428" fill="#fff" transform="rotate(-20 190 397)"/>`
   },
   {
     id: 'helium', ch: 'quantum', year: '1868', place: 'India and England', field: 'Spectra',
@@ -109,7 +109,7 @@ export const STORIES = [
       'Physicists call it his “annus mirabilis”, the miracle year.',
     ],
     twist: 'His Nobel Prize was not for relativity, but for light coming in packets.',
-    art: (c) => `<rect width="400" height="500" fill="#111"/>${[0,1,2,3].map(i=>`<rect x="${60+i*40}" y="${90+i*40}" width="200" height="260" fill="${i===3?c:'#2a2a2a'}"/>`).join('')}<text x="${200}" y="${330}" font-family="Red Hat Display, Arial Black, sans-serif" font-weight="900" font-size="54" text-anchor="middle" fill="#000">E=mc²</text>`
+    art: (c) => `<rect width="400" height="500" fill="#111"/>${[0,1,2,3].map(i=>`<rect x="${60+i*40}" y="${90+i*40}" width="200" height="260" fill="${i===3?c:'#2a2a2a'}"/>`).join('')}<text x="${200}" y="${330}" font-family="Inter Variable, Arial Black, sans-serif" font-weight="900" font-size="54" text-anchor="middle" fill="#000">E=mc²</text>`
   },
   {
     id: 'eclipse1919', ch: 'gravity', year: '1919', place: 'Príncipe and Sobral', field: 'Curved space',
@@ -145,7 +145,7 @@ export const STORIES = [
       'The leading astronomer Henry Norris Russell persuaded her to write that the result was “almost certainly not real”. A few years later he reached the same conclusion himself. Her thesis is now often called one of the most important ever written in astronomy.',
     ],
     twist: 'She later became the first woman to head a department at Harvard.',
-    art: (c) => `<rect width="400" height="500" fill="#111"/><circle cx="200" cy="250" r="150" fill="${c}"/><text x="200" y="290" font-family="Red Hat Display, Arial Black, sans-serif" font-weight="900" font-size="120" text-anchor="middle" fill="#000">H He</text>`
+    art: (c) => `<rect width="400" height="500" fill="#111"/><circle cx="200" cy="250" r="150" fill="${c}"/><text x="200" y="290" font-family="Inter Variable, Arial Black, sans-serif" font-weight="900" font-size="120" text-anchor="middle" fill="#000">H He</text>`
   },
   {
     id: 'chandra', ch: 'space', year: '1930', place: 'At sea, Arabian Sea', field: 'Dead stars',
@@ -169,7 +169,7 @@ export const STORIES = [
       'Nearby at Princeton, a team led by Robert Dicke was building an instrument to search for the leftover heat of the Big Bang. When they heard about the hiss, they knew instantly what it was, and Dicke reportedly told his colleagues they had been scooped. Penzias and Wilson won the Nobel Prize in 1978.',
     ],
     twist: 'A small part of the static on an old untuned television was this same afterglow.',
-    art: (c) => `<rect width="400" height="500" fill="#111"/><path d="M60 380 L300 220 L340 300 L100 420 Z" fill="${c}"/><rect x="80" y="400" width="40" height="70" fill="${c}"/><ellipse cx="300" cy="185" rx="28" ry="18" fill="#fff"/><circle cx="322" cy="170" r="11" fill="#fff"/><polygon points="332,168 346,172 332,176" fill="#fbb65c"/>`
+    art: (c) => `<rect width="400" height="500" fill="#111"/><path d="M60 380 L300 220 L340 300 L100 420 Z" fill="${c}"/><rect x="80" y="400" width="40" height="70" fill="${c}"/><ellipse cx="300" cy="185" rx="28" ry="18" fill="#fff"/><circle cx="322" cy="170" r="11" fill="#fff"/><polygon points="332,168 346,172 332,176" fill="#ff9f45"/>`
   },
   {
     id: 'bell', ch: 'space', year: '1967', place: 'Cambridge, England', field: 'Pulsars',
@@ -205,7 +205,7 @@ export const STORIES = [
       'In one frame, Earth is a tiny bluish dot, less than a single pixel, sitting in a streak of scattered sunlight. Sagan wrote that every person you have ever heard of lived out their life on that mote of dust.',
     ],
     twist: 'Voyager 1 is still sending signals home, now more than 20 billion km away.',
-    art: (c) => `<rect width="400" height="500" fill="#111"/><path d="M0 0 L400 0 L400 60 L0 260 Z" fill="${c}" opacity="0.28"/><path d="M0 120 L400 0 L400 30 L0 200 Z" fill="${c}" opacity="0.35"/><circle cx="250" cy="96" r="5" fill="#93f1f7"/>`
+    art: (c) => `<rect width="400" height="500" fill="#111"/><path d="M0 0 L400 0 L400 60 L0 260 Z" fill="${c}" opacity="0.28"/><path d="M0 120 L400 0 L400 30 L0 200 Z" fill="${c}" opacity="0.35"/><circle cx="250" cy="96" r="5" fill="#6fd6ff"/>`
   },
   {
     id: 'ligo', ch: 'gravity', year: '2015', place: 'Louisiana and Washington', field: 'Spacetime',
@@ -277,7 +277,7 @@ export const STORIES = [
       'On 4 July 2012 the two big experiments, ATLAS and CMS, both announced a new particle at about 125 GeV. Higgs, then 83, was in the audience and wiped away tears. He and Englert won the Nobel Prize in 2013.',
     ],
     twist: 'Higgs disliked the nickname “the God particle”, invented for a book title.',
-    art: (c) => `<rect width="400" height="500" fill="#111"/><circle cx="200" cy="250" r="160" fill="none" stroke="${c}" stroke-width="10"/>${Array.from({length:14},(_,i)=>{const a=i/14*6.283;return `<line x1="200" y1="250" x2="${200+Math.cos(a)*(60+(i%4)*30)}" y2="${250+Math.sin(a)*(60+(i%4)*30)}" stroke="#fff" stroke-width="3"/>`}).join('')}<circle cx="200" cy="250" r="12" fill="#f3ea7a"/>`
+    art: (c) => `<rect width="400" height="500" fill="#111"/><circle cx="200" cy="250" r="160" fill="none" stroke="${c}" stroke-width="10"/>${Array.from({length:14},(_,i)=>{const a=i/14*6.283;return `<line x1="200" y1="250" x2="${200+Math.cos(a)*(60+(i%4)*30)}" y2="${250+Math.sin(a)*(60+(i%4)*30)}" stroke="#fff" stroke-width="3"/>`}).join('')}<circle cx="200" cy="250" r="12" fill="#ffd15c"/>`
   },
   {
     id: 'superstrings', ch: 'theories', year: '1984', place: 'Aspen, Colorado', field: 'String theory',

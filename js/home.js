@@ -8,7 +8,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { sim, reduceMotion, COL, rng } from './site.js';
 import { planetTexture, planetMaterial, ringMesh, glowTexture, starfield, pointMaterial, imageTexture, skyDome, atmosphere, cloudShell } from './planets.js';
 import { bloom } from './gl.js';
-import { STORIES, storyArt, STORY_COL } from './stories-data.js';
+import { STORIES, storyArt } from './stories-data.js';
 
 /* ================= HERO: a galaxy you can turn and fly into ================= */
 (function galaxy() {
@@ -32,7 +32,7 @@ import { STORIES, storyArt, STORY_COL } from './stories-data.js';
   const disc = new THREE.Mesh(new THREE.PlaneGeometry(RW * 2, RW * 2), discMat); disc.rotation.x = -Math.PI / 2; galaxyGroup.add(disc);
   // a second, softer copy just above and below makes the disc look thick from the side
   for (const dy of [-0.18, 0.18]) { const d2 = new THREE.Mesh(disc.geometry, new THREE.MeshBasicMaterial({ map: discTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.28, side: THREE.DoubleSide })); d2.rotation.x = -Math.PI / 2; d2.position.y = dy; d2.scale.setScalar(0.985); galaxyGroup.add(d2); }
-  const N = innerWidth < 700 ? 14000 : 30000; document.getElementById('starCount').textContent = N.toLocaleString('en-US');
+  const N = innerWidth < 700 ? 14000 : 30000;
   const r = rng(42); const gauss = () => { let u = 0, v = 0; while (!u) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), size = new Float32Array(N);
   const cCore = new THREE.Color('#ffe9c4'), cArm = new THREE.Color('#bcd3ff'), tmp = new THREE.Color();
@@ -68,48 +68,26 @@ import { STORIES, storyArt, STORY_COL } from './stories-data.js';
   // the galaxy leans gently towards the pointer
   let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
   // scroll to fly in
-  const hero = document.querySelector('.hero'), dive = document.getElementById('dive');
+  const hero = document.querySelector('.hero'), dive = document.getElementById('dive'), words = document.getElementById('heroText');
   let visible = true, last = performance.now(), dist = reduceMotion ? 33 : 78, raf = 0;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(host);
   function loop(now) {
     const dt = Math.min((now - last) / 1000, 0.05); last = now;
     const rect = hero.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, -rect.top / (rect.height - innerHeight + 64)));
-    const target = 33 - p * 26; dist += (target - dist) * Math.min(1, dt * (dist > 40 ? 1.4 : 6));
+    const p = Math.min(1, Math.max(0, -rect.top / (rect.height - innerHeight)));
+    const target = (innerWidth < 760 ? 44 : 31) - p * (innerWidth < 760 ? 25 : 16); dist += (target - dist) * Math.min(1, dt * (dist > 40 ? 1.4 : 6));
     const dir = camera.position.clone().sub(controls.target).normalize();
     camera.position.copy(controls.target).addScaledVector(dir, dist);
-    dive.classList.toggle('on', p > 0.45);
+    { const w = host.clientWidth, h = host.clientHeight; camera.setViewOffset(w, h, 0, -h * 0.17 * Math.max(0, 1 - p * 2), w, h); } // the galaxy starts below the title and rises to the middle
+    words.style.opacity = Math.max(0, 1 - p * 3.4); words.style.transform = `translate3d(0, ${-p * 160}px, 0)`; words.style.visibility = p > 0.32 ? 'hidden' : 'visible';
+    host.style.opacity = 1 - Math.max(0, p - 0.82) / 0.18;
+    dive.classList.toggle('on', p > 0.42 && p < 0.94);
     if (!reduceMotion) { galaxyGroup.rotation.y += dt * 0.04; galaxyGroup.rotation.x += (0.15 + my * 0.25 - galaxyGroup.rotation.x) * dt * 2; galaxyGroup.rotation.z += (mx * 0.2 - galaxyGroup.rotation.z) * dt * 2; }
     controls.update(); fx.render();
     raf = visible ? requestAnimationFrame(loop) : 0;
   }
   raf = requestAnimationFrame(loop);
 })();
-
-/* ================= small orbit tile ================= */
-(function miniOrbit() {
-  const cv = document.getElementById('miniOrbit'); if (!cv) return;
-  const trail = [];
-  sim(cv, { draw(ctx, w, h, t) {
-    ctx.fillStyle = '#0d0d0d'; ctx.fillRect(0, 0, w, h);
-    const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.32;
-    ctx.fillStyle = COL.gravity; ctx.beginPath(); ctx.arc(cx, cy, R * 0.34, 0, 7); ctx.fill();
-    const a = t * 0.9, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R * 0.92;
-    trail.push([x, y]); if (trail.length > 70) trail.shift();
-    trail.forEach(([px, py], i) => { ctx.fillStyle = `rgba(255,255,255,${i / 140})`; ctx.fillRect(px - 1.5, py - 1.5, 3, 3); });
-    // the fall towards the planet, and the sideways speed
-    const ux = (cx - x) / R, uy = (cy - y) / R;
-    arrow(ctx, x, y, x + ux * 34, y + uy * 34, COL.motion);
-    arrow(ctx, x, y, x - Math.sin(a) * 40, y + Math.cos(a) * 40 * 0.92, COL.light);
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fill();
-  } });
-})();
-
-export function arrow(ctx, x1, y1, x2, y2, c, wdt = 3) {
-  const a = Math.atan2(y2 - y1, x2 - x1);
-  ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = wdt; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(x2 + Math.cos(a) * 4, y2 + Math.sin(a) * 4); ctx.lineTo(x2 - Math.cos(a - 0.5) * 11, y2 - Math.sin(a - 0.5) * 11); ctx.lineTo(x2 - Math.cos(a + 0.5) * 11, y2 - Math.sin(a + 0.5) * 11); ctx.fill();
-}
 
 /* ================= worlds: weigh yourself ================= */
 (function worlds() {
@@ -128,7 +106,7 @@ export function arrow(ctx, x1, y1, x2, y2, c, wdt = 3) {
   const list = document.getElementById('worldList');
   W.forEach((w, i) => {
     const li = document.createElement('li'); const b = document.createElement('button');
-    b.textContent = w.n.replace('The ', ''); b.setAttribute('aria-pressed', w.k === 'earth'); b.dataset.i = i;
+    b.innerHTML = `<i style="background-image:url(img/planets/${w.k}.jpg)"></i>${w.n.replace('The ', '')}`; b.setAttribute('aria-pressed', w.k === 'earth'); b.dataset.i = i;
     li.appendChild(b); list.appendChild(li);
   });
 
@@ -150,17 +128,20 @@ export function arrow(ctx, x1, y1, x2, y2, c, wdt = 3) {
     if (w.k === 'saturn') { ring = ringMesh(1.95 * 0.98, 1.95 * 1.97); ring.rotation.x = -Math.PI / 2 + 0.42; holder.add(ring); mesh.scale.setScalar(0.82); }
     mesh.scale.setScalar(w.k === 'saturn' ? 0.82 : 1);
     document.getElementById('worldDisc').style.setProperty('--wc', w.c);
-    document.getElementById('worldName').textContent = w.n;
+    document.getElementById('worldName').textContent = w.n.replace('The', 'the');
     document.getElementById('worldFact').textContent = w.f;
     list.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
     weigh();
-    host.animate([{ opacity: 0, transform: 'scale(0.96)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(0.22,1,0.36,1)' });
+    host.animate([{ opacity: 0, transform: 'scale(0.94)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 600, easing: 'cubic-bezier(0.16,1,0.3,1)' });
   }
   const input = document.getElementById('myMass'), out = document.getElementById('worldWeigh');
+  let shown = 70, target = 70, cr = 0; // the number rolls to its new value and can be redirected on the way
+  const put = () => { out.textContent = `${shown < 10 ? shown.toFixed(1) : Math.round(shown)} kg`; };
+  function count(kg) { target = kg; if (reduceMotion) { shown = kg; return put(); } if (!cr) cr = requestAnimationFrame(function f() { shown += (target - shown) * 0.16; if (Math.abs(target - shown) < 0.04) { shown = target; cr = 0; } else cr = requestAnimationFrame(f); put(); }); }
   function weigh() {
     const m = Math.max(0, +input.value || 0), w = W[cur];
     const kg = m * w.g; const jump = w.g ? 0.5 / w.g : 0;
-    out.innerHTML = `<b>${kg < 10 ? kg.toFixed(1) : Math.round(kg)} kg</b>is what bathroom scales would read here. A 50 cm jump on Earth becomes ${jump >= 1 ? jump.toFixed(1) + ' m' : Math.round(jump * 100) + ' cm'}.`;
+    count(kg); document.getElementById('worldJump').textContent = `A 50 cm jump at home becomes ${jump >= 1 ? jump.toFixed(1) + ' m' : Math.round(jump * 100) + ' cm'} here.`;
   }
   input.addEventListener('input', weigh);
   list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
@@ -173,140 +154,21 @@ export function arrow(ctx, x1, y1, x2, y2, c, wdt = 3) {
   show(3);
 })();
 
-/* ================= chapter sheet art ================= */
-const ART = {
-  math(ctx, w, h, t) {
-    const R = h * 0.28, cx = w * 0.25, cy = h / 2, a = t * 1.2;
-    ctx.strokeStyle = '#333'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
-    const px = cx + Math.cos(a) * R, py = cy - Math.sin(a) * R;
-    ctx.strokeStyle = COL.math; ctx.lineWidth = 4; ctx.beginPath();
-    for (let x = 0; x < w * 0.68; x += 3) { const y = cy - Math.sin(a - x / (R * 0.9)) * R; x === 0 ? ctx.moveTo(cx + R + 20 + x, y) : ctx.lineTo(cx + R + 20 + x, y); }
-    ctx.stroke();
-    ctx.setLineDash([6, 8]); ctx.strokeStyle = '#777'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(cx + R + 20, py); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px, py, 8, 0, 7); ctx.fill();
-    ctx.fillStyle = COL.math; ctx.beginPath(); ctx.arc(cx + R + 20, py, 8, 0, 7); ctx.fill();
-  },
-  motion(ctx, w, h, t) {
-    const g = h * 0.9, vx = w * 0.32, vy = h * 0.95;
-    for (let k = 0; k < 3; k++) {
-      const T = (t + k * 0.7) % 2.1; const ang = 0.55 + k * 0.28;
-      ctx.strokeStyle = k === 0 ? COL.motion : k === 1 ? '#fff' : COL.math; ctx.lineWidth = 3; ctx.beginPath();
-      for (let s = 0; s <= T; s += 0.02) { const x = 30 + vx * Math.cos(ang) * s * 1.6, y = h - 30 - (vy * Math.sin(ang) * s * 1.6 - 0.5 * g * (s * 1.6) ** 2); if (y > h - 29) break; s === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
-      ctx.stroke();
-    }
-    ctx.fillStyle = '#333'; ctx.fillRect(0, h - 26, w, 26);
-  },
-  gravity(ctx, w, h, t) {
-    const cx = w * 0.42, cy = h / 2, a = w * 0.34, e = 0.6, b = a * Math.sqrt(1 - e * e), fx = cx + a * e;
-    ctx.strokeStyle = '#333'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(cx, cy, a, b, 0, 0, 7); ctx.stroke();
-    let M = t * 1.1, E = M; for (let i = 0; i < 6; i++) E = M + e * Math.sin(E);
-    const x = cx + a * Math.cos(E), y = cy + b * Math.sin(E);
-    ctx.fillStyle = COL.gravity; ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.moveTo(fx, cy);
-    for (let k = 0; k <= 20; k++) { const EE = E - k * 0.03 * (1 - e * Math.cos(E)); ctx.lineTo(cx + a * Math.cos(EE), cy + b * Math.sin(EE)); }
-    ctx.fill(); ctx.globalAlpha = 1;
-    ctx.fillStyle = COL.motion; ctx.beginPath(); ctx.arc(fx, cy, 16, 0, 7); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 8, 0, 7); ctx.fill();
-  },
-  light(ctx, w, h, t) {
-    const cols = ['#ff5a5a', COL.math, COL.quantum, COL.light, '#8a7dff'];
-    cols.forEach((c, i) => {
-      const lam = 120 - i * 18, y0 = h * (0.2 + i * 0.15);
-      ctx.strokeStyle = c; ctx.lineWidth = 3; ctx.beginPath();
-      for (let x = 0; x < w; x += 3) { const y = y0 + Math.sin((x - t * 120) / lam * Math.PI * 2) * 12; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-      ctx.stroke();
-    });
-  },
-  quantum(ctx, w, h, t) {
-    const r = rng(7); const cx = w / 2, cy = h / 2, s = Math.min(w, h) * 0.2;
-    for (let i = 0; i < 1500; i++) {
-      // a 2p-like dumbbell cloud: sample and wobble
-      const u = r(), v = r(), z = (r() - 0.5) * 2; const lobe = z > 0 ? 1 : -1;
-      const rad = s * (0.4 + Math.sqrt(-Math.log(u + 1e-6)) * 0.6);
-      const x = cx + Math.cos(v * 6.283 + t * 0.4) * rad * 0.55, y = cy + lobe * (rad * 0.9) * Math.abs(z) ** 0.4 + Math.sin(t * 3 + i) * 1.5;
-      ctx.fillStyle = i % 9 ? COL.quantum : '#fff'; ctx.globalAlpha = 0.5; ctx.fillRect(x, y, 2, 2);
-    }
-    ctx.globalAlpha = 1; ctx.fillStyle = COL.motion; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, 7); ctx.fill();
-  },
-  space(ctx, w, h, t) {
-    const cx = w / 2, cy = h / 2, U = Math.min(w, h) * 0.075;
-    const P = [[1.1, 4, '#a3a3a3'], [1.7, 6, '#ffcf8a'], [2.4, 6, '#93c4ff'], [3.1, 5, '#ff8a6b'], [4.3, 12, '#f0c89a'], [5.6, 10, '#f3ea7a']];
-    P.forEach(([d, r, c], i) => { ctx.strokeStyle = '#262626'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy, d * U * 1.6, d * U * 0.55, 0, 0, 7); ctx.stroke();
-      const a = t * 1.4 / Math.pow(d, 1.5) + i * 1.7; const x = cx + Math.cos(a) * d * U * 1.6, y = cy + Math.sin(a) * d * U * 0.55;
-      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r * 0.7, 0, 7); ctx.fill();
-      if (i === 5) { ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y, r * 1.4, r * 0.4, -0.3, 0, 7); ctx.stroke(); } });
-    ctx.fillStyle = COL.math; ctx.beginPath(); ctx.arc(cx, cy, U * 0.9, 0, 7); ctx.fill();
-  },
-  holes(ctx, w, h, t) {
-    const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.14;
-    for (let i = 0; i < 900; i++) { const a = i / 900 * 6.283 * 3 + t * (0.6 + (i % 7) * 0.05), rr = R * (1.7 + (i % 37) / 37 * 1.6); const x = cx + Math.cos(a) * rr * 1.5, y = cy + Math.sin(a) * rr * 0.32; if (Math.sin(a) < 0 && Math.abs(x - cx) < R * 1.05) continue; ctx.fillStyle = i % 5 ? COL.holes : '#ffe2b8'; ctx.globalAlpha = 0.6; ctx.fillRect(x, y, 2, 2); }
-    ctx.globalAlpha = 1; ctx.strokeStyle = COL.holes; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(cx, cy - R * 0.2, R * 1.35, R * 1.35, 0, Math.PI, 0); ctx.stroke();
-    ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
-    ctx.strokeStyle = '#ffe2b8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R * 1.02, 0, 7); ctx.stroke();
-  },
-  galaxies(ctx, w, h, t) {
-    const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.3;
-    const r = rng(12); for (let i = 0; i < 260; i++) { ctx.fillStyle = '#fff'; ctx.globalAlpha = 0.2 + r() * 0.5; ctx.fillRect(r() * w, r() * h, 1.5, 1.5); }
-    ctx.globalAlpha = 1;
-    for (let k = 0; k < 4; k++) { const a0 = k * 1.57 + 0.3 + Math.sin(t * 0.5) * 0.08; ctx.strokeStyle = COL.galaxies; ctx.lineWidth = 6 - k; ctx.beginPath(); ctx.arc(cx, cy, R, a0, a0 + 0.8 + k * 0.1); ctx.stroke(); }
-    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.35); g.addColorStop(0, '#ffe8b8'); g.addColorStop(1, 'rgba(255,232,184,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 0.35, 0, 7); ctx.fill();
-  },
-  theories(ctx, w, h, t) {
-    const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.26;
-    [[1, 2, COL.theories, 4], [0.66, 3, '#fff', 3], [0.36, 5, COL.holes, 3]].forEach(([s, n, c, lw], k) => {
-      ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.beginPath();
-      for (let i = 0; i <= 200; i++) { const th = i / 200 * 6.283, rr = R * s * (1 + 0.16 * Math.sin(n * th) * Math.cos(t * (1.6 + k))); const x = cx + Math.cos(th) * rr, y = cy + Math.sin(th) * rr; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-      ctx.stroke();
-    });
-  },
-};
-document.querySelectorAll('canvas[data-art]').forEach(cv => {
-  const f = ART[cv.dataset.art];
-  sim(cv, { draw(ctx, w, h, t) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h); f(ctx, w, h, t); } });
-});
-
 /* ================= story tiles ================= */
 (function tiles() {
   const box = document.getElementById('storyTiles'); if (!box) return;
   const pick = ['eratosthenes', 'galileo', 'newton', 'neptune', 'helium', 'hammer', 'penzias', 'paledot'];
-  box.innerHTML = pick.map(id => {
-    const s = STORIES.find(x => x.id === id);
-    return `<a class="stile" href="stories.html#${s.id}" style="--sc:${STORY_COL[s.ch]}">
-      <div class="stile__pic">${storyArt(s)}</div>
-      <div class="stile__strip"><div class="r1"><span>${s.year}</span><span>${s.field}</span></div><div class="r2">${s.title}</div></div></a>`;
-  }).join('');
-  const more = document.querySelector('.stories-teaser .btn'); if (more) more.firstChild.textContent = `All ${STORIES.length} stories `;
-})();
-
-/* ================= the night sky teaser: real stars around Orion, drawn flat ================= */
-(function skyTeaser() {
-  const cv = document.getElementById('skyTeaser'); if (!cv) return;
-  let data = null;
-  new IntersectionObserver(async ([e], io) => { if (!e.isIntersecting) return; io.disconnect(); data = await import('./sky-data.js'); }, { rootMargin: '400px' }).observe(cv);
-  const ORI = ['Ori', 'Tau', 'CMa', 'CMi', 'Gem', 'Lep'];
-  sim(cv, { draw(ctx, w, h, t) {
-    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h);
-    if (!data) return;
-    const c0 = 92, d0 = 5, sc = Math.min(w, h) / 62; // degrees to pixels, centred near Orion
-    const P = (ra, dec) => [w / 2 - (ra - c0) * sc * Math.cos(dec * Math.PI / 180), h / 2 - (dec - d0) * sc];
-    ctx.lineWidth = 1.5;
-    ORI.forEach(k => { ctx.strokeStyle = k === 'Ori' ? 'rgba(255,176,207,0.85)' : 'rgba(185,200,255,0.35)'; (data.LINES[k] || []).forEach(seg => { ctx.beginPath(); seg.forEach(([ra, dec], i) => { const [x, y] = P(ra, dec); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); }); });
-    data.STARS.forEach(([ra, dec, m, bv], i) => {
-      const [x, y] = P(ra, dec); if (x < -10 || x > w + 10 || y < -10 || y > h + 10) return;
-      const tw = 1 + 0.15 * Math.sin(t * 2 + i);
-      const r = Math.max(0.6, (6.5 - m) * 0.75) * tw;
-      ctx.fillStyle = bv > 1.2 ? '#ffc9a8' : bv > 0.6 ? '#fff1d6' : bv < 0 ? '#c9d8ff' : '#ffffff';
-      ctx.globalAlpha = Math.min(1, (6.8 - m) / 3); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
-    });
-    ctx.globalAlpha = 1;
-    [['Betelgeuse', 88.79, 7.41], ['Rigel', 78.63, -8.2], ['Sirius', 101.29, -16.72], ['Aldebaran', 68.98, 16.51], ['Procyon', 114.83, 5.22]].forEach(([n, ra, dec]) => { const [x, y] = P(ra, dec); ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.font = '500 13px "Red Hat Text", sans-serif'; ctx.fillText(n, x + 10, y + 4); });
-  } });
+  box.innerHTML = pick.map(id => { const s = STORIES.find(x => x.id === id); return `<a class="tale" href="stories.html#${s.id}"><div class="tale__pic">${storyArt(s)}</div><span>${s.year}</span><b>${s.title}</b></a>`; }).join('');
+  document.getElementById('allStories').textContent = `All ${STORIES.length} stories`;
 })();
 
 /* ---------- go and play: the live tiles ---------- */
 { const cv = document.getElementById('playMoon');
   if (cv) { const m = moon(new Date()), c = homeCity(); document.getElementById('playMoonText').textContent = `Right now the Moon is ${Math.round(m.lit * 100)}% lit and ${m.waxing ? 'growing' : 'shrinking'}. See which planets are up over ${c[0]}, and when to look.`;
     new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect(); moonMap(map => drawMoon(cv, cv.clientWidth || 200, m, map, c[1] < 0)); }, { rootMargin: '300px' }).observe(cv); }
-  const got = stamps(), n = STAMPS.filter(s => got[s[0]]).length, d = document.getElementById('playDots'); if (d) { d.innerHTML = STAMPS.map(s => `<i class="${got[s[0]] ? 'on' : ''}"></i>`).join(''); if (n) document.getElementById('playPass').textContent = `${n} of ${STAMPS.length} stamps so far. ${n < STAMPS.length ? 'Which one is next?' : 'All of them. Extraordinary.'}`; }
-  const sc = document.getElementById('playScale'); // circles inside circles, each ten times wider than the last, zooming for ever
-  if (sc) sim(sc, { draw(x, w, h, t) { x.clearRect(0, 0, w, h); const cx = w / 2, cy = h, z = (reduceMotion ? 0.35 : t * 0.16) % 1; for (let k = 4; k >= -3; k--) { const r = Math.pow(10, (k - z) * 0.42) * w * 0.17; if (r > w * 3) continue; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fillStyle = ((k + Math.floor(reduceMotion ? 0 : t * 0.16)) & 1) ? '#9ae187' : '#000'; x.fill(); } } });
+  const n = STAMPS.filter(x => stamps()[x[0]]).length; if (n) document.getElementById('playPass').textContent = `Your passport: ${n} of ${STAMPS.length} stamps`;
+  const sc = document.getElementById('playScale'); // rings inside rings, each wider than the last, zooming for ever
+  if (sc) sim(sc, { draw(x, w, h, t) { x.fillStyle = '#000'; x.fillRect(0, 0, w, h); const cx = w / 2, cy = h * 0.52, z = (reduceMotion ? 0.35 : t * 0.14) % 1, C = ['#ffd15c', '#ff9f45', '#ff7a55', '#ff8fbf', '#c08bff', '#9d97ff', '#6fd6ff', '#6fe0d0'], base = Math.floor(reduceMotion ? 0 : t * 0.14);
+    for (let k = 6; k >= -5; k--) { const r = Math.pow(10, (k - z) * 0.26) * h * 0.16; if (r > w * 1.4) continue; const c = C[(((k + base) % 8) + 8) % 8], g = x.createRadialGradient(cx, cy, r * 0.55, cx, cy, r); g.addColorStop(0, 'rgba(0,0,0,0.9)'); g.addColorStop(1, c + '55'); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fillStyle = g; x.fill(); x.lineWidth = 1.5; x.strokeStyle = c; x.stroke(); } } });
+  if (sc) sim(sc, { draw(x, w, h, t) { x.clearRect(0, 0, w, h); const cx = w / 2, cy = h, z = (reduceMotion ? 0.35 : t * 0.16) % 1; for (let k = 4; k >= -3; k--) { const r = Math.pow(10, (k - z) * 0.42) * w * 0.17; if (r > w * 3) continue; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fillStyle = ((k + Math.floor(reduceMotion ? 0 : t * 0.16)) & 1) ? '#4fdc86' : '#000'; x.fill(); } } });
 }

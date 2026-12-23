@@ -4,7 +4,7 @@ import { initHero, stage3d, sampleOrbital, dotTexture } from './heroes.js';
 import { label, text } from './draw.js';
 
 initHero('quantum');
-const BG = '#0d0d0d';
+const BG = '#0e0e10';
 
 /* ---------- 1. atoms in 3D ---------- */
 {
@@ -39,7 +39,7 @@ const nmColour = nm => {
     acc += dt * bright * 3;
     while (acc > 1) { acc--; photons.push({ x: 20, y: h * 0.15 + Math.random() * h * 0.2, tx: plateX, ty: h * 0.3 + Math.random() * h * 0.45 }); }
     ctx.fillStyle = '#9aa3ad'; ctx.fillRect(plateX, h * 0.22, 26, h * 0.62);
-    text(ctx, 'sodium metal', plateX + 13, h * 0.92, { c: '#a3a3a3', size: 12, align: 'center' });
+    text(ctx, 'sodium metal', plateX + 13, h * 0.92, { c: '#a1a1a6', size: 12, align: 'center' });
     // lamp
     ctx.fillStyle = col; ctx.beginPath(); ctx.arc(26, h * 0.24, 16, 0, 7); ctx.fill();
     photons = photons.filter(p => {
@@ -82,7 +82,7 @@ const nmColour = nm => {
       if (wait > 0) { wait -= dt; if (wait <= 0 && n > 2) { const lam = 1240 / (13.6 * (1 / 4 - 1 / (n * n))); photon = { lam, x: lx + lw * 0.5, y: yOf(n), t: 0 }; emitted.push(Math.round(lam)); n = 2; cap.innerHTML = `Drop to rung 2: a photon of <strong>${Math.round(lam)} nm</strong>.`; } }
       const ey = yOf(n); ctx.fillStyle = COL.quantum; ctx.beginPath(); ctx.arc(lx + lw * 0.5, ey - 6, 9, 0, 7); ctx.fill();
     } else {
-      text(ctx, el === 'He' ? 'Helium has its own ladder: a different set of colours.' : 'Sodium’s famous pair of yellow lines (street lights used to glow with them).', lx, top + 20, { c: '#a3a3a3', size: 14 });
+      text(ctx, el === 'He' ? 'Helium has its own ladder: a different set of colours.' : 'Sodium’s famous pair of yellow lines (street lights used to glow with them).', lx, top + 20, { c: '#a1a1a6', size: 14 });
       LINES[el].forEach((l, i) => { const y = top + 60 + i * 30; ctx.fillStyle = nmColour(l); ctx.fillRect(lx, y, (l - 380) / 320 * lw, 10); text(ctx, l + ' nm', lx + lw + 10, y + 10, { c: '#888', size: 12 }); });
     }
     if (photon) {
@@ -134,7 +134,7 @@ const nmColour = nm => {
     for (let i = 0; i < hits.length; i++) { const r = ((i * 2654435761) % 1000) / 1000; ctx.globalAlpha = 0.7; ctx.fillRect(scrX + 12 + r * 60, cy + hits[i] * h * 0.45, 2, 2); }
     ctx.globalAlpha = 1;
     let mx = 1; for (const c of counts) mx = Math.max(mx, c);
-    for (let i = 0; i < 200; i++) { const y = cy + (i / 100 - 1) * h * 0.45, L = counts[i] / mx * (w - scrX - 110); ctx.fillStyle = 'rgba(154,225,135,0.7)'; ctx.fillRect(scrX + 84, y, L, h * 0.45 / 100 + 0.5); }
+    for (let i = 0; i < 200; i++) { const y = cy + (i / 100 - 1) * h * 0.45, L = counts[i] / mx * (w - scrX - 110); ctx.fillStyle = 'rgba(79, 220, 134,0.7)'; ctx.fillRect(scrX + 84, y, L, h * 0.45 / 100 + 0.5); }
     document.getElementById('dsN').textContent = hits.length.toLocaleString('en-US') + ' electrons so far';
   } });
   const clear = () => { hits = []; counts.fill(0); flying = []; };
@@ -161,7 +161,7 @@ const nmColour = nm => {
     });
     ctx.fillStyle = '#222'; ctx.fillRect(scr, 0, 6, h);
     const halfW = Math.min(h / 2, Math.tan(Math.min(1.2, spread)) * (scr - sx) * 0.6 + gap / 2);
-    ctx.fillStyle = 'rgba(154,225,135,0.4)'; ctx.fillRect(scr + 8, cy - halfW, 14, halfW * 2);
+    ctx.fillStyle = 'rgba(79, 220, 134,0.4)'; ctx.fillRect(scr + 8, cy - halfW, 14, halfW * 2);
     if (parts.length > 900) parts.splice(0, parts.length - 900);
   } });
   bindRange('unW', v => Math.round(v * 100) + '%', v => {
@@ -184,7 +184,7 @@ const nmColour = nm => {
     text(ctx, 'particle energy', 14, ground - unit - 8, { c: COL.quantum, size: 12 });
     // the wave: oscillating on the left, decaying inside, small on the right
     const p = P(), amp = 26, k = 0.12;
-    ctx.strokeStyle = 'rgba(154,225,135,0.7)'; ctx.lineWidth = 2.5; ctx.beginPath();
+    ctx.strokeStyle = 'rgba(79, 220, 134,0.7)'; ctx.lineWidth = 2.5; ctx.beginPath();
     for (let x = 0; x < w; x += 2) {
       let y;
       if (x < bx) y = Math.sin(k * x - t * 6) * amp;
@@ -192,7 +192,7 @@ const nmColour = nm => {
       else y = Math.sin(k * x - t * 6) * amp * Math.sqrt(p);
       const Y = h * 0.22 + y; x ? ctx.lineTo(x, Y) : ctx.moveTo(x, Y);
     }
-    ctx.stroke(); text(ctx, 'the particle’s wave', 14, 22, { c: '#a3a3a3', size: 12 });
+    ctx.stroke(); text(ctx, 'the particle’s wave', 14, 22, { c: '#a1a1a6', size: 12 });
     acc += dt * 6; while (acc > 1) { acc--; balls.push({ x: 10, v: 260, decided: false, pass: false }); fired++; }
     balls = balls.filter(b => {
       if (!b.decided && b.x + b.v * dt >= bx - 8) { b.decided = true; b.pass = Math.random() < p; if (b.pass) { through++; b.x = bx + bw + 8; } else b.v = -b.v; }

@@ -28,7 +28,7 @@ export function stage3d(host, { camPos = [0, 4, 10], fov = 45, controls = true, 
   if (fx) renderer.setClearColor(0x000000, 1);
   const api = { renderer, scene, camera, controls: ctl, t: 0, tick: null, fx };
   function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); fx && fx.setSize(w, h); camera.aspect = w / h;
-    if (shift && w > 900) camera.setViewOffset(w, h, -w * shift, 0, w, h); else camera.clearViewOffset();
+    if (shift) camera.setViewOffset(w, h, 0, h * 0.165, w, h); else camera.clearViewOffset(); // the scene sits above the title
     camera.updateProjectionMatrix(); }
   new ResizeObserver(resize).observe(host); resize();
   let visible = false, raf = 0, last = 0;
@@ -42,17 +42,19 @@ export function stage3d(host, { camPos = [0, 4, 10], fov = 45, controls = true, 
   return api;
 }
 
-const INK = new THREE.Color('#000000');
+const INK = new THREE.Color('#ffd15c');
+const GLOW = { strength: 0.35, radius: 0.6, threshold: 0.35 };
+const studio = (scene, tint) => { const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(-5, 8, 6); const rim = new THREE.DirectionalLight(tint, 3.4); rim.position.set(6, 2, -6); scene.add(key, rim, new THREE.AmbientLight(0xffffff, 0.25)); };
 
 const HEROES = {
   // a rippling surface of dots: a function of two variables, drawn in 3D
   math(host) {
-    const s = stage3d(host, { camPos: [0, 7, 13], autoRotate: 0.5, shift: 0.28 });
+    const s = stage3d(host, { camPos: [0, 7, 13], autoRotate: 0.5, shift: 1, bloom: GLOW });
     const n = 90, size = 16, pos = new Float32Array(n * n * 3);
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: INK, size: 0.09, map: dotTexture(), transparent: true, alphaTest: 0.5 }));
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: INK, size: 0.075, map: dotTexture(), transparent: true, alphaTest: 0.5 }));
     s.scene.add(pts);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.14, 24, 96), new THREE.MeshBasicMaterial({ color: 0x000000 }));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.14, 24, 96), new THREE.MeshBasicMaterial({ color: 0xffd15c }));
     ring.position.set(0, 3.2, 0); s.scene.add(ring);
     const ball = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffffff }));
     s.scene.add(ball);
@@ -70,15 +72,15 @@ const HEROES = {
   },
   // balls thrown in different directions: every path is a parabola
   motion(host) {
-    const s = stage3d(host, { camPos: [6, 5, 14], target: [3, 2, 0], autoRotate: 0.3, shift: 0.28 });
-    s.scene.add(new THREE.AmbientLight(0xffffff, 0.9)); const dl = new THREE.DirectionalLight(0xffffff, 2); dl.position.set(3, 8, 6); s.scene.add(dl);
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(12, 64), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.1 }));
+    const s = stage3d(host, { camPos: [6, 5, 14], target: [3, 2, 0], autoRotate: 0.3, shift: 1, bloom: GLOW });
+    studio(s.scene, 0xff9f45);
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(12, 64), new THREE.MeshBasicMaterial({ color: 0xff9f45, transparent: true, opacity: 0.02 }));
     floor.rotation.x = -Math.PI / 2; floor.position.x = 3; s.scene.add(floor);
     const balls = [], g = 9.8, trailN = 60;
     for (let k = 0; k < 6; k++) {
-      const m = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 16), new THREE.MeshStandardMaterial({ color: k % 2 ? 0xffffff : 0x111111, roughness: 0.35 }));
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.28, 24, 16), new THREE.MeshStandardMaterial({ color: k % 2 ? 0xf5f5f7 : 0xff8a1f, roughness: 0.28 }));
       const tp = new Float32Array(trailN * 3); const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.BufferAttribute(tp, 3));
-      const tr = new THREE.Points(tg, new THREE.PointsMaterial({ color: 0x000000, size: 0.08, map: dotTexture(), transparent: true, alphaTest: 0.5 }));
+      const tr = new THREE.Points(tg, new THREE.PointsMaterial({ color: k % 2 ? 0xf5f5f7 : 0xff9f45, size: 0.07, map: dotTexture(), transparent: true, alphaTest: 0.5 }));
       s.scene.add(m, tr);
       balls.push({ m, tp, tg, az: k / 6 * Math.PI * 2 * 0.5 - 0.6, el: 0.6 + (k % 3) * 0.25, v: 9 + (k % 2) * 2, phase: k * 0.55 });
     }
@@ -93,8 +95,8 @@ const HEROES = {
   },
   // a heavy ball dents a sheet; a marble rolls round the dent
   gravity(host) {
-    const s = stage3d(host, { camPos: [0, 7, 12], autoRotate: 0.4, shift: 0.28 });
-    s.scene.add(new THREE.AmbientLight(0xffffff, 0.8)); const dl = new THREE.DirectionalLight(0xffffff, 2.2); dl.position.set(-4, 8, 5); s.scene.add(dl);
+    const s = stage3d(host, { camPos: [0, 7, 12], autoRotate: 0.4, shift: 1, bloom: GLOW });
+    studio(s.scene, 0x9d97ff);
     const N = 48, L = 18, depth = r => -3.2 / Math.sqrt(r * r * 0.35 + 1);
     const verts = [];
     for (let i = 0; i <= N; i++) for (let j = 0; j < N; j++) {
@@ -103,8 +105,8 @@ const HEROES = {
       verts.push(b1, depth(Math.hypot(b1, a)), a, b2, depth(Math.hypot(b2, a)), a);
     }
     const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
-    s.scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.55 })));
-    const sun = new THREE.Mesh(new THREE.SphereGeometry(1.1, 48, 32), new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.4 }));
+    s.scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x9d97ff, transparent: true, opacity: 0.5 })));
+    const sun = new THREE.Mesh(new THREE.SphereGeometry(1.1, 48, 32), new THREE.MeshStandardMaterial({ color: 0x6a62ff, roughness: 0.3, metalness: 0.2 }));
     sun.position.y = depth(0) + 1.0; s.scene.add(sun);
     const marble = new THREE.Mesh(new THREE.SphereGeometry(0.32, 32, 16), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 }));
     s.scene.add(marble);
@@ -113,10 +115,10 @@ const HEROES = {
   },
   // light: an electric wave and a magnetic wave, at right angles, travelling together
   light(host) {
-    const s = stage3d(host, { camPos: [5, 4, 11], target: [1, 0, 0], autoRotate: 0.35, shift: 0.28 });
+    const s = stage3d(host, { camPos: [5, 4, 11], target: [1, 0, 0], autoRotate: 0.35, shift: 1, bloom: GLOW });
     const N = 56, len = 16, lam = 5.5;
     const eArrows = [], bArrows = [];
-    const eMat = new THREE.MeshBasicMaterial({ color: 0x000000 }), bMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const eMat = new THREE.MeshBasicMaterial({ color: 0x6fd6ff }), bMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
     const stick = new THREE.CylinderGeometry(0.025, 0.025, 1, 6); stick.translate(0, 0.5, 0);
     for (let i = 0; i < N; i++) {
       const e = new THREE.Mesh(stick, eMat), b = new THREE.Mesh(stick, bMat);
@@ -136,10 +138,10 @@ const HEROES = {
   },
   // an electron cloud: where an electron is likely to be found around a nucleus
   quantum(host) {
-    const s = stage3d(host, { camPos: [0, 3, 12], autoRotate: 0.6, shift: 0.28 });
+    const s = stage3d(host, { camPos: [0, 3, 12], autoRotate: 0.6, shift: 1, bloom: GLOW });
     const pts = sampleOrbital('3dz2', 14000, 1.0);
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pts, 3));
-    const cloud = new THREE.Points(geo, new THREE.PointsMaterial({ color: INK, size: 0.06, map: dotTexture(), transparent: true, alphaTest: 0.5 }));
+    const cloud = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0x4fdc86, size: 0.045, map: dotTexture(), transparent: true, alphaTest: 0.5 }));
     s.scene.add(cloud);
     const nuc = new THREE.Mesh(new THREE.SphereGeometry(0.25, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffffff })); s.scene.add(nuc);
     s.tick = (dt, t) => { cloud.rotation.z = Math.sin(t * 0.3) * 0.25; };
@@ -147,7 +149,7 @@ const HEROES = {
   },
   // a ringed world in the dark
   space(host) {
-    const s = stage3d(host, { camPos: [0, 1.6, 9], autoRotate: 0.25, shift: 0.28 });
+    const s = stage3d(host, { camPos: [0, 1.6, 9], autoRotate: 0.25, shift: 1 });
     s.scene.add(starfield(5000, 300, 5));
     s.scene.add(new THREE.AmbientLight(0xffffff, 0.12)); const sun = new THREE.DirectionalLight(0xffffff, 3); sun.position.set(-6, 2, 3); s.scene.add(sun);
     const g = new THREE.Group(); g.rotation.z = 0.3; s.scene.add(g);

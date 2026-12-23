@@ -51,16 +51,16 @@ function paint() {
 
 /* ---------- altitude chart ---------- */
 const chart = sim($('tnChart'), { animate: false, draw(ctx, w, h) {
-  ctx.fillStyle = '#0d0d0d'; ctx.fillRect(0, 0, w, h); if (!night) return; const S = night.S, a0 = night.set ? Math.max(0, S.findIndex(s => s.t >= night.set) - 9) : 0, a1 = night.rise ? Math.min(S.length - 1, S.findIndex(s => s.t >= night.rise) + 9) : S.length - 1;
+  ctx.fillStyle = '#0e0e10'; ctx.fillRect(0, 0, w, h); if (!night) return; const S = night.S, a0 = night.set ? Math.max(0, S.findIndex(s => s.t >= night.set) - 9) : 0, a1 = night.rise ? Math.min(S.length - 1, S.findIndex(s => s.t >= night.rise) + 9) : S.length - 1;
   const L = 8, R = w - 8, B = h - 34, T = 14, X = i => L + (i - a0) / (a1 - a0) * (R - L), Y = a => B - Math.max(0, a) / 90 * (B - T);
   for (let i = a0; i < a1; i++) { const s = S[i].sun, k = Math.max(0, Math.min(1, (s + 18) / 19)); ctx.fillStyle = `rgb(${8 + k * k * 120},${10 + k * k * 105},${22 + k * 118})`; ctx.fillRect(X(i), T, X(i + 1) - X(i) + 1, B - T); }
   for (const a of [30, 60]) { ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(L, Y(a), R - L, 1); text(ctx, a + '° up', R - 6, Y(a) - 6, { c: 'rgba(255,255,255,0.7)', size: 12, align: 'right' }); }
-  const every = w < 600 ? 3 : 1; for (let i = a0; i <= a1; i++) { const m = +f({ minute: 'numeric' }, S[i].t), hh = +f({ hour: 'numeric', hourCycle: 'h23' }, S[i].t); if (m < 5 && hh % every === 0 && X(i) > 24 && X(i) < w - 24) text(ctx, String(hh).padStart(2, '0') + ':00', X(i), h - 12, { c: '#a3a3a3', size: 12, align: 'center' }); }
+  const every = w < 600 ? 3 : 1; for (let i = a0; i <= a1; i++) { const m = +f({ minute: 'numeric' }, S[i].t), hh = +f({ hour: 'numeric', hourCycle: 'h23' }, S[i].t); if (m < 5 && hh % every === 0 && X(i) > 24 && X(i) < w - 24) text(ctx, String(hh).padStart(2, '0') + ':00', X(i), h - 12, { c: '#a1a1a6', size: 12, align: 'center' }); }
   const used = []; for (const [k, n, c] of [['moon', 'Moon', '#ffffff'], ...Object.entries(P).map(([k, v]) => [k, v[0], v[1]])]) {
     const tr = night.tr[k]; ctx.strokeStyle = c; ctx.lineWidth = k === 'moon' ? 5 : 3; ctx.lineCap = 'round'; ctx.beginPath(); let pen = false, bi = -1; for (let i = a0; i <= a1; i++) { const a = tr[i][0]; if (a > 0) { pen ? ctx.lineTo(X(i), Y(a)) : ctx.moveTo(X(i), Y(a)); pen = true; if (X(i) > 40 && X(i) < w - 60 && (bi < 0 || a > tr[bi][0])) bi = i; } else pen = false; } ctx.stroke();
     if (bi >= 0 && tr[bi][0] > 3) { let y = Y(tr[bi][0]) - 12, x = X(bi); while (used.some(u => Math.abs(u[0] - x) < 62 && Math.abs(u[1] - y) < 17)) y += 18; used.push([x, y]); text(ctx, n, x, Math.max(T + 14, y), { c, size: 14, weight: 700, align: 'center' }); }
   }
-  ctx.fillStyle = '#0d0d0d'; ctx.fillRect(L, B, R - L, 2); const ni = (+NOW - +S[0].t) / (5 * MIN); if (ni > a0 && ni < a1) { ctx.fillStyle = '#93f1f7'; ctx.fillRect(X(ni) - 1, T, 2, B - T); text(ctx, 'now', X(ni) + 6, B - 8, { c: '#93f1f7', size: 13, weight: 700 }); }
+  ctx.fillStyle = '#0e0e10'; ctx.fillRect(L, B, R - L, 2); const ni = (+NOW - +S[0].t) / (5 * MIN); if (ni > a0 && ni < a1) { ctx.fillStyle = '#6fd6ff'; ctx.fillRect(X(ni) - 1, T, 2, B - T); text(ctx, 'now', X(ni) + 6, B - 8, { c: '#6fd6ff', size: 13, weight: 700 }); }
 } });
 
 /* ---------- events ---------- */

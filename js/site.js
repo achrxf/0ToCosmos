@@ -40,23 +40,14 @@ function initNav() {
   const set = open => {
     nav.classList.toggle('open', open); drawer.classList.toggle('open', open);
     btns.forEach(b => b.setAttribute('aria-expanded', open));
-    document.body.style.overflow = open && innerWidth < 760 ? 'hidden' : '';
+    document.body.style.overflow = open && innerWidth <= 820 ? 'hidden' : '';
     if (open) drawer.querySelector('a')?.focus({ preventScroll: true });
   };
   btns.forEach(b => b.addEventListener('click', e => { e.stopPropagation(); set(!drawer.classList.contains('open')); }));
   drawer.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
   document.addEventListener('click', e => { if (drawer.classList.contains('open') && !e.target.closest('.drawer')) set(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
-}
-
-/* ---------------- reveals ---------------- */
-function initReveal() {
-  const els = document.querySelectorAll('[data-reveal], .mask');
-  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-  els.forEach(e => io.observe(e));
+  addEventListener('scroll', () => { if (drawer.classList.contains('open') && innerWidth > 820) set(false); }, { passive: true });
 }
 
 /* ---------------- glossary tips ---------------- */
@@ -216,8 +207,8 @@ export function bindSeg(container, cb) {
 requestAnimationFrame(() => document.querySelectorAll('.seg').forEach(segIndicator));
 
 /* palette from CSS */
-export function accent() { return getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#93f1f7'; }
-export const COL = { math: '#f3ea7a', motion: '#fbb65c', gravity: '#b9c8ff', light: '#93f1f7', quantum: '#9ae187', space: '#ffb0cf', holes: '#ff8a6b', galaxies: '#d4f07a', theories: '#e9d5b5', ink: '#ffffff', muted: '#a3a3a3', s2: '#171717', s3: '#232323', s4: '#333333' };
+export function accent() { return getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#6fd6ff'; }
+export const COL = { math: '#ffd15c', motion: '#ff9f45', gravity: '#9d97ff', light: '#6fd6ff', quantum: '#4fdc86', space: '#ff8fbf', holes: '#ff7a55', galaxies: '#c08bff', theories: '#6fe0d0', ink: '#ffffff', muted: '#a1a1a6', s2: '#1a1a1c', s3: '#2a2a2d', s4: '#333333' };
 
 /* pretty numbers */
 export function fmt(n, d = 0) { return n.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d }); }
@@ -234,5 +225,5 @@ export function rng(seed = 1) { return () => { seed = (seed * 16807) % 214748364
 /* offline copy and fresh files: the worker always asks the server first, so updates show at once */
 if ('serviceWorker' in navigator && (/\.github\.io$/.test(location.hostname) || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 
-function init() { initNav(); initReveal(); initTips(); initQuestions(); paintProgress(); }
+function init() { initNav(); initTips(); initQuestions(); paintProgress(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

@@ -1,6 +1,6 @@
 // Every stamp in the explorer's passport. Kept apart from the page so any part of the site can award one.
 export const TOTALS = { math: 7, motion: 7, gravity: 6, light: 7, quantum: 6, space: 7, holes: 7, galaxies: 7, theories: 8 };
-export const COLS = { learn: '#93f1f7', fly: '#ffb0cf', lab: '#b9c8ff', sky: '#f3ea7a', play: '#9ae187' };
+export const COLS = { learn: '#6fd6ff', fly: '#ff8fbf', lab: '#9d97ff', sky: '#ffd15c', play: '#4fdc86' };
 export const GROUPS = { learn: 'Learning', fly: 'Places visited', lab: 'Gravity lab', sky: 'Night sky', play: 'Curiosity' };
 const ch = (k, n) => [`ch-${k}`, 'learn', n, `Finish every lesson in ${n}`, `${k}.html`];
 const go = (k, n, how) => [`visit-${k}`, 'fly', n, how || `Fly to ${n}`, `sky.html?fly=${k}`];

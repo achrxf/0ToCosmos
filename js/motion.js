@@ -3,7 +3,7 @@ import { initHero } from './heroes.js';
 import { arrowTo, label, text, clamp } from './draw.js';
 
 initHero('motion');
-const BG = '#0d0d0d';
+const BG = '#0e0e10';
 
 /* ---------- 1. speed and acceleration ---------- */
 {
@@ -34,9 +34,9 @@ const BG = '#0d0d0d';
     graph(ctx, 40 + gw, gy, gw, gh, 'speed (km/h)', hist.map(p => [p[0], p[2] * 3.6]), 160, COL.light);
   } });
   function graph(ctx, x0, y0, gw, gh, name, pts, ymax, c) {
-    ctx.fillStyle = '#171717'; ctx.fillRect(x0, y0, gw, gh);
+    ctx.fillStyle = '#1a1a1c'; ctx.fillRect(x0, y0, gw, gh);
     ctx.fillStyle = '#444'; ctx.fillRect(x0, y0 + gh - 2, gw, 2); ctx.fillRect(x0, y0, 2, gh);
-    text(ctx, name, x0 + 10, y0 + 20, { c: '#a3a3a3', size: 13 }); text(ctx, 'time →', x0 + gw - 8, y0 + gh - 10, { c: '#a3a3a3', size: 13, align: 'right' });
+    text(ctx, name, x0 + 10, y0 + 20, { c: '#a1a1a6', size: 13 }); text(ctx, 'time →', x0 + gw - 8, y0 + gh - 10, { c: '#a1a1a6', size: 13, align: 'right' });
     ctx.strokeStyle = c; ctx.lineWidth = 3; ctx.beginPath();
     pts.forEach(([t, y], i) => { const px = x0 + t / 20 * gw, py = y0 + gh - Math.min(y / ymax, 1) * (gh - 10); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
     ctx.stroke();
@@ -59,7 +59,7 @@ const BG = '#0d0d0d';
     if (mu === 0) { for (let i = 0; i < 80; i++) { ctx.fillStyle = '#fff'; ctx.globalAlpha = 0.5; ctx.fillRect((i * 137 - x * 30) % w + (x * 30 > i * 137 ? w : 0) - 0, (i * 71) % (h * 0.9), 2, 2); } ctx.globalAlpha = 1; }
     const PX = 40; // pixels per metre
     const camX = Math.max(0, x - (w * 0.4) / PX);
-    ctx.fillStyle = '#fff'; ctx.font = '500 13px "Red Hat Text", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#fff'; ctx.font = '500 13px "Inter Variable", sans-serif'; ctx.textAlign = 'center';
     for (let m = Math.floor(camX); m < camX + w / PX + 1; m++) { const sx = 30 + (m - camX) * PX; ctx.fillStyle = m % 5 ? '#888' : '#fff'; ctx.fillRect(sx - 1, fy + 6, 2, m % 5 ? 8 : 16); if (m % 5 === 0) ctx.fillText(m + ' m', sx, fy + 34); }
     const px = 30 + (x - camX) * PX;
     ctx.fillStyle = COL.motion; ctx.beginPath(); ctx.ellipse(px, fy - 9, 26, 9, 0, 0, 7); ctx.fill(); ctx.fillRect(px - 26, fy - 18, 52, 9); ctx.beginPath(); ctx.ellipse(px, fy - 18, 26, 9, 0, 0, 7); ctx.fillStyle = '#ffd59a'; ctx.fill();
@@ -84,12 +84,12 @@ const BG = '#0d0d0d';
     const fy = h * 0.7, PX = 14, span = (w - 80) / PX;
     if (x > span) reset();
     ctx.fillStyle = '#222'; ctx.fillRect(0, fy, w, h - fy);
-    marks.forEach((mx, i) => { const sx = 40 + mx * PX; ctx.fillStyle = COL.motion; ctx.fillRect(sx - 2, fy + 8, 4, 18); text(ctx, i + 's', sx, fy + 44, { c: '#a3a3a3', size: 12, align: 'center' }); });
+    marks.forEach((mx, i) => { const sx = 40 + mx * PX; ctx.fillStyle = COL.motion; ctx.fillRect(sx - 2, fy + 8, 4, 18); text(ctx, i + 's', sx, fy + 44, { c: '#a1a1a6', size: 12, align: 'center' }); });
     const size = 26 + Math.cbrt(m) * 12, bx = 40 + x * PX;
     ctx.fillStyle = '#fff'; ctx.fillRect(bx - size / 2, fy - size, size, size);
     text(ctx, m + ' kg', bx, fy - size / 2 + 5, { c: '#000', size: 13, weight: 700, align: 'center' });
     if (F > 0) arrowTo(ctx, bx - size / 2 - 8 - F * 1.4, fy - size / 2, bx - size / 2 - 6, fy - size / 2, COL.motion, 6, 16);
-    text(ctx, 'Marks show where the box was at each second: the gaps grow because it keeps speeding up.', 20, 28, { c: '#a3a3a3', size: 13 });
+    text(ctx, 'Marks show where the box was at each second: the gaps grow because it keeps speeding up.', 20, 28, { c: '#a1a1a6', size: 13 });
   } });
   bindRange('fF', v => v + ' N', val => F = val);
   bindRange('fM', v => v + ' kg', val => m = val);
@@ -186,7 +186,7 @@ const BG = '#0d0d0d';
     // cannon
     ctx.save(); ctx.translate(ox, ground - 6); ctx.rotate(-ang * Math.PI / 180); ctx.fillStyle = '#fff'; ctx.fillRect(0, -7, 44, 14); ctx.restore();
     ctx.fillStyle = COL.motion; ctx.beginPath(); ctx.arc(ox, ground - 4, 14, Math.PI, 0); ctx.fill();
-    if (g < 5) text(ctx, 'Moon: shown 6× faster than real time', w - 16, 26, { c: '#a3a3a3', size: 13, align: 'right' });
+    if (g < 5) text(ctx, 'Moon: shown 6× faster than real time', w - 16, 26, { c: '#a1a1a6', size: 13, align: 'right' });
   } });
   bindRange('cAng', v => v + '°', v => ang = v);
   bindRange('cSpd', v => v + ' m/s', v => spd = v);

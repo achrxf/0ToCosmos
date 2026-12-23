@@ -23,6 +23,7 @@ function rank(q) {
   }).filter(a => a[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 12).map(a => a[1]);
 }
 function paint() {
+  if (!all) return;
   items = rank(input.value); cur = 0;
   list.innerHTML = items.length ? items.map((x, i) => `<li><a href="${x.h}" ${i ? '' : 'class="on"'}><span class="find__k">${x.k}</span><span class="find__t">${x.t}</span><span class="find__d">${x.d}</span></a></li>`).join('') : '<li class="find__none">Nothing found. Try a simpler word, like “star” or “time”.</li>';
 }

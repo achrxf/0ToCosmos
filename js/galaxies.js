@@ -4,7 +4,7 @@ import { stage3d } from './heroes.js';
 import { pointMaterial, imageTexture, skyDome } from './planets.js';
 import { label, text } from './draw.js';
 
-const BG = '#0d0d0d', C = COL.galaxies;
+const BG = '#0e0e10', C = COL.galaxies;
 
 /* a galaxy as a cloud of coloured points: returns Float32 arrays */
 function galaxyCloud(type, N, seed = 1) {
@@ -113,13 +113,13 @@ function cloudPoints({ pos, col, size }) {
       ctx.fillStyle = s.rad < 0.25 ? '#ffe8b8' : '#bcd3ff'; ctx.globalAlpha = 0.85; ctx.fillRect(x, y, 2, 2);
     });
     ctx.globalAlpha = 1;
-    if (mode === 'real') { ctx.strokeStyle = 'rgba(212,240,122,0.35)'; ctx.setLineDash([5, 7]); ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy, R * 1.25, R * 0.55, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]); text(ctx, 'dark matter halo', cx + R * 0.9, cy - R * 0.5, { c: C, size: 12, weight: 700 }); }
+    if (mode === 'real') { ctx.strokeStyle = 'rgba(192, 139, 255,0.35)'; ctx.setLineDash([5, 7]); ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(cx, cy, R * 1.25, R * 0.55, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]); text(ctx, 'dark matter halo', cx + R * 0.9, cy - R * 0.5, { c: C, size: 12, weight: 700 }); }
     // graph
     const gx = 50, gy = h * 0.92, gw = w - 80, gh = h * 0.34;
-    ctx.fillStyle = '#171717'; ctx.fillRect(gx - 34, gy - gh - 16, gw + 50, gh + 40);
+    ctx.fillStyle = '#1a1a1c'; ctx.fillRect(gx - 34, gy - gh - 16, gw + 50, gh + 40);
     ctx.fillStyle = '#444'; ctx.fillRect(gx, gy, gw, 2); ctx.fillRect(gx, gy - gh, 2, gh);
-    text(ctx, 'distance from the centre →', gx + gw, gy + 18, { c: '#a3a3a3', size: 12, align: 'right' });
-    text(ctx, 'orbit speed', gx + 6, gy - gh + 4, { c: '#a3a3a3', size: 12 });
+    text(ctx, 'distance from the centre →', gx + gw, gy + 18, { c: '#a1a1a6', size: 12, align: 'right' });
+    text(ctx, 'orbit speed', gx + 6, gy - gh + 4, { c: '#a1a1a6', size: 12 });
     const curve = (f, c, lw) => { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.beginPath(); for (let i = 0; i <= 100; i++) { const x = i / 100, y = f(Math.max(x, 0.005)); const px = gx + x * gw, py = gy - y * gh * 0.9; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke(); };
     curve(vSeen, mode === 'seen' ? '#ffffff' : '#555', 3);
     curve(vReal, mode === 'real' ? C : '#555', 3);
@@ -157,7 +157,7 @@ function cloudPoints({ pos, col, size }) {
     const px = L.x * w, py = L.y * h, gr = ctx.createRadialGradient(px, py, 0, px, py, h * 0.06);
     gr.addColorStop(0, 'rgba(255,236,180,0.95)'); gr.addColorStop(1, 'rgba(255,220,150,0)');
     ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(px, py, h * 0.06, 0, 7); ctx.fill();
-    ctx.strokeStyle = 'rgba(212,240,122,0.6)'; ctx.setLineDash([4, 6]); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(px, py, tE * h, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(192, 139, 255,0.6)'; ctx.setLineDash([4, 6]); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(px, py, tE * h, 0, 7); ctx.stroke(); ctx.setLineDash([]);
   } });
   const move = e => { if (!drag) return; const p = pointer(cv, e), r = cv.getBoundingClientRect(); L = { x: Math.min(0.95, Math.max(0.05, p.x / r.width)), y: Math.min(0.95, Math.max(0.05, p.y / r.height)) }; s.redraw(); };
   cv.addEventListener('pointerdown', e => { drag = true; cv.setPointerCapture(e.pointerId); document.getElementById('lensHint').style.opacity = 0; move(e); });
@@ -256,9 +256,9 @@ function cloudPoints({ pos, col, size }) {
     const gx = 50, gy = h - 40, gw = w - 70, gh = h - 80, t0 = -1.5, t1 = 2.5, amax = 4;
     const X = t => gx + (t - t0) / (t1 - t0) * gw, Y = a => gy - Math.min(a, amax) / amax * gh;
     ctx.fillStyle = '#333'; ctx.fillRect(gx, gy, gw, 2); ctx.fillRect(gx, gy - gh, 2, gh);
-    ctx.fillStyle = '#2a2a2a'; ctx.fillRect(X(0) - 1, gy - gh, 2, gh); text(ctx, 'today', X(0) + 6, gy - gh + 14, { c: '#a3a3a3', size: 12 });
-    text(ctx, 'size of the universe', gx + 8, gy - gh - 6, { c: '#a3a3a3', size: 12 });
-    text(ctx, 'time →', gx + gw, gy + 22, { c: '#a3a3a3', size: 12, align: 'right' });
+    ctx.fillStyle = '#2a2a2a'; ctx.fillRect(X(0) - 1, gy - gh, 2, gh); text(ctx, 'today', X(0) + 6, gy - gh + 14, { c: '#a1a1a6', size: 12 });
+    text(ctx, 'size of the universe', gx + 8, gy - gh - 6, { c: '#a1a1a6', size: 12 });
+    text(ctx, 'time →', gx + gw, gy + 22, { c: '#a1a1a6', size: 12, align: 'right' });
     ctx.strokeStyle = C; ctx.lineWidth = 3.5; ctx.beginPath();
     [...back.slice().reverse(), ...fwd].forEach(([t, a], i) => { if (t < t0 || t > t1) return; i ? ctx.lineTo(X(t), Y(a)) : ctx.moveTo(X(t), Y(a)); }); ctx.stroke();
     if (bang !== null && bang > t0) label(ctx, 'Big Bang', X(bang), gy - 10, { align: 'center', bg: '#fff', fg: '#000' });
