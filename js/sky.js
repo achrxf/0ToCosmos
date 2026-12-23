@@ -9,6 +9,7 @@ import { bloom, bvToTemp, tempToRGB } from './gl.js';
 import { reduceMotion } from './site.js';
 import { CITIES, homeCity, saveCity } from './cities.js';
 import { award } from './passport.js';
+import { buildLand } from './land.js';
 import { sun as sunPos, moon as moonPos, planet as planetPos } from './ephem.js';
 import { planetMaterial, glowTexture } from './planets.js';
 
@@ -144,17 +145,7 @@ sky.add(mw);
 
 /* ---------------- ground and horizon (city mode) ---------------- */
 const ground = new THREE.Group(); scene.add(ground);
-const groundMesh = new THREE.Mesh(new THREE.SphereGeometry(900, 64, 32, 0, Math.PI * 2, Math.PI / 2 + 0.002, Math.PI / 2), new THREE.ShaderMaterial({
-  vertexShader: `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-  fragmentShader: `varying vec3 vP; void main(){ float y = normalize(vP).y; vec3 c = mix(vec3(0.016,0.02,0.028), vec3(0.003,0.004,0.006), smoothstep(-0.01,-0.3,y)); gl_FragColor = vec4(c,1.0); }`,
-  side: THREE.BackSide,
-}));
-const glowMesh = new THREE.Mesh(new THREE.SphereGeometry(880, 64, 16, 0, Math.PI * 2, Math.PI / 2 - 0.35, 0.35), new THREE.ShaderMaterial({
-  vertexShader: `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-  fragmentShader: `varying vec3 vP; void main(){ float y = normalize(vP).y; float g = exp(-y * 14.0); gl_FragColor = vec4(vec3(0.10,0.14,0.26) * g * 0.35, 1.0); }`,
-  side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-}));
-ground.add(groundMesh, glowMesh);
+const land = buildLand(starGeo, Math.min(devicePixelRatio, 2), innerWidth < 760); ground.add(land.group);
 
 /* ---------------- state ---------------- */
 const state = {
@@ -216,7 +207,7 @@ cv.addEventListener('pointermove', e => {
     const k = state.fov / 70 * 0.0042;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
-    state.tYaw = drag.yaw + dx * k; state.tPitch = clamp(drag.pitch + dy * k, state.mode === 'city' ? -0.2 : -1.55, 1.55);
+    state.tYaw = drag.yaw + dx * k; state.tPitch = clamp(drag.pitch + dy * k, state.mode === 'city' ? 0.02 : -1.55, 1.55);
   } else if (!drag) { const t = performance.now(); if (t - lastHover > 60) { lastHover = t; hoverAt(e.clientX, e.clientY); } }
   else if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 4) drag.moved = true;
 });
@@ -330,7 +321,7 @@ function toScreen(v) {
   const p = v.clone().project(camera); const r = cv.getBoundingClientRect();
   return { x: (p.x + 1) / 2 * r.width, y: (1 - p.y) / 2 * r.height, ok: p.z < 1 && p.z > -1 && Math.abs(p.x) < 1.1 && Math.abs(p.y) < 1.1 };
 }
-const aboveHorizon = v => state.mode !== 'city' || v.y > -0.01 * v.length();
+const aboveHorizon = v => state.mode !== 'city' || v.y > 0.012 * v.length();
 function nearestStar(cx, cy, maxPx = 22) {
   const r = cv.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
   let best = -1, bd = maxPx;
@@ -583,6 +574,7 @@ function loop(now) {
   lines.visible = state.lines; lineMat.uniforms.uAlpha.value = state.fly > 0.02 && state.fly < 0.98 ? 0.5 : 1;
   mw.visible = state.milky;
   ground.visible = state.mode === 'city' && state.fly < 0.02;
+  if (ground.visible) { sky.updateMatrixWorld(); land.update(reduceMotion ? 0 : now / 1000, sky, bodies.moon && bodies.moon.dir, bodies.moon ? bodies.moon.lit : 0, state.city, mwTex, state.milky, Math.pow(70 / state.fov, 0.55)); }
   fx.render();
   if (++labelTick % 2 === 0) updateLabels();
   raf = visible ? requestAnimationFrame(loop) : 0;

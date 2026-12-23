@@ -40,7 +40,9 @@ export function setActive(on, root, to) {
   if (on && !started) { started = true; build(root); }
   active = on;
   const el = $('flyRoot'); if (el) el.hidden = !on;
+  if (!on && started) letGo();
   if (on) { resize(); last = performance.now(); if (!raf) raf = requestAnimationFrame(loop); if (jump) { const t = byKey(jump); jump = null; if (t) setTimeout(() => { showCard(t); travel(t); }, 900); } } else hum.stop();
+  if (on && !to && navigator.userActivation?.isActive) takeControls(false); // arriving by a click: straight into the seat
 }
 
 let renderer, scene, camera, fx, host, labelsEl, raf = 0, last = 0;
@@ -83,7 +85,9 @@ function build(root) {
     </div>
     <div class="fly__mis"><button id="flyMis" aria-expanded="false" aria-controls="flyMisList"></button><ol id="flyMisList" hidden data-lenis-prevent></ol></div>
     <button class="fly__sound" id="flySound" aria-pressed="false">Sound off</button>
-    <p class="fly__help" id="flyHelp">Drag to look around. Drag the throttle up to fly, or use W and S (Shift for a boost). Scroll for a quick hop. Tap any name to travel there.</p>
+    <p class="fly__help" id="flyHelp">${mouse ? 'Click the view or press W to take the controls' : 'Drag to look around. Push the slider up to fly. Tap any name to travel there.'}</p>
+    <div class="fly__cross" aria-hidden="true"><i></i><b id="flyAim"></b><span>Click for its story, E to go there</span></div>
+    <dl class="fly__keys" aria-hidden="true"><div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd></div><div><dt>Mouse</dt><dd>Look</dd></div><div><dt><kbd>Shift</kbd></dt><dd>Faster</dd></div><div><dt><kbd>Space</kbd><kbd>C</kbd></dt><dd>Up, down</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Free the mouse</dd></div></dl>
   </div>`);
   host = $('flyGl'); labelsEl = $('flyLabels');
   renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true, powerPreference: 'high-performance' });
@@ -322,26 +326,68 @@ function stepAuto(now) {
 }
 
 /* ---------- controls: drag to look, throttle to fly ---------- */
+/* ---------- the pilot: like a first-person game ----------
+   With a mouse, you take the controls (click the view, or just press a movement key). The pointer disappears,
+   moving the mouse looks around with no button held, W A S D moves, and Esc gives the pointer back.
+   Where a page is not allowed to hold the pointer, the same thing works with the pointer left visible as a cross. */
+const mouse = matchMedia('(any-hover: hover) and (any-pointer: fine)').matches;
+let pilot = false, held = false, everHeld = false, aimed = null, cur = null; // held: the browser is holding the pointer for us
+const turn = { x: 0, y: 0 }, UP = new THREE.Vector3(), X = new THREE.Vector3(1, 0, 0), fw = new THREE.Vector3(), rt = new THREE.Vector3(), lv = new THREE.Matrix4(), lq = new THREE.Quaternion(), yq = new THREE.Quaternion(), O = new THREE.Vector3();
+function setPilot(on) {
+  if (pilot === on) return; pilot = on; $('flyRoot').classList.toggle('pilot', on); $('flyRoot').classList.toggle('pilot--free', on && !held); aimed = null; cur = null; $('flyAim').textContent = ''; $('flyRoot').classList.remove('aiming');
+  if (on) { document.activeElement?.blur?.(); $('flyMisList').hidden = true; $('flyMis').setAttribute('aria-expanded', 'false'); clearTimeout(setPilot.t); $('flyRoot').classList.add('hint'); setPilot.t = setTimeout(() => $('flyRoot').classList.remove('hint'), 9000); }
+  else { for (const k in input.keys) input.keys[k] = false; turn.x = turn.y = 0; }
+}
+export function takeControls(asked = true) { // asked = false: only try, and stay quiet if the browser says no
+  if (!mouse || pilot || !active) return;
+  const cv = renderer.domElement, no = () => { if (asked && !everHeld && active) setPilot(true); };
+  if (!cv.requestPointerLock) return no();
+  try { const r = cv.requestPointerLock(); if (r && r.catch) r.catch(no); } catch { no(); }
+}
+const letGo = () => { if (document.pointerLockElement) document.exitPointerLock(); setPilot(false); };
+document.addEventListener('pointerlockchange', () => { held = !!renderer && document.pointerLockElement === renderer.domElement; if (held) { everHeld = true; if (!active) return letGo(); $('flyRoot').classList.remove('pilot--free'); } setPilot(held); });
+// yaw round the ship's own "up", pitch up and down, and let any leftover tilt settle: the horizon stays level, as in a game
+function steer(dt) {
+  if (pilot && !held && cur) { // no pointer lock: keep turning while the cross is near an edge
+    const r = host.getBoundingClientRect(), nx = (cur.x - r.left) / r.width * 2 - 1, ny = (cur.y - r.top) / r.height * 2 - 1, e = v => Math.sign(v) * Math.max(0, Math.abs(v) - 0.72) / 0.28;
+    turn.x += e(nx) * 720 * dt; turn.y += e(ny) * 460 * dt;
+  }
+  const k = 0.0021, dx = turn.x * k, dy = turn.y * k; turn.x = turn.y = 0;
+  UP.copy(camera.up).normalize(); fw.set(0, 0, -1).applyQuaternion(camera.quaternion);
+  let pitch = Math.asin(Math.max(-1, Math.min(1, fw.dot(UP)))); const lim = 1.53;
+  if (Math.abs(pitch) < 1.56) { // level the ship first, then turn it
+    lv.lookAt(O, fw, UP); lq.setFromRotationMatrix(lv); if (camera.quaternion.angleTo(lq) < 0.002) camera.quaternion.copy(lq); else camera.quaternion.slerp(lq, 1 - Math.exp(-5 * dt));
+  }
+  if (!dx && !dy) return;
+  const np = Math.max(-Math.max(lim, Math.abs(pitch)), Math.min(Math.max(lim, Math.abs(pitch)), pitch - dy));
+  camera.quaternion.premultiply(yq.setFromAxisAngle(UP, -dx)); camera.quaternion.multiply(yq.setFromAxisAngle(X, np - pitch)); camera.quaternion.normalize();
+}
+function aim() { // what is under the cross?
+  if (!pilot) return; const r = host.getBoundingClientRect(), x = held || !cur ? r.width / 2 : cur.x - r.left, y = held || !cur ? r.height / 2 : cur.y - r.top; let best = null, bd = 70;
+  for (const L of labelTargets) { const d = Math.hypot(L.x - x, L.y - y); if (d < bd) { bd = d; best = L.t; } }
+  const id = t => t && t.type + (t.key || t.i); if (id(best) === id(aimed)) return; aimed = best; $('flyAim').textContent = best ? targetName(best) : ''; $('flyRoot').classList.toggle('aiming', !!best);
+}
+const act = () => { if (aimed) { if (sel && !$('flyCard').hidden && sel.type === aimed.type && (sel.key || sel.i) === (aimed.key || aimed.i)) travel(aimed); else showCard(aimed); } };
+
 function bindControls() {
   const cv = renderer.domElement; let drag = null;
-  const look = (dx, dy) => {
-    const s = 0.0032 * (camera.fov / 60);
-    camera.rotateOnAxis(new THREE.Vector3(0, 1, 0), -dx * s); camera.rotateOnAxis(new THREE.Vector3(1, 0, 0), -dy * s);
-  };
+  const look = (dx, dy) => { turn.x += dx * 1.5 * (camera.fov / 60); turn.y += dy * 1.5 * (camera.fov / 60); };
   const pts = new Map(); let pinch = 0;
-  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); drag = { x: e.clientX, y: e.clientY, moved: 0, btn: e.button }; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); } });
+  // a mouse: no button needed
+  addEventListener('mousemove', e => { if (!pilot) return; cur = { x: e.clientX, y: e.clientY }; if (auto) return; const m = v => Math.max(-300, Math.min(300, v || 0)); turn.x += m(e.movementX); turn.y += m(e.movementY); });
+  cv.addEventListener('mousedown', e => { if (pilot && e.button === 0) { e.preventDefault(); act(); } });
+  cv.addEventListener('click', e => { if (e.pointerType === 'touch' || !mouse || pilot) return; if (!pick(e.clientX, e.clientY)) takeControls(); });
+  cv.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); drag = { moved: 0 }; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); } });
   cv.addEventListener('pointermove', e => {
     if (!pts.has(e.pointerId)) return; const p = pts.get(e.pointerId); const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
     if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); input.wheel += (d - pinch) * 0.02; pinch = d; return; }
     if (drag) drag.moved += Math.abs(dx) + Math.abs(dy);
-    if (auto) return;
-    if (drag && drag.btn === 2) { input.wheel += -dy * 0.03; return; } // right-drag: up/down to fly
-    look(dx, dy);
+    if (!auto) look(dx, dy);
   });
-  const up = e => { const wasTap = drag && drag.moved < 6 && pts.size === 1; pts.delete(e.pointerId); if (wasTap) pick(e.clientX, e.clientY); drag = null; };
+  const up = e => { if (!pts.has(e.pointerId)) return; const wasTap = drag && drag.moved < 6 && pts.size === 1; pts.delete(e.pointerId); if (wasTap) pick(e.clientX, e.clientY); drag = null; };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', e => { pts.delete(e.pointerId); drag = null; });
   cv.addEventListener('contextmenu', e => e.preventDefault());
-  cv.addEventListener('wheel', e => { e.preventDefault(); input.wheel += -Math.sign(e.deltaY) * Math.min(3, Math.abs(e.deltaY) / 60); }, { passive: false });
+  cv.addEventListener('wheel', e => { e.preventDefault(); if (auto) auto = null; input.wheel += -Math.sign(e.deltaY) * Math.min(3, Math.abs(e.deltaY) / 60); }, { passive: false });
   // throttle pad
   const pad = $('flyPad'), knob = $('flyKnob'); let padId = null;
   const setPad = v => { input.pad = Math.max(-1, Math.min(1, v)); knob.style.transform = `translate(-50%, ${-input.pad * 58}px)`; pad.setAttribute('aria-valuenow', input.pad.toFixed(2)); pad.classList.toggle('on', input.pad !== 0); };
@@ -352,20 +398,28 @@ function bindControls() {
   pad.addEventListener('pointerup', padEnd); pad.addEventListener('pointercancel', padEnd);
   pad.addEventListener('keydown', e => { if (e.key === 'ArrowUp') setPad(input.pad + 0.25); if (e.key === 'ArrowDown') setPad(input.pad - 0.25); if (e.key === '0') setPad(0); });
   // keys
-  const keys = {};
+  const keys = {}, MOVE = ['KeyW', 'KeyS', 'KeyA', 'KeyD', 'KeyR', 'KeyF', 'KeyC', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'];
   addEventListener('keydown', e => {
     if (!active || e.target.matches('input, select, textarea')) return;
-    keys[e.code] = true; if (['KeyW', 'KeyS', 'KeyA', 'KeyD', 'KeyR', 'KeyF', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) { e.preventDefault(); if (auto) auto = null; }
-    if (e.code === 'Escape') { sel = null; $('flyCard').hidden = true; }
+    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
+    if (e.code === 'Space' && !pilot && e.target.closest('button, a')) return; // Space still presses a focused button
+    if (e.target === $('flyPad') && e.code.startsWith('Arrow')) return;
+    keys[e.code] = true;
+    if (MOVE.includes(e.code)) { e.preventDefault(); if (auto) auto = null; if (!e.repeat) takeControls(); }
+    if (pilot && !e.repeat && e.code === 'KeyE') { const t = aimed || (sel && !$('flyCard').hidden ? sel : null); if (t) { showCard(t); travel(t); } }
+    if (e.code === 'Escape') { if (pilot) letGo(); else { sel = null; $('flyCard').hidden = true; } }
   });
   addEventListener('keyup', e => { keys[e.code] = false; });
+  addEventListener('blur', () => { for (const k in keys) keys[k] = false; if (pilot && !held) setPilot(false); });
   input.keys = keys;
+  navigator.keyboard?.getLayoutMap?.().then(m => ['KeyW', 'KeyA', 'KeyS', 'KeyD'].forEach((c, i) => { const l = m.get(c); if (l) document.querySelectorAll('.fly__keys kbd')[i].textContent = l.toUpperCase(); })).catch(() => {}); // Z Q S D on a French keyboard
 }
 function pick(cx, cy) {
   const r = renderer.domElement.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
   let best = null, bd = 28;
   for (const L of labelTargets) { const dd = Math.hypot(L.x - x, L.y - y); if (dd < bd) { bd = dd; best = L.t; } }
   if (best) showCard(best);
+  return best;
 }
 
 /* ---------- labels ---------- */
@@ -449,19 +503,19 @@ function loop(now) {
   if (tick++ % 15 === 0) refreshBright();
   const near = nearestSurface();
   // free flight: speed grows with the distance to the nearest thing, so a planet takes seconds and a star a minute
-  if (auto) stepAuto(now);
+  if (auto) { turn.x = turn.y = 0; stepAuto(now); }
   else {
+    steer(dt);
     const K = input.keys || {};
     const f = input.pad + (K.KeyW || K.ArrowUp ? 1 : 0) - (K.KeyS || K.ArrowDown ? 1 : 0);
-    const s = (K.KeyD || K.ArrowRight ? 1 : 0) - (K.KeyA || K.ArrowLeft ? 1 : 0), u = (K.KeyR || K.Space ? 1 : 0) - (K.KeyF ? 1 : 0);
+    const s = (K.KeyD || K.ArrowRight ? 1 : 0) - (K.KeyA || K.ArrowLeft ? 1 : 0), u = (K.KeyR || K.Space ? 1 : 0) - (K.KeyF || K.KeyC ? 1 : 0);
     const boost = K.ShiftLeft || K.ShiftRight ? 6 : 1;
     const base = near.d * 0.9 * boost;
-    const want = new THREE.Vector3(s, u, -f).multiplyScalar(base);
-    vel.lerp(want, Math.min(1, dt * 3.5));
+    const want = new THREE.Vector3(s, u, -f); if (want.length() > 1) want.normalize(); want.multiplyScalar(base);
+    const go = f || s || u; vel.lerp(want, 1 - Math.exp(-(go ? 7 : 4.5) * dt)); // quick to answer, soft to stop
     if (input.wheel) { vel.z += -input.wheel * near.d * 0.9; input.wheel = 0; }
     const was = ship.clone(), move = vel.clone().multiplyScalar(dt).applyQuaternion(camera.quaternion);
     ship.add(move); ringCheck(was); if (vel.length() > C) award('light');
-    vel.multiplyScalar(f || s || u ? 1 : Math.pow(0.12, dt)); // coast to a stop
   }
   // never fly into a planet or star
   for (const k in bodies) { const b = bodies[k], d = ship.distanceTo(b.pos); if (d < b.r * 1.06) ship.copy(b.pos).addScaledVector(ship.clone().sub(b.pos).normalize(), b.r * 1.06); }
@@ -484,7 +538,7 @@ function loop(now) {
   for (const k in bodies) { const b = bodies[k], d = ship.distanceTo(b.pos), px = (b.r / d) * host.clientHeight / (2 * Math.tan(camera.fov * D2R / 2)); b.dot.material.opacity = px > 3 ? 0 : 1; b.dot.visible = !(b.parent && d > (k === 'moon' ? 0.3 : 0.12)) && !(k !== 'sun' && ship.length() > 400) && ship.length() < 3e4 * LY; if (b.orbit) b.orbit.material.opacity = ship.length() > 400 ? 0.12 : near.d < 0.02 ? 0.1 : 0.32; }
   belts.forEach((p, i) => { const q = ship.length(); p.visible = q < 900; p.material.opacity = (i ? 0.4 : 0.5) * smooth(0.004, 0.05, near.d); });
   fx.render();
-  if (tick % 2 === 0) updateLabels(); if (tick % 20 === 0) visits();
+  if (pilot || tick % 2 === 0) { updateLabels(); aim(); } if (tick % 20 === 0) visits();
   if (tick % 6 === 0) hud(near);
   raf = requestAnimationFrame(loop);
 }
@@ -504,4 +558,4 @@ function hud(near) {
   $('flySun').textContent = ds < 2000 ? `Sunlight takes ${lightTime(ds)} to reach you` : `The Sun is ${distText(ds)} away, ${ds > 3e4 * LY ? 'lost in the glow of its galaxy' : 'just one star among many'}`;
 }
 
-window.__fly = { ship: () => ship, at: k => k === 'orion' ? deep.at.orion : bodies[k].pos, cam: () => camera };
+window.__fly = { ship: () => ship, at: k => k === 'orion' ? deep.at.orion : bodies[k].pos, cam: () => camera, vel: () => vel, state: () => ({ pilot, held, auto: !!auto, aimed: aimed && targetName(aimed) }) };
